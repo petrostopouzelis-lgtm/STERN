@@ -28,6 +28,11 @@ export const brands = {
     // Partner sites linked from the home page ("I am looking for care in …"
     // buttons and the map). TODO: their web addresses aren't in Figma; until
     // they're filled in, those links go to the Locations page.
+    // Documents linked from the pages. TODO: the quality report PDF (About page)
+    // isn't available yet; until it is, the button links to the Contact page.
+    documents: {
+      qualityReport: null,
+    },
     partnerSites: {
       offenbach: null,
       rodgau: null,

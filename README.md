@@ -107,7 +107,9 @@ In components, always use the `--type-*-size` tokens for font sizes.
 | `ContactInfo` | contact info | |
 | `FormField`, `FileUpload` | text box, upload | label on top or left |
 | `Panel` | framed boxes | gradient border; padding measured like Figma's centred stroke |
-| `ConsultationBanner` | Frame 67 ("Let's talk through your options") | photo, blurred dark overlay, title, text, white button |
+| `ConsultationBanner` | Frame 67 ("Let's talk through your options") | photo, title, text, white button; tone `dark` (blurred dark overlay, Mission) or `light` (photo fading into the page colour, About) |
+| `LanguagesBox` | languages box | the spoken languages, each marked with its own `lang`; home and About |
+| `ProgressiveBlur` | progressive layer blur | stacked `backdrop-filter` layers with mask gradients, to copy Figma's progressive blur (Figma radius ÷ 2 = CSS blur) |
 | `BulletList` | pointer | |
 | `Toggle`, `Slider` | toggle, slider | used in the accessibility menu |
 
@@ -135,11 +137,21 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - Figma tablet/mobile: the overview item titles and the banner text are Regular, not SemiBold, and the item "Continuous training…" text is 16px instead of 18px. Built as designed; these look like slips.
   - Figma mobile banner: the title and text run almost edge to edge (the title box is wider than the frame), so the banner uses 12px side padding on phones. The title wraps to two lines at 375px.
   - Photos have empty `alt` (decorative).
+- **About page**
+  - "View quality report (PDF)": there is no PDF yet, so the button links to Contact. Set `documents.qualityReport` in `config/brands.js` when the file exists.
+  - "Meet our team" links to `/team` (`lib/routes.js`), which has no design yet and returns 404.
+  - The intro photo uses Figma's progressive blur (sharp on the far side, blurred towards the text).
+  - Figma gives some text boxes fixed widths that make the text wrap early: "Our mission & promise" (tablet: 580px right padding; mobile: 187px box), the promise list items, and the "Where we care" text on tablets (290px wide). Here the text uses the available width, so these sections are a little shorter than in Figma (tablet and mobile).
+  - Figma mobile frame has a second, hidden-looking copy of "Our values" above the real heading. Left out.
+  - Figma mobile: the "What to expect" step titles are 18px in one place and 16px in others; 16px is used throughout.
+  - The red dashed border around the team photo is left out (see below).
+  - Photos have empty `alt` (decorative).
 - **Header menu** keeps the Figma hover (bold, slightly larger) without shifting neighbouring items. At large text sizes the menu wraps to two lines instead of overflowing.
 
 ## Open design and content issues (from the Figma review)
 
 Accessibility (WCAG 2.2 AA / BFSG):
+- About: the on-call number is red (#F02D3A) on the cream background, about 3.6:1. Fine for large text, too low for the 18–20px it uses (needs 4.5:1).
 - White text on the pale pink card (#EB9D9D) and on the light end of the gradient (#5CD0AB) fails contrast (about 2.1:1 and 1.9:1; AA needs 4.5:1). Darker shades or dark text are needed.
 - Justified body text (used in several Figma sections and the horizontal post card) creates uneven gaps, especially on phones and in German; left-aligned is recommended. Built as designed (justified).
 
@@ -161,6 +173,7 @@ Missing designs:
 - [x] Core components and `/design-system` overview
 - [x] Home page (DE/EN, desktop / tablet / mobile)
 - [x] Mission page (DE/EN, desktop / tablet / mobile)
-- [ ] Other pages (about, services, care for myself / a loved one, locations, news, contact, careers, posts)
+- [x] About page (DE/EN, desktop / tablet / mobile)
+- [ ] Other pages (services, care for myself / a loved one, locations, news, contact, careers, posts)
 - [ ] Legal pages (need content)
 - [ ] Cookie banner, analytics (if any), forms backend, search

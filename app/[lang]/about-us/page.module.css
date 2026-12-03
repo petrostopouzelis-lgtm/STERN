@@ -1,0 +1,626 @@
+/* About page.
+   Desktop  >= 1200px: Figma "STERN About Us Page - Standard PC" 1280 frame
+   Tablet   768-1199px: Figma 834 frame (mobile type styles, 40px margins)
+   Mobile   < 768px:    Figma 375 frame
+   Figma blur radii are halved for CSS (Figma 20 = CSS blur(10px)). */
+
+.justified {
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Figma "pointer" (same artwork as components/BulletList), one line high */
+.pointerItem::before,
+.qualityTitle::before {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: calc(var(--line-height-content) * 1em);
+  -webkit-mask: url(/icons/bullet.svg) center / 24px 30px no-repeat;
+  mask: url(/icons/bullet.svg) center / 24px 30px no-repeat;
+  background: var(--gradient-brand-horizontal);
+}
+
+/* ---------- intro ---------- */
+
+/* Figma "Frame 5": text and photo share the width, the text overlaps the photo by 160px */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1fr);
+  min-height: 638px;
+  overflow: hidden;
+}
+
+.introText {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-l);
+  padding: var(--space-xl) var(--space-l) var(--space-xl) var(--page-margin);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.introBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.eyebrow {
+  color: var(--color-primary);
+}
+
+.urgent {
+  font-weight: 600;
+}
+
+.urgentNumber {
+  color: var(--color-accent-red);
+  text-decoration: none;
+}
+
+.urgentNumber:hover {
+  text-decoration: underline;
+}
+
+/* Figma "Frame 10": photo with a progressive blur, fading into the page colour on the left */
+.introPhoto {
+  position: relative;
+  grid-column: 2 / 4;
+  grid-row: 1;
+}
+
+.blurNarrow {
+  display: none;
+}
+
+.introImage {
+  object-fit: cover;
+}
+
+.introPhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(270deg, rgba(246, 246, 238, 0) 32.57%, var(--color-background) 100%);
+}
+
+/* ---------- mission & promise, values ---------- */
+
+/* Figma "Frame 11": grey band, hands photo multiplied on top, anchored at the bottom */
+.promise {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 131px;
+  padding-block: var(--space-xl);
+  background: var(--color-surface-muted);
+}
+
+/* Figma crops the photo into a full-width strip centred at 57.5% of the band's height
+   (66.5% tablet, 60.3% mobile) and stretches it to 1280 x 354 (834 x 202, 375 x 101) */
+.promisePhoto {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  top: 57.5%;
+  aspect-ratio: 1280 / 354;
+  transform: translateY(-50%);
+  mix-blend-mode: multiply;
+  opacity: 0.98;
+}
+
+.promiseBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.pointerList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  max-width: 774px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pointerItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-s);
+  font-size: var(--type-content-main-size);
+  line-height: var(--line-height-content);
+}
+
+/* Figma: the first two are justified */
+.pointerItem:nth-child(-n + 2) {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.valuesBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  text-align: right;
+}
+
+.valuesText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+/* pc/header/secondary in brand colour */
+.valuesLead {
+  font-size: var(--type-header-secondary-size);
+  font-weight: 500;
+  line-height: var(--line-height-heading);
+  color: var(--color-primary);
+}
+
+/* Figma "Frame 86": the button sits on its own grey strip, right-aligned */
+.missionLinkBand {
+  background: var(--color-surface-muted);
+}
+
+.missionLink {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ---------- how we care ---------- */
+
+.howBand {
+  padding-block: var(--space-2xl);
+  background: var(--color-surface-muted);
+}
+
+/* Figma "Consultation": framed box, photo multiplied at 23%, "primary standard" shadow */
+.howPanel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: var(--shadow-standard);
+}
+
+/* Figma (desktop): photo mirrored, covering the panel from 14% left and 14.4% top */
+.howPhoto {
+  position: absolute;
+  z-index: -1;
+  inset: 14.4% 0 0 14%;
+  transform: scaleX(-1);
+  mix-blend-mode: multiply;
+  opacity: 0.23;
+}
+
+.howImage {
+  object-fit: cover;
+}
+
+.promiseImage {
+  object-fit: fill;
+}
+
+/* Figma "Frame 65": 40px padding, background blur 13.3 */
+.howContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  padding: calc(var(--space-l) - var(--panel-inset));
+  background: rgba(255, 255, 255, 0.01);
+  -webkit-backdrop-filter: blur(6.65px);
+  backdrop-filter: blur(6.65px);
+}
+
+.howHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  text-align: center;
+}
+
+.howGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+/* numbered steps, two columns; the number is drawn in the title style */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step {
+  counter-increment: step;
+}
+
+.stepTitle {
+  padding-left: 0.3em;
+  font-size: var(--type-content-main-size);
+  font-weight: 700;
+  line-height: var(--line-height-content);
+  color: var(--color-primary);
+}
+
+.stepTitle::before {
+  content: counter(step) ". ";
+}
+
+.stepText {
+  font-size: var(--type-content-secondary-size);
+  line-height: var(--line-height-content);
+}
+
+.qualityGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.qualityItems {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qualityItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.qualityTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  font-size: var(--type-content-main-size);
+  font-weight: 700;
+  line-height: var(--line-height-content);
+  color: var(--color-primary);
+}
+
+.qualityItemText {
+  font-size: var(--type-content-secondary-size);
+  line-height: var(--line-height-content);
+}
+
+/* Figma: the first one is justified */
+.qualityItem:first-child .qualityItemText {
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* ---------- languages ---------- */
+
+.languagesBand {
+  padding-block: var(--space-2xl);
+  background: var(--color-surface-muted);
+}
+
+.languages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.languagesText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.languagesBox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 232px;
+}
+
+/* ---------- team + where we care ---------- */
+
+/* Figma "Frame 66": brand green fading into the page colour */
+.gradientBand {
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+  padding: var(--space-xl) 0 var(--space-s);
+  background: linear-gradient(180deg, var(--color-primary) 11.8%, var(--color-background) 57.2%);
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: var(--space-l);
+}
+
+/* NOTE: Figma draws a red dashed frame around this photo; it reads as a designer's
+   note (see README) and is left out. */
+.teamPhoto {
+  position: relative;
+  flex: 1 1 0;
+  height: 299px;
+  overflow: hidden;
+  border-radius: var(--radius-standard);
+  box-shadow: var(--shadow-standard);
+}
+
+.teamImage {
+  object-fit: cover;
+}
+
+.teamText {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-m);
+  color: var(--color-white);
+}
+
+.teamCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.teamTitle {
+  font-size: var(--type-header-main-size);
+  font-weight: var(--type-header-main-weight);
+  line-height: var(--line-height-heading);
+}
+
+.teamButton,
+.whereButton {
+  padding-inline: var(--space-l);
+}
+
+.where {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.logoDivider {
+  gap: var(--space-l);
+}
+
+.whereBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-m);
+  text-align: center;
+}
+
+.whereText {
+  max-width: 688px;
+}
+
+/* ---------- tablet + mobile ---------- */
+
+@media (max-width: 1199px) {
+  /* Figma tablet frame: text 575px, photo 419px, overlapping by 160px */
+  .intro {
+    grid-template-columns: minmax(0, 415fr) 160px minmax(0, 259fr);
+  }
+
+  .urgent {
+    font-weight: 400;
+  }
+
+  .promise {
+    gap: 155px;
+  }
+
+  .promisePhoto {
+    top: 66.5%;
+    aspect-ratio: 834 / 202;
+  }
+
+  /* Figma tablet: photo fitted inside the whole panel, not mirrored */
+  .howPhoto {
+    inset: 0;
+    transform: none;
+  }
+
+  .howImage {
+    object-fit: contain;
+  }
+
+  /* Figma tablet frame: the strip keeps 64px side padding */
+  .missionLink {
+    padding-right: calc(var(--space-2xl) - var(--page-margin));
+  }
+
+  .stepTitle {
+    font-size: var(--type-content-secondary-size);
+  }
+
+  .languages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .languagesBox {
+    min-height: 208px;
+  }
+
+  .gradientBand {
+    gap: 120px;
+  }
+
+  .team {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-xl);
+  }
+
+  .teamPhoto {
+    flex: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .intro {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .introText {
+    gap: 10px;
+    padding: var(--space-l) var(--page-margin);
+  }
+
+  .introBody {
+    gap: 10px;
+  }
+
+  /* Figma mobile frame: photo underneath, fading into the page colour at the top */
+  .introPhoto {
+    height: 295px;
+  }
+
+  .blurWide {
+    display: none;
+  }
+
+  .blurNarrow {
+    display: block;
+  }
+
+  .introPhoto::after {
+    background: linear-gradient(180deg, var(--color-background) 4.2%, rgba(246, 246, 238, 0) 19.8%);
+  }
+
+  .promise {
+    gap: 66px;
+    padding-block: var(--space-l);
+  }
+
+  .promisePhoto {
+    top: 60.3%;
+    aspect-ratio: 375 / 101;
+  }
+
+  /* Figma mobile: photo fills the panel */
+  .howImage {
+    object-fit: cover;
+  }
+
+  .missionLink {
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .howBand {
+    padding-block: var(--space-l);
+  }
+
+  .howContent {
+    gap: 44px;
+    padding: calc(var(--space-s) - var(--panel-inset));
+  }
+
+  .howSubtitle {
+    text-align: center;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+    text-align: center;
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .stepTitle {
+    padding-left: 0;
+  }
+
+  .qualityGroup .howGroup {
+    padding-block: 9px;
+    text-align: center;
+  }
+
+  .qualityItems {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-s);
+  }
+
+  .qualityTitle {
+    justify-content: center;
+  }
+
+  .qualityItem:first-child .qualityItemText {
+    text-align: center;
+  }
+
+  .languagesBand {
+    padding-block: var(--space-m);
+  }
+
+  .languagesBox {
+    min-height: 230px;
+  }
+
+  .gradientBand {
+    gap: var(--space-l);
+    padding-block: var(--space-m);
+    background: linear-gradient(180deg, var(--color-primary) 40%, var(--color-background) 78%);
+  }
+
+  .team {
+    gap: var(--space-m);
+  }
+
+  .teamPhoto {
+    height: 306px;
+  }
+
+  .teamText {
+    gap: var(--space-l);
+  }
+
+  .teamButton {
+    align-self: center;
+  }
+
+  .logoDivider {
+    gap: var(--space-s);
+  }
+
+  .partnerLogo {
+    width: 32px;
+    height: auto;
+  }
+
+  .sternLogo {
+    width: 38px;
+    height: auto;
+  }
+}

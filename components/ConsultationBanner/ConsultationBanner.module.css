@@ -1,28 +1,30 @@
-/* Figma "Frame 67": 370px high at every width */
+/* Figma "Frame 67": 370px high at every width.
+   Figma blur radii are halved for CSS (Figma 23.1 = CSS blur(11.55px)). */
 .banner {
   position: relative;
   isolation: isolate;
   display: flex;
   min-height: 370px;
+  overflow: hidden;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
 }
 
 .image {
-  z-index: -1;
   object-fit: cover;
 }
 
-/* Figma: background blur 11.55px + rgba(0, 0, 0, 0.37) over the photo */
 .overlay {
+  position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-xl);
-  padding: 38px var(--space-2xl);
-  background: rgba(0, 0, 0, 0.37);
-  -webkit-backdrop-filter: blur(11.55px);
-  backdrop-filter: blur(11.55px);
   text-align: center;
 }
 
@@ -32,21 +34,68 @@
   font-size: var(--type-header-main-size);
   font-weight: var(--type-header-main-weight);
   line-height: var(--line-height-heading);
-  color: var(--color-white);
 }
 
-/* pc/content/highlighted: 20px SemiBold, background colour */
+/* pc/content/highlighted (20px SemiBold) */
 .text {
   width: 100%;
   font-size: var(--type-content-main-size);
   font-weight: 600;
   line-height: var(--line-height-content);
-  color: var(--color-background);
 }
 
 /* Figma: 56px side padding, pc/buttons/main */
 .button {
   padding-inline: var(--space-xl);
+}
+
+/* ---------- dark (Mission): rgba(0,0,0,0.37) + background blur over the photo ---------- */
+
+.dark .overlay {
+  gap: var(--space-xl);
+  padding: 38px var(--space-2xl);
+  background: rgba(0, 0, 0, 0.37);
+  -webkit-backdrop-filter: blur(11.55px);
+  backdrop-filter: blur(11.55px);
+}
+
+.dark .title {
+  color: var(--color-white);
+}
+
+.dark .text {
+  color: var(--color-background);
+}
+
+/* ---------- light (About): 748px photo from the top, fading into the page colour ---------- */
+
+.light .photo {
+  bottom: auto;
+  height: 748px;
+}
+
+.light .photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgba(246, 246, 238, 0) 46.7%, rgba(246, 246, 238, 0.4) 88.1%),
+    linear-gradient(0deg, rgba(246, 246, 238, 0) 37.1%, var(--color-background) 87.4%);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+.light .overlay {
+  gap: var(--space-m);
+  padding: var(--space-xl) var(--page-margin);
+}
+
+.light .title {
+  color: var(--color-primary);
+}
+
+.light .text {
+  color: var(--color-black);
 }
 
 /* Figma tablet and mobile frames: text in mobile/content/main (18px Regular) */
@@ -56,9 +105,9 @@
   }
 }
 
-/* Figma mobile frame: the title and text run almost edge to edge (351px of 375px) */
+/* Figma mobile frame (dark): the title and text run almost edge to edge (351px of 375px) */
 @media (max-width: 767px) {
-  .overlay {
+  .dark .overlay {
     padding-inline: 12px;
   }
 }

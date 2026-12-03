@@ -1,0 +1,15 @@
+/* Figma: 16px padding, pc/content/secondary Bold white (16px below 1200px),
+   gradient fill, "primary downwards" shadow */
+.box {
+  margin: 0;
+  padding: var(--space-s);
+  list-style: none;
+  border-radius: var(--radius-standard);
+  background: linear-gradient(83deg, var(--color-gradient-start) 0%, var(--color-gradient-end) 100%);
+  color: var(--color-white);
+  font-size: var(--type-content-secondary-size);
+  font-weight: 700;
+  line-height: var(--line-height-content);
+  text-align: center;
+  filter: drop-shadow(0 5px 3.5px rgba(0, 0, 0, 0.2));
+}

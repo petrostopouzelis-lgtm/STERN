@@ -1,0 +1,14 @@
+.blur {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.blur span {
+  position: absolute;
+  inset: 0;
+  -webkit-backdrop-filter: blur(var(--b));
+  backdrop-filter: blur(var(--b));
+  -webkit-mask-image: linear-gradient(var(--angle), transparent var(--from), #000 var(--to));
+  mask-image: linear-gradient(var(--angle), transparent var(--from), #000 var(--to));
+}

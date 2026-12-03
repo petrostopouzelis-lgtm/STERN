@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { href } from "@/lib/routes";
 import { brands, defaultBrandId } from "@/config/brands";
-import { getHomeContent, spokenLanguages } from "@/content/home";
+import { getHomeContent } from "@/content/home";
 import Hero from "@/components/Hero/Hero";
 import Button from "@/components/Button/Button";
 import Divider from "@/components/Divider/Divider";
@@ -10,6 +10,7 @@ import LocationsMap from "@/components/LocationsMap/LocationsMap";
 import Panel from "@/components/Panel/Panel";
 import ServiceTile from "@/components/ServiceTile/ServiceTile";
 import CtaCard from "@/components/CtaCard/CtaCard";
+import LanguagesBox from "@/components/LanguagesBox/LanguagesBox";
 import styles from "./page.module.css";
 
 /* Home page (Figma "STERN Landing Page - Standard PC"). Text: content/home.js */
@@ -110,13 +111,7 @@ export default async function HomePage({ params }) {
           </h2>
           <p className={`content-main ${styles.justified}`}>{t.languages.text}</p>
         </div>
-        <ul className={styles.languagesBox}>
-          {spokenLanguages.map((item) => (
-            <li key={item.lang} lang={item.lang} dir={item.dir || "auto"}>
-              {item.text}
-            </li>
-          ))}
-        </ul>
+        <LanguagesBox className={styles.languagesBox} />
       </section>
 
       {/* Services */}

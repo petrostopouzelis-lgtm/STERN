@@ -159,7 +159,7 @@ export default async function MissionPage({ params }) {
       </section>
 
       <ConsultationBanner
-        image="/images/mission/consultation-banner.png"
+        image="/images/shared/consultation-banner.png"
         title={t.consultation.title}
         text={t.consultation.text}
         buttonLabel={t.consultation.button}
