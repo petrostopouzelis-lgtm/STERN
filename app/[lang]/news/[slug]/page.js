@@ -2,7 +2,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { href } from "@/lib/routes";
 import { getNewsContent, getPost, getPosts, posts, formatDate } from "@/content/news";
-import { getSidebarContent } from "@/content/sidebar";
+import { getSidebarContent, getSidebarGroups } from "@/content/sidebar";
 import Icon from "@/components/Icon/Icon";
 import PostCard from "@/components/PostCard/PostCard";
 import PostSidebar from "@/components/PostSidebar/PostSidebar";
@@ -10,16 +10,6 @@ import ConsultationBanner from "@/components/ConsultationBanner/ConsultationBann
 import styles from "./page.module.css";
 
 /* News post (Figma "STERN news post - Standard PC"). Text: content/news.js */
-
-/* Services in the "Care" group of the sidebar, linked to their card on the Services page */
-const SERVICES = [
-  ["treatmentCare", "treatment-care"],
-  ["basicCare", "basic-care"],
-  ["homeCare", "home-care"],
-  ["domesticHelp", "domestic-help"],
-  ["preventativeCare", "preventative-care"],
-  ["additionalServices", "additional-services"],
-];
 
 /* Every post is prerendered (generateStaticParams). The slug is still URL data on a
    client navigation between posts, so the dev-only instant-navigation check is
@@ -46,21 +36,6 @@ export default async function NewsPostPage({ params }) {
   const all = getPosts(lang);
   const others = all.filter((p) => p.slug !== slug);
 
-  /* Figma: the 4 newest posts, the two rights pages and the six services */
-  const sidebarGroups = [
-    { title: s.news, links: all.slice(0, 4).map((p) => ({ label: p.title, href: href("news", lang, p.slug) })) },
-    {
-      title: s.consultation,
-      links: [
-        { label: s.careReceiverRights, href: href("careReceiverRights", lang) },
-        { label: s.careTakerRights, href: href("careTakerRights", lang) },
-      ],
-    },
-    {
-      title: s.care,
-      links: SERVICES.map(([key, id]) => ({ label: s.services[key], href: `${href("services", lang)}#service-${id}` })),
-    },
-  ];
 
   return (
     <>
@@ -89,7 +64,7 @@ export default async function NewsPostPage({ params }) {
           <div className={styles.body}>
             {post.body?.split("\n\n").map((paragraph) => <p key={paragraph.slice(0, 40)}>{paragraph}</p>)}
           </div>
-          <PostSidebar title={s.title} groups={sidebarGroups} className={styles.sidebar} />
+          <PostSidebar title={s.title} groups={getSidebarGroups(lang)} className={styles.sidebar} />
         </div>
       </article>
 

@@ -104,3 +104,23 @@
 .link:hover .linkLabel {
   color: var(--color-primary);
 }
+
+/* Career post "Our Job Openings": no open/close, pc/content/highlighted title, 8px to the links */
+.plain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: calc(var(--space-m) - var(--border-width-card));
+}
+
+.plainTitle {
+  font-size: var(--type-content-main-size);
+  font-weight: 600;
+  line-height: var(--line-height-content);
+  color: var(--color-primary);
+}
+
+/* Figma: 16px between the job links */
+.plain .links {
+  gap: var(--space-s);
+}

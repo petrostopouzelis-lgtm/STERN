@@ -11,9 +11,10 @@
   gap: var(--space-s);
 }
 
+/* pc/content/highlighted (20px SemiBold); 18px Bold below 1200px */
 .label {
   font-size: var(--type-content-main-size);
-  font-weight: 500;
+  font-weight: 600;
   line-height: var(--line-height-content);
   color: var(--color-primary);
 }
@@ -22,10 +23,14 @@
   padding-top: var(--space-xs);
 }
 
+/* Figma "text box": 8px / 24px padding (the 1px transparent border, which shows in
+   forced-colours mode, is part of it) */
 .control {
   width: 100%;
-  padding: var(--space-xs) var(--space-m);
+  min-width: 0;
+  padding: calc(var(--space-xs) - 1px) calc(var(--space-m) - 1px);
   border: 1px solid transparent;
+  font-family: inherit;
   border-radius: var(--radius-standard);
   background: var(--color-white);
   color: var(--color-black);
@@ -43,29 +48,41 @@
   outline-offset: 0;
 }
 
+/* Figma: 138px high */
 textarea.control {
+  display: block;
+  height: 138px;
+  min-height: 138px;
   resize: vertical;
-  min-height: 136px;
 }
 
+/* Figma "CV & Cover Letter": white box, 16px padding, 138px high, 4px dashed line inside */
 .upload {
-  display: block;
+  display: flex;
+  height: 138px;
   padding: var(--space-s);
   border-radius: var(--radius-standard);
   background: var(--color-white);
   cursor: pointer;
 }
 
+/* Figma draws the dashes with the brand gradient; CSS dashed borders take one
+   colour, so the light end of the gradient is used (see README) */
 .uploadInner {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 96px;
-  border: 3px dashed var(--color-gradient-end);
+  padding: var(--space-xs);
+  border: 4px dashed var(--color-gradient-end);
   border-radius: var(--radius-standard);
   color: var(--color-primary);
   font-size: var(--type-content-main-size);
-  font-weight: 500;
+  font-weight: 600;
+  line-height: var(--line-height-content);
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .upload:hover .uploadInner,
@@ -76,6 +93,13 @@ textarea.control {
 .upload:focus-within {
   outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
+}
+
+@media (max-width: 1199px) {
+  .label,
+  .uploadInner {
+    font-weight: 700;
+  }
 }
 
 @media (max-width: 767px) {

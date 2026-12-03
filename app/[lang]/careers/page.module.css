@@ -1,0 +1,192 @@
+/* Careers page.
+   Desktop  >= 1200px: Figma 1280 frame
+   Tablet   768-1199px: Figma 834 frame (mobile type styles)
+   Mobile   < 768px:    Figma 393 frame */
+
+/* ---------- intro: photo beside the text ---------- */
+
+/* Figma "Frame 66": 665px high, 56px top/bottom, the 413px row centred */
+.intro {
+  display: flex;
+  align-items: center;
+  min-height: 665px;
+  padding-block: var(--space-xl);
+}
+
+.introInner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-l);
+}
+
+/* Figma: 413px high, standard radius and shadow (the red dashed border is a
+   designer's note, left out) */
+.photo {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 413px;
+  overflow: hidden;
+  border-radius: var(--radius-standard);
+  box-shadow: var(--shadow-standard);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.introText {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.introHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.eyebrow,
+.title {
+  color: var(--color-primary);
+}
+
+.introBody,
+.justified {
+  font-size: var(--type-content-main-size);
+  line-height: var(--line-height-content);
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Figma: 40px button padding (32px below 1200px) */
+.introText .teamButton {
+  padding-inline: var(--space-l);
+}
+
+/* ---------- job openings ---------- */
+
+/* Figma "Frame 67": 56px top/bottom, 40px between text and cards */
+.openings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  padding-block: var(--space-xl);
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+/* Figma: two cards side by side, 24px apart */
+.jobs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jobs > li {
+  display: flex;
+}
+
+.jobs > li > * {
+  flex: 1;
+}
+
+/* ---------- application ---------- */
+
+/* Figma "Frame 11": 56px top/bottom, 24px gaps */
+.apply {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding-block: var(--space-xl);
+  scroll-margin-top: var(--space-xl);
+}
+
+.applyHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+/* Figma: "How to apply" 8px above the text */
+.how {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.how h3 {
+  color: var(--color-primary);
+}
+
+/* a blank line between the two paragraphs, as in Figma */
+.howText {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--type-content-main-size) * 1.4);
+  font-size: var(--type-content-main-size);
+  line-height: var(--line-height-content);
+}
+
+/* ---------- tablet + mobile ---------- */
+
+@media (max-width: 1199px) {
+  /* Figma: 16px top/bottom, the row sets the height */
+  .intro {
+    min-height: 0;
+    padding-block: var(--space-s);
+  }
+
+  .introInner {
+    gap: 32px;
+  }
+
+  .introText .teamButton {
+    padding-inline: 32px;
+  }
+
+  /* Figma: 40px top/bottom, 32px between text and cards */
+  .openings {
+    gap: 32px;
+    padding-block: var(--space-l);
+  }
+
+  /* Figma: the stacked cards are the same height */
+  .jobs {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 1fr;
+  }
+
+  .apply {
+    padding-block: var(--space-l);
+  }
+}
+
+/* ---------- mobile (Figma 393 frame) ---------- */
+
+@media (max-width: 767px) {
+  /* Figma: photo (174px) on top of the text */
+  .introInner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .photo {
+    flex: none;
+    height: 174px;
+  }
+
+  .introText {
+    flex: none;
+  }
+}

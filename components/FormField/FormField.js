@@ -36,16 +36,30 @@ export default function FormField({
   );
 }
 
-/** Dashed upload box (Figma "CV & Cover Letter" / "Upload File"). */
-export function FileUpload({ id, label, buttonLabel, accept }) {
+/**
+ * Dashed upload box (Figma "CV & Cover Letter" / "Upload File").
+ * fileName: shown in place of the button text once files are chosen (the parent
+ * keeps it, via onChange).
+ */
+export function FileUpload({ id, label, buttonLabel, accept, multiple = false, required = false, fileName, onChange }) {
   return (
     <div className={styles.field}>
       <span className={styles.label} id={`${id}-label`}>
         {label}
       </span>
       <label htmlFor={id} className={styles.upload}>
-        <span className={styles.uploadInner}>{buttonLabel}</span>
-        <input id={id} name={id} type="file" accept={accept} className="visually-hidden" aria-labelledby={`${id}-label`} />
+        <span className={styles.uploadInner}>{fileName || buttonLabel}</span>
+        <input
+          id={id}
+          name={id}
+          type="file"
+          accept={accept}
+          multiple={multiple}
+          required={required}
+          onChange={onChange}
+          className="visually-hidden"
+          aria-labelledby={`${id}-label`}
+        />
       </label>
     </div>
   );

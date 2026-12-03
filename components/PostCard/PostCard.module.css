@@ -7,7 +7,8 @@
   box-shadow: var(--shadow-standard);
 }
 
-.vertical {
+.vertical,
+.split {
   flex-direction: column;
 }
 
@@ -21,7 +22,8 @@
 }
 
 /* Figma sizes are measured to the middle of the 3px border */
-.vertical .media {
+.vertical .media,
+.split .media {
   height: calc(240px - var(--border-width-card));
 }
 
@@ -45,7 +47,8 @@
   padding: var(--body-edge);
 }
 
-.vertical .body {
+.vertical .body,
+.split .body {
   padding-top: var(--space-m);
 }
 
@@ -69,7 +72,8 @@
 
 /* Figma: in the vertical card the title box is a fixed 59px (two lines), so
    cards side by side line up */
-.vertical .title {
+.vertical .title,
+.split .title {
   min-height: 59px;
 }
 
@@ -92,6 +96,27 @@
 
 .button {
   flex: none;
+}
+
+/* "split": image on the left on tablets (Figma Careers 834 frame) */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .split {
+    flex-direction: row;
+  }
+
+  .split .media {
+    width: calc(280px - var(--border-width-card));
+    height: auto;
+  }
+
+  .split .body {
+    padding-top: var(--body-edge);
+    padding-left: var(--space-m);
+  }
+
+  .split .title {
+    min-height: 0;
+  }
 }
 
 @media (max-width: 767px) {

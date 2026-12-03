@@ -4,6 +4,9 @@
  * labels are the sidebar's own (in German they differ from the Services page).
  */
 
+import { href } from "@/lib/routes";
+import { getPosts } from "@/content/news";
+
 const sidebar = {
   de: {
     title: "Weitere Beiträge",
@@ -41,4 +44,38 @@ const sidebar = {
 
 export function getSidebarContent(lang) {
   return sidebar[lang] || sidebar.de;
+}
+
+/* Services in the "Care" group, linked to their card on the Services page */
+const SERVICES = [
+  ["treatmentCare", "treatment-care"],
+  ["basicCare", "basic-care"],
+  ["homeCare", "home-care"],
+  ["domesticHelp", "domestic-help"],
+  ["preventativeCare", "preventative-care"],
+  ["additionalServices", "additional-services"],
+];
+
+/** Figma link groups: the 4 newest news posts, the two rights pages and the six services. */
+export function getSidebarGroups(lang) {
+  const s = getSidebarContent(lang);
+  return [
+    {
+      title: s.news,
+      links: getPosts(lang)
+        .slice(0, 4)
+        .map((p) => ({ label: p.title, href: href("news", lang, p.slug) })),
+    },
+    {
+      title: s.consultation,
+      links: [
+        { label: s.careReceiverRights, href: href("careReceiverRights", lang) },
+        { label: s.careTakerRights, href: href("careTakerRights", lang) },
+      ],
+    },
+    {
+      title: s.care,
+      links: SERVICES.map(([key, id]) => ({ label: s.services[key], href: `${href("services", lang)}#service-${id}` })),
+    },
+  ];
 }

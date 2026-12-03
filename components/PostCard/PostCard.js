@@ -6,6 +6,7 @@ import styles from "./PostCard.module.css";
 /**
  * News / job post card (Figma "blog post card pc").
  * layout: "vertical" (image on top) | "horizontal" (image on the left)
+ *         | "split" (vertical, but horizontal on tablets: Careers job cards)
  * id: heading id; the button is described by it, so the six "Learn More"
  *     links can be told apart by screen readers
  * dateTime: machine-readable date for <time> (date is the text shown)

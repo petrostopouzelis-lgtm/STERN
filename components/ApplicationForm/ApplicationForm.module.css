@@ -1,0 +1,66 @@
+/* Job application form (Figma Careers "Frame 11" form box).
+   Two fields per row, 16px apart; one per row below 768px. */
+
+/* Figma: bg 2 grey, standard radius, "primary downwards" shadow, 24px padding, 16px between rows */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-m);
+  border-radius: var(--radius-standard);
+  background: var(--color-surface-muted);
+  box-shadow: var(--shadow-downwards);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: var(--space-s);
+}
+
+/* Figma: the upload box is 264px wide, the message takes the rest */
+.messageRow {
+  grid-template-columns: minmax(0, 1fr) 264px;
+}
+
+/* content/small (16px), right-aligned */
+.note {
+  font-size: var(--type-content-small-size);
+  line-height: var(--line-height-content);
+  text-align: right;
+}
+
+.privacyLink {
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.privacyLink:hover {
+  text-decoration: underline;
+}
+
+/* Figma: the text, then the switch, 16px apart */
+.keep {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.keep .note {
+  flex: 1;
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 767px) {
+  .pair,
+  .messageRow {
+    grid-template-columns: 1fr;
+  }
+}

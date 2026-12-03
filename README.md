@@ -102,12 +102,13 @@ In components, always use the `--type-*-size` tokens for font sizes.
 | `Divider` | divider | gradient or `solid` (brand colour), plain or with logos in the middle |
 | `ServiceTile` | Treatment Care etc. | |
 | `CtaCard` | Consultation / News / Services | tones `primary`, `pale`, `blue` |
-| `PostCard` | blog post card | vertical / horizontal (horizontal turns vertical on phones, as in Figma); `id` names the button for screen readers; `dateTime` for `<time>` |
-| `PostSidebar` | Frame 129 ("Other Posts") | link groups in a box that opens and closes (`<details>`, open by default as on the Figma pages) |
+| `PostCard` | blog post card | vertical / horizontal (horizontal turns vertical on phones, as in Figma) / split (vertical, horizontal on tablets: Careers); `id` names the button for screen readers; `dateTime` for `<time>` |
+| `PostSidebar` | Frame 129 ("Other Posts") | link groups in a box that opens and closes (`<details>`; `open` sets the start state: open on news posts, closed on job posts); `collapsible={false}` for the plain "Our Job Openings" box. The shared link groups come from `getSidebarGroups` in `content/sidebar.js` |
 | `Accordion` | Frame 131 / Read More | native `<details>`, large and small |
 | `ContactInfo` | contact info | `breakLabel` puts "Email:" etc. on its own line below 1200px (Contact page) |
 | `ContactForm` | Contact form (Frame 11) | labels on the left (column at least 136px, wider for long German labels), on top on phones; no backend yet |
-| `FormField`, `FileUpload` | text box, upload | label on top or left |
+| `FormField`, `FileUpload` | text box, upload | label on top or left; the upload box shows the chosen file names |
+| `ApplicationForm` | Careers form (Frame 11) | two fields per row, one on phones; no backend yet |
 | `Panel` | framed boxes | gradient border; padding measured like Figma's centred stroke |
 | `Hero` | Frame 5 (home) / Frame 87 (Services) | photo header with progressive blur; variant `home` (darkened, 749px) or `page` (556 / 703 / 426px) |
 | `ConsultationBanner` | Frame 67 ("Let's talk through your options") | photo, title, text, white button; tone `dark` (blurred dark overlay, Mission) or `light` (photo fading into the page colour, About, Services). Pages whose frames differ set `--banner-height`, `--banner-photo-height`, `--banner-text-weight`, `--banner-button-padding` |
@@ -198,6 +199,17 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - The Locations card spreads its content over the card height as in Figma, so the Careers card sets the height of both.
   - Privacy note: two lines in English, one in German, as in Figma.
   - Photos are decorative (empty `alt`). The hero photo from Figma is 1024px wide; it sits behind a blur, so the size doesn't show.
+- **Careers**
+  - Jobs live in `content/careers.js`, one slug per job for both languages (`/karriere/<slug>`, `/en/careers/<slug>`), all prerendered. Only the nursing job has a full text in Figma; the accountant page shows the summary until `body` is added. Author and date are the same placeholders as on the news posts.
+  - German page: Figma has "Karriere" as both the eyebrow and the title (English: "Careers" / "Grow with us"). Built as in Figma; a German title is needed.
+  - The application form has no backend yet (same as the contact form): connect it in `components/ApplicationForm/ApplicationForm.js`. Figma has no success or error messages.
+  - "Keep my application for future roles" starts switched off, although Figma shows it on: keeping applications for later needs the applicant's active consent (GDPR).
+  - The upload box accepts PDF and Word files (several at once) and shows the chosen file names. Figma draws its dashed line with the brand gradient; CSS dashed lines take one colour, so the light end is used.
+  - Job cards: vertical on desktop and phones, image on the left on tablets (Figma). The fixed summary height in the Figma cards isn't copied (see News); cards in a row or stack still share one height.
+  - "Meet our team" links to `/team` (no design yet, 404), like the About page. The red dashed border around the team photo is left out.
+  - Job post "Apply Now" goes to the form on the Careers page (`#apply`). "Our Job Openings" lists all jobs; "Other Posts" starts closed, as in Figma.
+  - Text fixes: English "(12 months, You can …)" written with a lower-case "you"; German job text "motivated" written "motivierte"; the empty last bullet under "Your tasks" is left out. "Your contact person" is plain text in Figma (not a heading like "Your profile"); kept.
+  - The contact person's email in the job text is a Gmail address (see the open issues below).
 - **Header menu** keeps the Figma hover (bold, slightly larger) without shifting neighbouring items. At large text sizes the menu wraps to two lines instead of overflowing.
 
 ## Open design and content issues (from the Figma review)
@@ -233,6 +245,7 @@ Missing designs:
 - [x] Locations (DE/EN, desktop / tablet / mobile)
 - [x] News and news post (DE/EN, desktop / tablet / mobile)
 - [x] Contact (DE/EN, desktop / tablet / mobile; form not connected)
-- [ ] Other pages (careers, career post, care rights posts)
+- [x] Careers and job post (DE/EN, desktop / tablet / mobile; form not connected)
+- [ ] Care rights posts
 - [ ] Legal pages (need content)
 - [ ] Cookie banner, analytics (if any), forms backend, search
