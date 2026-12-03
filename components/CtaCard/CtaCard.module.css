@@ -1,0 +1,39 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-m);
+  padding: var(--space-m);
+  border-radius: var(--radius-card-large);
+  color: var(--color-white);
+  filter: drop-shadow(0 5px 3.5px rgba(0, 0, 0, 0.2));
+}
+
+.primary {
+  background: var(--color-primary);
+}
+
+/* NOTE: white text on the pale pink fails WCAG AA contrast (about 2.2:1).
+   Kept as designed for now, see README "Open design issues". */
+.pale {
+  background: var(--color-accent-pale);
+}
+
+.blue {
+  background: var(--color-accent-blue);
+}
+
+.iconSlot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 71px;
+  height: 56px;
+}
+
+.text {
+  font-size: var(--type-content-secondary-size);
+  font-weight: 700;
+  line-height: var(--line-height-content);
+  text-align: center;
+}

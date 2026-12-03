@@ -1,0 +1,20 @@
+.panel {
+  border: var(--border-width-card) solid transparent;
+  border-radius: var(--radius-standard);
+  background:
+    linear-gradient(var(--color-background), var(--color-background)) padding-box,
+    var(--gradient-brand-horizontal) border-box;
+  box-shadow: var(--shadow-downwards);
+}
+
+.large {
+  padding: var(--space-3xl) var(--space-l);
+}
+
+.medium {
+  padding: var(--space-l);
+}
+
+.small {
+  padding: var(--space-m);
+}

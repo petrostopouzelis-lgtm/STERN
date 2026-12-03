@@ -1,0 +1,64 @@
+.line {
+  --diamond: 8px;
+  position: relative;
+  height: 2px;
+  margin-inline: calc(var(--diamond) / 2 + 2px);
+  background: var(--gradient-brand-horizontal);
+}
+
+/* diamond ends */
+.line::before,
+.line::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: var(--diamond);
+  height: var(--diamond);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.line::before {
+  left: calc(var(--diamond) / -2 - 2px);
+  background: var(--color-gradient-start);
+}
+
+.line::after {
+  right: calc(var(--diamond) / -2 - 2px);
+  background: var(--color-gradient-end);
+}
+
+.withContent {
+  display: flex;
+  align-items: center;
+  gap: var(--space-l);
+}
+
+.withContent .line {
+  flex: 1 1 0;
+}
+
+/* In the decorated version, Figma only puts a diamond on the outer ends */
+.left::after,
+.right::before {
+  display: none;
+}
+
+.left {
+  background: var(--color-primary);
+}
+
+.right {
+  background: var(--color-primary);
+}
+
+.left::before,
+.right::after {
+  background: var(--color-primary);
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  flex: none;
+}

@@ -1,0 +1,36 @@
+import { NextResponse } from "next/server";
+import { germanPathToInternal, switchLanguagePath } from "./lib/routes";
+
+/**
+ * Language routing
+ *  - /en/...      English, served as is (app/[lang]/... with lang = "en")
+ *  - /de/...      redirected to the German URL without "/de"
+ *  - everything else is German: rewritten internally to /de/<internal slug>
+ *
+ * Later, this is also where the domain (Frankfurt / Offenbach / Rodgau)
+ * can be read from the Host header and passed on to the app.
+ */
+export function proxy(request) {
+  const { pathname } = request.nextUrl;
+
+  if (pathname === "/en" || pathname.startsWith("/en/")) {
+    return NextResponse.next();
+  }
+
+  if (pathname === "/de" || pathname.startsWith("/de/")) {
+    const url = request.nextUrl.clone();
+    const englishLike = "/en" + pathname.slice(3);
+    url.pathname = switchLanguagePath(englishLike, "de");
+    return NextResponse.redirect(url, 308);
+  }
+
+  const url = request.nextUrl.clone();
+  const internal = germanPathToInternal(pathname);
+  url.pathname = internal === "/" ? "/de" : `/de${internal}`;
+  return NextResponse.rewrite(url);
+}
+
+export const config = {
+  // Skip Next.js internals, API routes and any file with an extension (images, icons, fonts).
+  matcher: ["/((?!_next/|api/|.*\\..*).*)"],
+};

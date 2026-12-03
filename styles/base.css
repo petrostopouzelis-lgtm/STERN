@@ -1,0 +1,154 @@
+/* Base element styles and a small set of shared utility classes. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-page);
+  color: var(--text-default);
+  font-family: var(--font-sans);
+  font-size: var(--type-content-main-size);
+  line-height: var(--line-height-content);
+  font-variation-settings: "opsz" 14;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, ul, ol {
+  margin: 0;
+}
+
+img, svg, video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Layout ---------- */
+
+.container {
+  width: min(100% - 2 * var(--page-margin), var(--container-max));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-2xl);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-s);
+  top: -100px;
+  z-index: 100;
+  padding: var(--space-xs) var(--space-s);
+  background: var(--color-white);
+  color: var(--color-primary);
+  border-radius: var(--radius-standard);
+  box-shadow: var(--shadow-standard);
+}
+
+.skip-link:focus {
+  top: var(--space-s);
+}
+
+/* ---------- Typography (Figma text styles) ---------- */
+
+.title-main {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--type-title-main-size);
+  line-height: var(--line-height-heading);
+  color: var(--text-heading);
+}
+
+.title-secondary {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--type-title-secondary-size);
+  line-height: var(--line-height-heading);
+  color: var(--text-heading);
+}
+
+.header-main {
+  font-family: var(--font-sans);
+  font-weight: var(--type-header-main-weight);
+  font-size: var(--type-header-main-size);
+  line-height: var(--line-height-heading);
+  color: var(--text-heading);
+}
+
+.header-secondary {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--type-header-secondary-size);
+  line-height: var(--line-height-heading);
+  color: var(--text-heading);
+}
+
+.content-main {
+  font-size: var(--type-content-main-size);
+  line-height: var(--line-height-content);
+}
+
+.content-secondary {
+  font-size: var(--type-content-secondary-size);
+  line-height: var(--line-height-content);
+}
+
+.eyebrow {
+  font-size: var(--type-content-main-size);
+  line-height: var(--line-height-content);
+  color: var(--text-heading);
+}

@@ -1,0 +1,90 @@
+import { DM_Sans, DM_Serif_Text } from "next/font/google";
+import { notFound } from "next/navigation";
+import { brands, defaultBrandId, brandStyleVars } from "@/config/brands";
+import { locales, hasLocale } from "@/lib/i18n";
+import { href } from "@/lib/routes";
+import { a11yBootScript } from "@/lib/a11y";
+import { getDictionary } from "@/dictionaries";
+import TopBar from "@/components/TopBar/TopBar";
+import Header from "@/components/Header/Header";
+import Footer from "@/components/Footer/Footer";
+import "@/styles/tokens.css";
+import "@/styles/base.css";
+
+// Fonts are downloaded at build time and served from this site (no requests to Google: GDPR).
+const dmSans = DM_Sans({
+  subsets: ["latin", "latin-ext"],
+  axes: ["opsz"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const dmSerifText = DM_Serif_Text({
+  weight: "400",
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-dm-serif-text",
+  display: "swap",
+});
+
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+export const metadata = {
+  title: { default: brands[defaultBrandId].companyName, template: "%s | STERN" },
+  alternates: { languages: { de: "/", en: "/en" } },
+};
+
+export default async function RootLayout({ children, params }) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+
+  const dict = getDictionary(lang);
+  // Only Frankfurt for now. Later: pick the brand from the request's domain
+  // (see config/brands.js -> getBrandForHost and proxy.js).
+  const brand = brands[defaultBrandId];
+
+  const navItems = [
+    { label: dict.nav.about, href: href("about", lang) },
+    { label: dict.nav.services, href: href("services", lang) },
+    { label: dict.nav.news, href: href("news", lang) },
+    { label: dict.nav.contact, href: href("contact", lang) },
+    { label: dict.nav.careers, href: href("careers", lang) },
+  ];
+
+  const footerLinks = [
+    { label: dict.footer.privacy, href: href("privacy", lang) },
+    { label: dict.footer.cookies, href: href("cookies", lang) },
+    { label: dict.footer.legalNotice, href: href("legalNotice", lang) },
+    { label: dict.footer.accessibility, href: href("accessibility", lang) },
+    { label: dict.footer.feedback, href: href("feedback", lang) },
+    { label: dict.footer.sitemap, href: href("sitemap", lang) },
+  ];
+
+  return (
+    <html
+      lang={lang}
+      className={`${dmSans.variable} ${dmSerifText.variable}`}
+      style={brandStyleVars(brand)}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: a11yBootScript }} />
+      </head>
+      <body>
+        <a href="#main" className="skip-link">
+          {dict.skipToContent}
+        </a>
+        <TopBar lang={lang} dict={dict} brand={brand} />
+        <Header items={navItems} homeHref={href("home", lang)} labels={dict.header} />
+        <main id="main">{children}</main>
+        <Footer
+          links={footerLinks}
+          copyright={dict.footer.copyright}
+          homeHref={href("home", lang)}
+          homeLabel={dict.header.home}
+        />
+      </body>
+    </html>
+  );
+}

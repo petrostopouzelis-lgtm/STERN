@@ -1,0 +1,138 @@
+/*
+ * STERN design tokens
+ * Source: Figma "2025-STERN-website-redesign-PT", page "design system" (node 2:2).
+ *
+ * Brand colours (--brand-*) are NOT set here: they come from config/brands.js
+ * and are written onto <html> by app/[lang]/layout.js, so each domain
+ * (Frankfurt, Offenbach, Rodgau) can swap them. Everything else is shared.
+ *
+ * Sizes use rem (16px base) so the accessibility "Text size" control can
+ * scale the whole type scale by changing the root font size.
+ */
+
+:root {
+  /* ---------- Colour: brand (fallbacks = Frankfurt) ---------- */
+  --color-primary: var(--brand-primary, #2f6a57);            /* color/primary frankfurt/full */
+  --color-primary-light: var(--brand-primary-light, #97f4d6); /* color/primary frankfurt/light */
+  --color-gradient-start: var(--brand-gradient-start, #2f6a57);
+  --color-gradient-end: var(--brand-gradient-end, #5cd0ab);   /* gradient end used across Figma (not a named variable) */
+
+  /* Brand gradient. Figma uses slightly different angles per component;
+     45deg is the most common one (top bar, buttons on hover). */
+  --gradient-brand: linear-gradient(45deg, var(--color-gradient-start) 0%, var(--color-gradient-end) 100%);
+  --gradient-brand-horizontal: linear-gradient(87deg, var(--color-gradient-start) 0%, var(--color-gradient-end) 100%);
+
+  /* ---------- Colour: elementary ---------- */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-light-gray: #eaeaea;      /* color/elementary/light gray */
+  --color-background: #f6f6ee;      /* color/elementary/background 1 */
+  --color-surface-muted: #e2e1db;   /* grey section bands on About/Services pages (sampled, not a Figma variable) */
+
+  /* ---------- Colour: accents ---------- */
+  --color-accent-pale: #eb9d9d;     /* color/accent/pale */
+  --color-accent-blue: #102542;     /* color/accent/blue */
+  --color-accent-red: #f02d3a;      /* color/accent/red (emergency only) */
+
+  /* ---------- Semantic aliases ---------- */
+  --text-default: var(--color-black);
+  --text-heading: var(--color-primary);
+  --text-on-primary: var(--color-white);
+  --surface-page: var(--color-background);
+  --surface-card: var(--color-white);
+  --focus-ring: var(--color-accent-blue);
+
+  /* ---------- Typography: families ---------- */
+  --font-serif: var(--font-dm-serif-text), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  /* ---------- Typography: scale (desktop, Figma "pc typography") ---------- */
+  --type-title-main-size: 3rem;          /* 48px  DM Serif Text */
+  --type-title-secondary-size: 2.25rem;  /* 36px  DM Serif Text */
+  --type-header-main-size: 1.75rem;      /* 28px  DM Sans Medium */
+  --type-header-main-weight: 500;
+  --type-header-secondary-size: 1.5rem;  /* 24px  DM Sans Medium */
+  --type-button-main-size: 1.25rem;      /* 20px  DM Sans Bold */
+  --type-button-secondary-size: 1.125rem;/* 18px  DM Sans Bold */
+  --type-content-main-size: 1.25rem;     /* 20px  DM Sans Regular */
+  --type-content-secondary-size: 1.125rem; /* 18px DM Sans Regular */
+
+  --line-height-heading: 1.2;
+  --line-height-content: 1.4;
+  --line-height-button: 1;
+
+  /* ---------- Spacing (Figma spacing/*) ---------- */
+  --space-xs: 0.5rem;   /* 8px  spacing/xs */
+  --space-s: 1rem;      /* 16px spacing/s */
+  --space-m: 1.5rem;    /* 24px spacing/m */
+  --space-l: 2.5rem;    /* 40px spacing/l */
+  --space-xl: 3.5rem;   /* 56px spacing/xl as used on the pages (the variable itself says 40, see README) */
+  --space-2xl: 4rem;    /* 64px section padding used on PC pages */
+  --space-3xl: 5rem;    /* 80px */
+
+  /* ---------- Layout ---------- */
+  --page-margin: 4rem;          /* 64px side margin on 1280px PC frames */
+  --container-max: 90rem;       /* 1440px content width on 1920px widescreen frames (240px margins) */
+  --header-height: 7.5rem;      /* 120px PC header */
+
+  /* ---------- Shape ---------- */
+  --radius-standard: 0.5rem;    /* rounded corners/standard 8px */
+  --radius-card-large: 1.5rem;  /* 24px CTA cards */
+  --radius-pill: 3.5rem;        /* 56px buttons */
+  --border-width-card: 3px;
+
+  /* ---------- Effects (Figma effect styles) ---------- */
+  --shadow-standard: 0 0 10px rgba(0, 0, 0, 0.25);      /* "primary standard" */
+  --shadow-downwards: 0 5px 7px rgba(0, 0, 0, 0.2);     /* "primary downwards" */
+  --shadow-button-3d:                                     /* "button 3d effect" */
+    inset 0 3px 6.2px rgba(255, 255, 255, 0.25),
+    inset 0 -13px 8.1px rgba(0, 0, 0, 0.07);
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ---------- Typography: mobile scale (Figma "mobile typography") ---------- */
+@media (max-width: 767px) {
+  :root {
+    --type-title-main-size: 2.25rem;       /* 36px */
+    --type-title-secondary-size: 1.75rem;  /* 28px */
+    --type-header-main-size: 1.5rem;       /* 24px */
+    --type-header-main-weight: 600;        /* SemiBold on mobile */
+    --type-header-secondary-size: 1.25rem; /* 20px */
+    --type-button-main-size: 1.125rem;     /* 18px */
+    --type-button-secondary-size: 1rem;    /* 16px */
+    --type-content-main-size: 1.125rem;    /* 18px */
+    --type-content-secondary-size: 1rem;   /* 16px */
+
+    --page-margin: 1.5rem;                 /* 24px mobile side margin */
+    --space-2xl: 2.5rem;
+    --space-3xl: 3rem;
+  }
+}
+
+/* Tablet frames are 834px wide with 40px margins */
+@media (min-width: 768px) and (max-width: 1199px) {
+  :root {
+    --page-margin: 2.5rem;
+  }
+}
+
+/* ---------- Accessibility menu: high contrast ---------- */
+/* What "High Contrast" should change is not specified in Figma.
+   This is a conservative first pass: drop the light gradient end so white
+   text always sits on the dark brand colour, and darken muted text. */
+:root[data-contrast="high"] {
+  --color-gradient-end: var(--color-primary);
+  --color-primary-light: var(--color-primary);
+  --color-accent-pale: #9e3b3b;
+  --color-surface-muted: #ffffff;
+}
+
+/* ---------- Accessibility menu: animations off ---------- */
+:root[data-motion="off"] {
+  --duration-fast: 0ms;
+  --duration-base: 0ms;
+}

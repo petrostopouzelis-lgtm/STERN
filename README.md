@@ -1,0 +1,142 @@
+# STERN website
+
+Website for **Ambulante Alten- und Krankenpflege Stern GmbH** (Frankfurt), built from the Figma file
+[2025-STERN-website-redesign-PT](https://www.figma.com/design/RTTzAvpT9hgzyJgwNUFo2C/2025-STERN-website-redesign-PT).
+
+This repo is the handover build: design system and pages, ready for implementation and hosting.
+
+- Next.js 16 (App Router), plain JavaScript, plain CSS (CSS Modules + custom properties). No TypeScript, no Tailwind.
+- No CMS yet. Text lives in `dictionaries/` and page files, so it can move to a CMS or a small `/admin` later.
+- German is the main language at `/`, English at `/en`.
+- One codebase for three domains (Frankfurt, Offenbach, Rodgau). Only Frankfurt is built; the others differ only in logo and colours.
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
+npm run lint
+```
+
+Fonts (DM Sans, DM Serif Text) come from `next/font/google`: they are downloaded at build time and served
+from the site itself, so visitors' browsers never contact Google (GDPR). The build needs internet access.
+
+**Component overview:** <http://localhost:3000/design-system> (German chrome) and `/en/design-system`. It shows every token
+and component with its Figma name. It is `noindex` and can be removed before launch.
+
+## Folder structure
+
+```
+app/[lang]/            all pages; [lang] is "de" or "en"
+  layout.js            <html>, fonts, top bar, header, footer
+  page.js              home (placeholder until the pages are built)
+  design-system/       component overview for design review
+components/            one folder per component: Component.js + Component.module.css
+config/brands.js       per-domain brand: company name, contact details, colours, logos
+dictionaries/          UI text (de.js, en.js): menu, footer, labels
+lib/routes.js          every page's English and German URL
+lib/i18n.js            locales
+lib/a11y.js            accessibility settings (storage key + boot script)
+proxy.js               German URL rewriting (Next 16 "Proxy" = former Middleware)
+styles/tokens.css      design tokens (colours, type, spacing, radius, shadows, motion)
+styles/base.css        reset, base typography, .container, utilities
+public/brand/          logos (Frankfurt, Offenbach, Rodgau)
+public/icons/          SVG icons exported from Figma
+```
+
+## Languages and URLs
+
+All pages live in `app/[lang]/<english-slug>/`. German URLs are rewritten internally:
+
+| Visitor URL         | Served from                 |
+| ------------------- | --------------------------- |
+| `/`                 | `app/[lang]/page.js` (de)   |
+| `/ueber-uns`        | `app/[lang]/about-us` (de)  |
+| `/en/about-us`      | `app/[lang]/about-us` (en)  |
+| `/de/...`           | 308 redirect to the German URL |
+
+To add a page: add it to `lib/routes.js` with its English folder name and German slug, then create
+`app/[lang]/<english-slug>/page.js`. Always link with `href("key", lang)` from `lib/routes.js`, never a hard-coded path,
+so both languages stay correct. The language switcher (`components/TopBar/LanguageSwitcher.js`) uses the same table.
+
+## Brands and domains
+
+`config/brands.js` holds each brand. Its colours are written onto `<html>` as `--brand-*` custom properties, and
+`styles/tokens.css` reads them (`--color-primary: var(--brand-primary, #2f6a57)`). Every component uses the tokens,
+so a new brand needs only its colours and logos.
+
+To switch by domain later: fill in `offenbach` / `rodgau` in `brands.js`, map hostnames in `domains`, and in
+`app/[lang]/layout.js` replace `brands[defaultBrandId]` with `getBrandForHost(host)` (read the host from
+`headers()`, or pass it from `proxy.js`). The Offenbach and Rodgau logos are already in `public/brand/`.
+
+## Design tokens
+
+All in `styles/tokens.css`, named after the Figma variables. Sizes are in `rem` (16px base) so the text-size slider
+in the accessibility menu scales the whole layout.
+
+| Group      | Tokens |
+| ---------- | ------ |
+| Colour     | `--color-primary` #2F6A57, `--color-primary-light` #97F4D6, `--gradient-brand` (#2F6A57 → #5CD0AB, 45°), `--color-background` #F6F6EE, `--color-light-gray`, accents pale #EB9D9D / blue #102542 / red #F02D3A |
+| Type       | `.title-main` 48, `.title-secondary` 36 (DM Serif Text); `.header-main` 28, `.header-secondary` 24, `.content-main` 20, `.content-secondary` 18 (DM Sans). Mobile sizes switch automatically below 768px. |
+| Spacing    | `--space-xs` 8, `-s` 16, `-m` 24, `-l` 40, `-xl` 56, `-2xl` 64, `-3xl` 80 |
+| Layout     | `--page-margin` 64 / 40 tablet / 24 mobile, `--container-max` 1440 |
+| Shape      | `--radius-standard` 8, `--radius-card-large` 24, `--radius-pill`, `--border-width-card` 3 |
+| Breakpoints | mobile < 768, tablet 768–1199, desktop ≥ 1200 (header switches to the burger menu below 1100) |
+
+## Components
+
+| Component | Figma name | Notes |
+| --------- | ---------- | ----- |
+| `TopBar` | top bar | accessibility menu, language switcher, emergency button (`tel:` link) |
+| `AccessibilityMenu` | Accssibility Dropdown | high contrast, animations on/off, text size 100–150%; saved in `localStorage`, applied before first paint |
+| `Header` | PC Header / mobile Header | desktop menu + search; burger panel below 1100px |
+| `Footer` | footer | |
+| `Button` | pc primary/secondary button | variants `primary`, `light`, `outline-light`, `emergency`; renders a link or a button |
+| `Icon` | icons | CSS mask, so the colour follows the brand |
+| `Logo` | STERN logo | `full` / `monogram`, `primary` / `white` |
+| `Divider` | divider | plain, or with logos in the middle |
+| `ServiceTile` | Treatment Care etc. | |
+| `CtaCard` | Consultation / News / Services | tones `primary`, `pale`, `blue` |
+| `PostCard` | blog post card | vertical / horizontal |
+| `Accordion` | Frame 131 / Read More | native `<details>`, large and small |
+| `ContactInfo` | contact info | |
+| `FormField`, `FileUpload` | text box, upload | label on top or left |
+| `Panel` | framed boxes | gradient border |
+| `BulletList` | pointer | |
+| `Toggle`, `Slider` | toggle, slider | used in the accessibility menu |
+
+## Decisions taken in the build (please review)
+
+- **German URLs** (`/ueber-uns`, `/leistungen`, `/pflege-fuer-mich` …) are a proposal; Figma has none. Change them in `lib/routes.js`.
+- **Text not in Figma** is marked `// not in Figma` in `dictionaries/*.js`: screen-reader labels (skip link, menu open/close, logo link) and the German accessibility-menu labels. German copy needs a review.
+- **Button text is not capitalised.** Figma uses `text-transform: capitalize`, which would turn German sentences into Wrong Capitalisation. Text is shown as written.
+- **Emergency contact** is a `tel:` link to the emergency number in `config/brands.js` (Figma doesn't define the action).
+- **Search** opens the search field as in Figma, but there is no search backend or results page yet.
+- **High contrast** (no Figma design): replaces gradients with solid brand colour and darkens the light accents. See `:root[data-contrast="high"]` in `tokens.css`.
+- **Animations off** sets all motion durations to 0. The OS "reduce motion" setting does the same.
+- **Spacing**: Figma's `spacing/l` and `spacing/xl` are both 40, but the pages use 56 between sections, so `--space-xl` is 56.
+- **Header menu** keeps the Figma hover (bold, slightly larger) without shifting neighbouring items. At large text sizes the menu wraps to two lines instead of overflowing.
+
+## Open design and content issues (from the Figma review)
+
+Accessibility (WCAG 2.2 AA / BFSG):
+- White text on the pale pink card (#EB9D9D) and on the light end of the gradient (#5CD0AB) fails contrast (about 2.1:1 and 1.9:1; AA needs 4.5:1). Darker shades or dark text are needed.
+- Justified body text (used in several Figma sections and the horizontal post card) creates uneven gaps; left-aligned is recommended.
+
+Placeholder content still in Figma:
+- Contact email `info@medicare-frankfurt.de` and a Gmail address on the contact page: please confirm the real address.
+- "Wiesbaden" in one location text, "John Doe" as post author, © 2024 (English) vs © 2026 (German) in the footer.
+- Red dashed borders around team photos (look like a designer's note).
+
+Missing designs:
+- Team page, legal pages (privacy, cookies, legal notice, accessibility statement), feedback form, site map, consultation booking, search results.
+- Behaviour of the services carousel/scroll on the home page.
+
+## Status
+
+- [x] Design tokens, brand config, DE/EN routing
+- [x] Core components and `/design-system` overview
+- [ ] Pages (home, about, mission, services, care for myself / a loved one, locations, news, contact, careers, posts)
+- [ ] Legal pages (need content)
+- [ ] Cookie banner, analytics (if any), forms backend, search

@@ -1,0 +1,87 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: var(--line-height-button);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: var(--shadow-button-3d);
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard);
+}
+
+/* Figma: 16px vertical padding around cap-height-trimmed text = 46px tall */
+.main {
+  font-size: var(--type-button-main-size);
+  padding: calc(var(--space-s) - 0.15em) var(--space-m);
+}
+
+.secondary {
+  font-size: var(--type-button-secondary-size);
+  padding: calc(var(--space-s) - 0.15em) var(--space-m);
+}
+
+.fullWidth {
+  display: flex;
+  width: 100%;
+}
+
+.label {
+  /* keep long labels readable on narrow screens */
+  white-space: normal;
+}
+
+/* ---------- variants ---------- */
+
+.primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.primary:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-black);
+}
+
+.light {
+  background-color: var(--color-white);
+  color: var(--color-black);
+}
+
+.light:hover {
+  background-color: var(--color-primary-light);
+}
+
+.outline-light {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+}
+
+.outline-light:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-black);
+}
+
+.emergency {
+  background-color: var(--color-accent-red);
+  color: var(--color-white);
+  outline: 2px solid var(--color-white);
+  outline-offset: -2px;
+}
+
+.emergency:hover {
+  background-color: #c81f2b;
+}
+
+.emergency:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
