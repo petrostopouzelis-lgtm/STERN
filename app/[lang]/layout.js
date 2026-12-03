@@ -5,6 +5,8 @@ import { locales, hasLocale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import { a11yBootScript } from "@/lib/a11y";
 import { getDictionary } from "@/dictionaries";
+import { getHomeContent } from "@/content/home";
+import { SITE_URL, SITE_NAME, describe } from "@/lib/seo";
 import TopBar from "@/components/TopBar/TopBar";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
@@ -30,10 +32,18 @@ export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
-export const metadata = {
-  title: { default: brands[defaultBrandId].companyName, template: "%s | STERN" },
-  alternates: { languages: { de: "/", en: "/en" } },
-};
+/* Defaults for every page; each page adds its own title, description, canonical
+   URL and language versions through pageMetadata() (lib/seo.js). */
+export async function generateMetadata({ params }) {
+  const { lang } = await params;
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: SITE_NAME, template: "%s | STERN" },
+    description: describe(getHomeContent(lang).hero.text),
+    applicationName: SITE_NAME,
+    formatDetection: { telephone: false, email: false, address: false },
+  };
+}
 
 export default async function RootLayout({ children, params }) {
   const { lang } = await params;

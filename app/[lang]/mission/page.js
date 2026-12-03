@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { href } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
 import { getMissionContent } from "@/content/mission";
 import Divider from "@/components/Divider/Divider";
 import Icon from "@/components/Icon/Icon";
@@ -20,7 +21,8 @@ const OVERVIEW = [
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  return { title: getMissionContent(lang).metaTitle };
+  const t = getMissionContent(lang);
+  return pageMetadata({ route: "mission", lang, title: t.metaTitle, description: t.intro.text, image: "/images/mission/hands.png" });
 }
 
 export default async function MissionPage({ params }) {

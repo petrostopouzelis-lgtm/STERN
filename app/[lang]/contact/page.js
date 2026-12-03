@@ -1,5 +1,8 @@
 import Image from "next/image";
 import { href } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
+import { organizationLd } from "@/lib/structured-data";
+import JsonLd from "@/components/JsonLd/JsonLd";
 import { brands, defaultBrandId } from "@/config/brands";
 import { getContactContent } from "@/content/contact";
 import Button from "@/components/Button/Button";
@@ -15,7 +18,8 @@ import styles from "./page.module.css";
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  return { title: getContactContent(lang).metaTitle };
+  const t = getContactContent(lang);
+  return pageMetadata({ route: "contact", lang, title: t.metaTitle, description: t.intro.text, image: "/images/contact/hero.png" });
 }
 
 function LinkCard({ id, image, imageFit, title, text, button, buttonShort, buttonHref, spread = false }) {
@@ -51,6 +55,7 @@ export default async function ContactPage({ params }) {
 
   return (
     <>
+      <JsonLd data={organizationLd(lang)} />
       {/* Intro over a blurred photo: text and emergency number beside the contact box */}
       <section className={styles.hero} aria-labelledby="contact-title">
         <Image src="/images/contact/hero.png" alt="" fill priority sizes="100vw" className={styles.heroImage} />

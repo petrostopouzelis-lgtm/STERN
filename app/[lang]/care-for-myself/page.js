@@ -1,4 +1,5 @@
 import { getCareContent } from "@/content/care";
+import { pageMetadata } from "@/lib/seo";
 import CareGuide from "@/components/CareGuide/CareGuide";
 
 /* "Care for myself" (Figma "STERN Care For Myself Page - Standard PC"). Text: content/care.js */
@@ -11,7 +12,8 @@ const IMAGES = {
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  return { title: getCareContent("myself", lang).metaTitle };
+  const t = getCareContent("myself", lang);
+  return pageMetadata({ route: "careForMyself", lang, title: t.metaTitle, description: t.intro.text, image: "/images/care/myself-intro.jpg" });
 }
 
 export default async function CareForMyselfPage({ params }) {

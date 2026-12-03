@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { href } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
 import { getServicesContent } from "@/content/services";
 import Hero from "@/components/Hero/Hero";
 import Logo from "@/components/Logo/Logo";
@@ -23,7 +24,8 @@ const SERVICES = [
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  return { title: getServicesContent(lang).metaTitle };
+  const t = getServicesContent(lang);
+  return pageMetadata({ route: "services", lang, title: t.metaTitle, description: t.hero.text, image: "/images/services/hero.png" });
 }
 
 export default async function ServicesPage({ params }) {

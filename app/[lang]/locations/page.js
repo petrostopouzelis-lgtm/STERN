@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { href } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
 import { brands, defaultBrandId } from "@/config/brands";
 import { getLocationsContent } from "@/content/locations";
 import Button from "@/components/Button/Button";
@@ -17,7 +18,8 @@ const PARTNERS = [
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  return { title: getLocationsContent(lang).metaTitle };
+  const t = getLocationsContent(lang);
+  return pageMetadata({ route: "locations", lang, title: t.metaTitle, description: t.intro.text });
 }
 
 export default async function LocationsPage({ params }) {

@@ -3,6 +3,8 @@ import { href } from "@/lib/routes";
 import { getRightsPost } from "@/content/rights";
 import { formatDate } from "@/content/news";
 import { getSidebarContent, getSidebarGroups } from "@/content/sidebar";
+import { articleLd } from "@/lib/structured-data";
+import JsonLd from "@/components/JsonLd/JsonLd";
 import Accordion from "@/components/Accordion/Accordion";
 import ConsultationBanner from "@/components/ConsultationBanner/ConsultationBanner";
 import Icon from "@/components/Icon/Icon";
@@ -26,6 +28,9 @@ export default function RightsPost({ route, lang }) {
 
   return (
     <>
+      <JsonLd
+        data={articleLd({ url: href(route, lang), title: t.title, description: t.lead, image: t.image, date: t.date, author: t.author, lang })}
+      />
       <article className={styles.article} aria-labelledby={titleId}>
         <header className={`container ${styles.head}`}>
           <div className={styles.photo}>

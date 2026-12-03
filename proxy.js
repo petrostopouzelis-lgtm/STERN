@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
-import { germanPathToInternal, switchLanguagePath } from "./lib/routes";
+import { englishSlugToGermanPath, germanPathToInternal, switchLanguagePath } from "./lib/routes";
 
 /**
  * Language routing
  *  - /en/...      English, served as is (app/[lang]/... with lang = "en")
  *  - /de/...      redirected to the German URL without "/de"
+ *  - German URL with an English slug (/about-us): redirected to /ueber-uns
  *  - everything else is German: rewritten internally to /de/<internal slug>
  *
  * Later, this is also where the domain (Frankfurt / Offenbach / Rodgau)
@@ -21,6 +22,13 @@ export function proxy(request) {
     const url = request.nextUrl.clone();
     const englishLike = "/en" + pathname.slice(3);
     url.pathname = switchLanguagePath(englishLike, "de");
+    return NextResponse.redirect(url, 308);
+  }
+
+  const german = englishSlugToGermanPath(pathname);
+  if (german) {
+    const url = request.nextUrl.clone();
+    url.pathname = german;
     return NextResponse.redirect(url, 308);
   }
 

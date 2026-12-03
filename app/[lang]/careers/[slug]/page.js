@@ -1,6 +1,9 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { href } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
+import { jobPostingLd, breadcrumbLd } from "@/lib/structured-data";
+import JsonLd from "@/components/JsonLd/JsonLd";
 import { getCareersContent, getJob, getJobs, jobs } from "@/content/careers";
 import { formatDate } from "@/content/news";
 import { getSidebarContent, getSidebarGroups } from "@/content/sidebar";
@@ -22,7 +25,19 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { lang, slug } = await params;
   const job = getJob(slug, lang);
-  return job ? { title: job.title, description: job.excerpt } : {};
+  return job ? pageMetadata({ route: "careers", rest: slug, lang, title: job.title, description: job.excerpt, image: job.image }) : {};
+}
+
+/* Job text as simple HTML for the JobPosting data (escaped) */
+const escapeHtml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+function jobDescriptionHtml(job) {
+  if (!job.body) return `<p>${escapeHtml(job.excerpt)}</p>`;
+  const intro = job.body.intro.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+  const sections = job.body.sections
+    .map((s) => `<h2>${escapeHtml(s.title)}</h2><ul>${s.items.map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ul>`)
+    .join("");
+  return intro + sections;
 }
 
 export default async function CareerPostPage({ params }) {
@@ -35,8 +50,20 @@ export default async function CareerPostPage({ params }) {
   const jobLinks = getJobs(lang).map((j) => ({ label: j.title, href: href("careers", lang, j.slug) }));
   const c = job.contact;
 
+  const url = href("careers", lang, slug);
+
   return (
     <article className={styles.article} aria-labelledby="job-title">
+      <JsonLd
+        data={[
+          jobPostingLd({ url, title: job.title, description: jobDescriptionHtml(job), date: job.date }),
+          breadcrumbLd([
+            { name: lang === "en" ? "Home" : "Startseite", path: href("home", lang) },
+            { name: t.metaTitle, path: href("careers", lang) },
+            { name: job.title, path: url },
+          ]),
+        ]}
+      />
       <header className={`container ${styles.head}`}>
         <div className={styles.photo}>
           <Image src={job.image} alt="" fill priority sizes="(max-width: 767px) 100vw, 350px" className={styles.image} />

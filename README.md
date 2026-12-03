@@ -32,6 +32,8 @@ app/[lang]/            all pages; [lang] is "de" or "en"
   layout.js            <html>, fonts, top bar, header, footer
   page.js              home page (+ page.module.css)
   design-system/       component overview for design review
+app/sitemap.js         /sitemap.xml (both languages)
+app/robots.js          /robots.txt
 components/            one folder per component: Component.js + Component.module.css
 config/brands.js       per-domain brand: company name, contact details, colours, logos, partner sites
 content/               page text, one file per page (home.js …), German and English
@@ -39,6 +41,8 @@ dictionaries/          UI text (de.js, en.js): menu, footer, labels
 lib/routes.js          every page's English and German URL
 lib/i18n.js            locales
 lib/a11y.js            accessibility settings (storage key + boot script)
+lib/seo.js             site address, page metadata (canonical, hreflang, previews)
+lib/structured-data.js schema.org data (business, articles, jobs, breadcrumbs)
 proxy.js               German URL rewriting (Next 16 "Proxy" = former Middleware)
 styles/tokens.css      design tokens (colours, type, spacing, radius, shadows, motion)
 styles/base.css        reset, base typography, .container, utilities
@@ -71,6 +75,17 @@ so a new brand needs only its colours and logos.
 To switch by domain later: fill in `offenbach` / `rodgau` in `brands.js`, map hostnames in `domains`, and in
 `app/[lang]/layout.js` replace `brands[defaultBrandId]` with `getBrandForHost(host)` (read the host from
 `headers()`, or pass it from `proxy.js`). The Offenbach and Rodgau logos are already in `public/brand/`.
+
+## SEO
+
+- **Domain:** set `NEXT_PUBLIC_SITE_URL` (see `.env.example`) to the live address before launch, e.g. in the hosting settings. Canonical links, hreflang, the sitemap, `robots.txt`, link previews and the structured data use it. Until it is set they point to `http://localhost:3000`.
+- **Per page** (`pageMetadata()` in `lib/seo.js`): title (`<page> | STERN`), meta description, canonical URL, German / English versions (`hreflang`, German as `x-default`), Open Graph and Twitter preview with the page's own photo. Descriptions are taken from each page's intro text in Figma (whole sentences up to about 160 characters). Better, hand-written descriptions can replace them: pass `description` in the page's `generateMetadata`.
+- **`/sitemap.xml`** (`app/sitemap.js`): all built pages, news posts and jobs in both languages, each with its other language version. Pages without a design yet (team, legal pages) are left out; add them to `PAGES` when they exist.
+- **`/robots.txt`** (`app/robots.js`): everything may be crawled except `/design-system`, which is also marked `noindex`.
+- **Structured data** (JSON-LD, `lib/structured-data.js`): the care service as a `MedicalBusiness` (name, address, phone, fax, email, logo) on the home and contact pages; `NewsArticle` and breadcrumbs on news posts; `Article` on the two care rights posts; `JobPosting` and breadcrumbs on job posts. Only facts shown on the site are used. Before launch: the email (see open issues) and the "John Doe" author placeholder are in this data too; job posts have no closing date (`validThrough`) or employment type, add them to `content/careers.js` and `jobPostingLd` when known. Check with Google's Rich Results Test once the site is live.
+- **One address per page:** a German URL typed with the English slug (`/about-us`) is redirected (308) to the German one (`/ueber-uns`); `/de/...` already redirects to the URL without `/de`.
+- Already in place from the build: `lang` on `<html>` per language, one `<h1>` per page, `alt` on every image (empty for decorative photos), fonts served from this site, images through `next/image` (sizes, lazy loading).
+- Not done (needs input): a Google Search Console / Bing account, opening hours for the business data, a dedicated 1200 × 630 preview image (the page photos are used now), a web app manifest and app icons (only the favicon exists).
 
 ## Design tokens
 
@@ -258,5 +273,6 @@ Missing designs:
 - [x] Contact (DE/EN, desktop / tablet / mobile; form not connected)
 - [x] Careers and job post (DE/EN, desktop / tablet / mobile; form not connected)
 - [x] Care rights posts (DE/EN, desktop / tablet / mobile)
+- [x] SEO basics (metadata, hreflang, sitemap, robots, structured data; domain to be set)
 - [ ] Legal pages (need content)
 - [ ] Cookie banner, analytics (if any), forms backend, search

@@ -1,6 +1,9 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { href } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
+import { articleLd, breadcrumbLd } from "@/lib/structured-data";
+import JsonLd from "@/components/JsonLd/JsonLd";
 import { getNewsContent, getPost, getPosts, posts, formatDate } from "@/content/news";
 import { getSidebarContent, getSidebarGroups } from "@/content/sidebar";
 import Icon from "@/components/Icon/Icon";
@@ -23,7 +26,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { lang, slug } = await params;
   const post = getPost(slug, lang);
-  return post ? { title: post.title, description: post.excerpt } : {};
+  return post
+    ? pageMetadata({ route: "news", rest: slug, lang, title: post.title, description: post.excerpt, image: post.image, type: "article", published: post.date })
+    : {};
 }
 
 export default async function NewsPostPage({ params }) {
@@ -37,8 +42,20 @@ export default async function NewsPostPage({ params }) {
   const others = all.filter((p) => p.slug !== slug);
 
 
+  const url = href("news", lang, slug);
+
   return (
     <>
+      <JsonLd
+        data={[
+          articleLd({ type: "NewsArticle", url, title: post.title, description: post.excerpt, image: post.image, date: post.date, author: post.author, lang }),
+          breadcrumbLd([
+            { name: lang === "en" ? "Home" : "Startseite", path: href("home", lang) },
+            { name: t.metaTitle, path: href("news", lang) },
+            { name: post.title, path: url },
+          ]),
+        ]}
+      />
       <article className={styles.article} aria-labelledby="post-title">
         <header className={`container ${styles.head}`}>
           <div className={styles.photo}>

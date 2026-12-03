@@ -1,4 +1,5 @@
 import { href } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
 import { getNewsContent, getPosts, formatDate } from "@/content/news";
 import PostCard from "@/components/PostCard/PostCard";
 import styles from "./page.module.css";
@@ -7,7 +8,8 @@ import styles from "./page.module.css";
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  return { title: getNewsContent(lang).metaTitle };
+  const t = getNewsContent(lang);
+  return pageMetadata({ route: "news", lang, title: t.metaTitle, description: t.intro });
 }
 
 export default async function NewsPage({ params }) {

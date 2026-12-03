@@ -1,5 +1,8 @@
 import Image from "next/image";
 import { href } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
+import { organizationLd } from "@/lib/structured-data";
+import JsonLd from "@/components/JsonLd/JsonLd";
 import { brands, defaultBrandId } from "@/config/brands";
 import { getHomeContent } from "@/content/home";
 import Hero from "@/components/Hero/Hero";
@@ -24,6 +27,11 @@ const SERVICE_TILES = [
   { key: "additionalServices", icon: "additional-services" },
 ];
 
+export async function generateMetadata({ params }) {
+  const { lang } = await params;
+  return pageMetadata({ route: "home", lang, description: getHomeContent(lang).hero.text, image: "/images/home/hero.png" });
+}
+
 export default async function HomePage({ params }) {
   const { lang } = await params;
   const t = getHomeContent(lang);
@@ -34,6 +42,7 @@ export default async function HomePage({ params }) {
 
   return (
     <>
+      <JsonLd data={organizationLd(lang)} />
       <Hero
         image="/images/home/hero.png"
         title={t.hero.title}

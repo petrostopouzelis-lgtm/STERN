@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { href } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
 import { brands, defaultBrandId } from "@/config/brands";
 import { getAboutContent } from "@/content/about";
 import Button from "@/components/Button/Button";
@@ -20,7 +21,8 @@ const PHOTO_BLUR_NARROW = blurLayers(5.9, 79.5, 93.6);
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  return { title: getAboutContent(lang).metaTitle };
+  const t = getAboutContent(lang);
+  return pageMetadata({ route: "about", lang, title: t.metaTitle, description: t.intro.title + " " + t.intro.text.join(" "), image: "/images/about/team.jpg" });
 }
 
 export default async function AboutPage({ params }) {

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { href } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
 import { getCareersContent, getJobs } from "@/content/careers";
 import { formatDate } from "@/content/news";
 import ApplicationForm from "@/components/ApplicationForm/ApplicationForm";
@@ -11,7 +12,8 @@ import styles from "./page.module.css";
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  return { title: getCareersContent(lang).metaTitle };
+  const t = getCareersContent(lang);
+  return pageMetadata({ route: "careers", lang, title: t.metaTitle, description: t.intro.text, image: "/images/careers/team.jpg" });
 }
 
 export default async function CareersPage({ params }) {
