@@ -1,0 +1,37 @@
+import Link from "next/link";
+import { href } from "@/lib/routes";
+import { getCollection } from "@/lib/store";
+import { fill } from "../../_lib/dictionary";
+import { getAdminText } from "../../_lib/lang";
+import { toRows } from "../../_lib/rows";
+import Icon from "../../_components/Icon";
+import ItemTable from "../../_components/ItemTable";
+import ListNotices from "../../_components/ListNotices";
+import PageHead from "../../_components/PageHead";
+
+export const instant = false;
+
+export async function generateMetadata() {
+  const { t } = await getAdminText();
+  return { title: t.list.jobsTitle };
+}
+
+export default async function ListPage({ searchParams }) {
+  const [{ lang, t }, params, items] = await Promise.all([getAdminText(), searchParams, getCollection("jobs")]);
+  return (
+    <>
+      <PageHead
+        title={t.list.jobsTitle}
+        sub={fill(t.list.jobsSub, { n: items.length })}
+        actions={
+          <Link href="/admin/careers/new" className="ad-button">
+            <Icon name="plus" size={16} />
+            {t.list.newJob}
+          </Link>
+        }
+      />
+      <ListNotices params={params} items={items} route="careers" path="/admin/careers" t={t} hrefFor={href} />
+      <ItemTable rows={toRows(items, "careers", lang)} collection="jobs" back="/admin/careers" t={t} full empty={t.list.emptyJobs} />
+    </>
+  );
+}

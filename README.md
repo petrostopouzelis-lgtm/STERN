@@ -32,7 +32,10 @@ app/[lang]/            all pages; [lang] is "de" or "en"
   layout.js            <html>, fonts, top bar, header, footer
   page.js              home page (+ page.module.css)
   design-system/       component overview for design review
-app/admin/             /admin: login, list, add and delete news posts and jobs
+app/admin/             /admin: login, overview, lists, add and delete news posts and jobs
+  (panel)/             pages behind the login (sidebar layout)
+  _components/         admin UI (form, live preview, tables, launch check)
+  _lib/                admin UI text (DE/EN dictionary), language cookie
 app/media/[file]/      serves images uploaded in /admin (/media/<file>)
 app/sitemap.js         /sitemap.xml (both languages)
 app/robots.js          /robots.txt
@@ -47,6 +50,7 @@ lib/seo.js             site address, page metadata (canonical, hreflang, preview
 lib/structured-data.js schema.org data (business, articles, jobs, breadcrumbs)
 lib/store.js           news posts and jobs (JSON files in data/, cached, seeded from content/)
 lib/admin-auth.js      /admin login (signed cookie)
+lib/slug.js            post addresses from titles (shared by the admin form and the server)
 proxy.js               German URL rewriting (Next 16 "Proxy" = former Middleware)
 styles/tokens.css      design tokens (colours, type, spacing, radius, shadows, motion)
 styles/base.css        reset, base typography, .container, utilities
@@ -83,11 +87,13 @@ To switch by domain later: fill in `offenbach` / `rodgau` in `brands.js`, map ho
 
 ## Admin (news and jobs)
 
-**<http://localhost:3000/admin>** (on the live site: `/admin`). Lists all news posts and jobs, newest first, and lets you add and delete them. There is no editing: to change a post, delete it and add it again.
+**<http://localhost:3000/admin>** (on the live site: `/admin`). An overview with the newest posts and jobs and a launch check, a list page each for news and jobs (search, and tabs for all / own / mockups), and a form for adding. There is no editing: to change a post, delete it and add it again.
 
-- **Login:** username `123`, password `123` for now. **Change it before launch** with the environment variables `ADMIN_USERNAME` and `ADMIN_PASSWORD` (see `.env.example`); the admin shows a red warning while the default is in use. Optional `ADMIN_SESSION_SECRET` signs the login cookie (by default it is derived from the login, so changing the password logs everyone out). A login lasts 8 hours. `/admin` is `noindex` and blocked in `robots.txt`.
-- **Figma mockups:** the 6 news posts and 2 jobs from Figma are marked as mockups: striped yellow with a "delete before launch" label, and a count at the top. Delete them (or replace them with real posts) before the site goes live.
-- **Adding:** image (JPG, PNG, WebP or AVIF, max 8 MB, landscape), date (older dates are fine, the lists are sorted by date), author, and per language title, summary (card and search engines) and text. The URL is made from the English title unless you type one. News: optional intro under the title (otherwise the summary), text with an empty line between paragraphs. Jobs: intro text, two lists ("Ihr Profil" / "Ihre Aufgaben", one point per line) and a contact person (name, phone, email; company and address come from the brand). German and English title and summary are required. The contact box heading on job posts is "Ihre Ansprechpartnerin" (feminine, from Figma): change it in `content/careers.js` if the contact is a man.
+- **Language:** the admin itself is in German or English (switch at the bottom of the sidebar or on the login page; remembered in a cookie). Posts are always written in both languages.
+- **Launch check:** on the overview, the steps left before going live: delete the Figma mockups (one button deletes all of them, after a confirmation), add your own posts, change the login, set the site address (`NEXT_PUBLIC_SITE_URL`).
+- **Login:** username `123`, password `123` for now. **Change it before launch** with the environment variables `ADMIN_USERNAME` and `ADMIN_PASSWORD` (see `.env.example`); the admin shows a warning in the sidebar and the launch check while the default is in use. Optional `ADMIN_SESSION_SECRET` signs the login cookie (by default it is derived from the login, so changing the password logs everyone out). A login lasts 8 hours. `/admin` is `noindex` and blocked in `robots.txt`.
+- **Figma mockups:** the 6 news posts and 2 jobs from Figma are marked as mockups: amber rows with a "Mockup" label, counted at the top of the overview and in the launch check. Delete them (one by one or all at once) before the site goes live.
+- **Adding:** image (JPG, PNG, WebP or AVIF, max 8 MB, landscape), date (older dates are fine, the lists are sorted by date), author, and per language title, summary (card and search engines) and text. The URL is made from the English title unless you type one. News: optional intro under the title (otherwise the summary), text with an empty line between paragraphs. Jobs: intro text, two lists ("Ihr Profil" / "Ihre Aufgaben", one point per line) and a contact person (name, phone, email; company and address come from the brand). German and English title and summary are required. The form checks the fields before sending, shows how many are missing per language, keeps everything you typed if something is wrong, and warns before leaving with unsaved changes. A live preview shows the post's card as it will look on the site and its Google result, in the language being edited. The contact box heading on job posts is "Ihre Ansprechpartnerin" (feminine, from Figma): change it in `content/careers.js` if the contact is a man.
 - **Publishing:** saving or deleting updates the lists, the "Other Posts" boxes, the post pages and the sitemap straight away, no new build needed. One known gap: a deleted post that was already there at build time (e.g. a mockup) can still open once more at its own address; the next visit shows the 404 page. Nothing links to it anymore.
 - **Storage:** `data/news.json`, `data/jobs.json` and `data/uploads/` (set `DATA_DIR` to keep them elsewhere). On first start they are filled from `content/news.js` and `content/careers.js`. This needs a host with a normal, lasting disk (a VPS or a Node server, e.g. with a mounted volume) and **one** server instance; the folder must survive deploys and should be backed up. Serverless hosting (e.g. Vercel) does not keep files, so there the store would have to move to a database and the images to file storage (only `lib/store.js` and `app/media` change).
 - Uploads are served from `/media/<file>` (files added to `public/` after the build are not served by Next.js).
