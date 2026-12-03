@@ -1,0 +1,274 @@
+/* Care rights post.
+   Desktop  >= 1200px: Figma 1280 frame
+   Tablet   768-1199px: Figma 834 frame (mobile type styles)
+   Mobile   < 768px:    Figma 393 frame */
+
+/* Figma "Frame 67": 56px top/bottom, 40px between the header and the text */
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  padding-block: var(--space-xl);
+}
+
+/* ---------- header: photo (350px, as high as the text) beside the text ---------- */
+
+.head {
+  display: flex;
+  gap: var(--space-l);
+}
+
+.photo {
+  position: relative;
+  flex: none;
+  width: 350px;
+  overflow: hidden;
+  border-radius: var(--radius-standard);
+  box-shadow: var(--shadow-standard);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.headText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-s);
+}
+
+.eyebrow {
+  color: var(--color-primary);
+}
+
+.lead,
+.text {
+  font-size: var(--type-content-main-size);
+  line-height: var(--line-height-content);
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* content/small (16px) in brand colour */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s);
+  font-size: var(--type-content-small-size);
+  line-height: var(--line-height-content);
+  color: var(--color-primary);
+}
+
+/* ---------- "Navigate To" (tablet + mobile only) ---------- */
+
+.toc {
+  display: none;
+}
+
+.tocSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  font-size: var(--type-header-secondary-size);
+  font-weight: 500;
+  line-height: var(--line-height-heading);
+  color: var(--color-primary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.tocSummary::-webkit-details-marker {
+  display: none;
+}
+
+.tocSummary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+/* gradient triangle, points up when open */
+.tocArrow {
+  flex: none;
+  width: 24px;
+  height: 20px;
+  -webkit-mask: url(/icons/accordion-closed.svg) center / contain no-repeat;
+  mask: url(/icons/accordion-closed.svg) center / contain no-repeat;
+  background: var(--gradient-brand-horizontal);
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.tocDetails[open] .tocArrow {
+  transform: rotate(180deg);
+}
+
+/* Figma "Frame 180": four columns (two on phones), 16px apart, 16px under the title */
+.tocList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-s);
+  margin: var(--space-s) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tocList > li {
+  display: flex;
+}
+
+/* Figma: brand-colour box, 16px padding, standard radius and shadow, white 18px text */
+.tocLink {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 65px;
+  padding: var(--space-s);
+  border-radius: var(--radius-standard);
+  background: var(--color-primary);
+  box-shadow: var(--shadow-standard);
+  font-size: var(--type-content-main-size);
+  line-height: var(--line-height-content);
+  text-align: center;
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+.tocLink:hover {
+  text-decoration: underline;
+}
+
+/* ---------- text and "Other Posts" ---------- */
+
+/* text beside the 360px "Other Posts" box, 56px apart */
+.main {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xl);
+}
+
+/* Figma "Frame 138": 40px between the topics */
+.content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+/* links from "Navigate To" stop below the sticky header */
+.anchor {
+  scroll-margin-top: 120px;
+}
+
+/* Figma: title, text, bold notes and the "Read More" box, 16px apart */
+.topic {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.topicTitle {
+  color: var(--color-primary);
+}
+
+/* Figma: round bullets, brand colour, highlighted weight, the text indented 30px,
+   16px apart (one text box per note) */
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin: 0;
+  padding-left: 30px;
+  list-style: disc;
+  font-size: var(--type-content-main-size);
+  font-weight: 600;
+  line-height: var(--line-height-content);
+  text-align: justify;
+  hyphens: auto;
+  color: var(--color-primary);
+}
+
+.main .sidebar {
+  flex: none;
+}
+
+/* ---------- tablet + mobile ---------- */
+
+@media (max-width: 1199px) {
+  /* Figma: header 40px top/bottom, "Navigate To" 24px top/bottom,
+     text 32px top/bottom */
+  .article {
+    gap: 0;
+    padding-block: var(--space-l) 32px;
+  }
+
+  .head {
+    gap: 32px;
+  }
+
+  .toc {
+    display: block;
+    padding-block: calc(var(--space-l) + var(--space-m)) var(--space-m);
+  }
+
+  /* Figma: the text first, the "Other Posts" box under it on the right */
+  .main {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-l);
+    padding-top: 32px;
+  }
+
+  .content {
+    align-self: stretch;
+  }
+
+  .notes {
+    font-weight: 700;
+  }
+
+  /* Figma: banner 466px high, text in Semi Bold, 40px button padding */
+  .banner {
+    --banner-height: 466px;
+    --banner-text-weight: 600;
+    --banner-button-padding: var(--space-l);
+  }
+}
+
+/* ---------- mobile (Figma 393 frame) ---------- */
+
+@media (max-width: 767px) {
+  /* Figma: photo (262px) on top */
+  .head {
+    flex-direction: column;
+  }
+
+  .photo {
+    width: auto;
+    height: 262px;
+  }
+
+  .tocList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .main {
+    align-items: stretch;
+  }
+
+  .main .sidebar {
+    width: auto;
+  }
+
+  /* Figma: banner 553px high, the photo fills it, text in Bold */
+  .banner {
+    --banner-height: 553px;
+    --banner-photo-height: 100%;
+    --banner-text-weight: 700;
+  }
+}

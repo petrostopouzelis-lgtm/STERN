@@ -105,6 +105,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
 | `PostCard` | blog post card | vertical / horizontal (horizontal turns vertical on phones, as in Figma) / split (vertical, horizontal on tablets: Careers); `id` names the button for screen readers; `dateTime` for `<time>` |
 | `PostSidebar` | Frame 129 ("Other Posts") | link groups in a box that opens and closes (`<details>`; `open` sets the start state: open on news posts, closed on job posts); `collapsible={false}` for the plain "Our Job Openings" box. The shared link groups come from `getSidebarGroups` in `content/sidebar.js` |
 | `Accordion` | Frame 131 / Read More | native `<details>`, large and small |
+| `RightsPost` | care rights posts | header, "Navigate To" box (tablet and mobile), topics with "Read More" boxes, "Other Posts", light banner; text in `content/rights.js` |
 | `ContactInfo` | contact info | `breakLabel` puts "Email:" etc. on its own line below 1200px (Contact page) |
 | `ContactForm` | Contact form (Frame 11) | labels on the left (column at least 136px, wider for long German labels), on top on phones; no backend yet |
 | `FormField`, `FileUpload` | text box, upload | label on top or left; the upload box shows the chosen file names |
@@ -210,6 +211,16 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - Job post "Apply Now" goes to the form on the Careers page (`#apply`). "Our Job Openings" lists all jobs; "Other Posts" starts closed, as in Figma.
   - Text fixes: English "(12 months, You can …)" written with a lower-case "you"; German job text "motivated" written "motivierte"; the empty last bullet under "Your tasks" is left out. "Your contact person" is plain text in Figma (not a heading like "Your profile"); kept.
   - The contact person's email in the job text is a Gmail address (see the open issues below).
+- **Care rights posts** (`/rechte-pflegebeduerftige`, `/rechte-pflegepersonen`, `/en/care-receiver-rights`, `/en/care-taker-rights`)
+  - Both posts share `components/RightsPost`; the text is in `content/rights.js` (generated once from the Figma text, edit it there). Author and date are the same placeholders as on the news posts. The header photos are the ones from the two Care pages (same files in Figma).
+  - Tablet and mobile have the Figma "Navigate To" box under the header: closed at first, a grid of links to each topic when open (four columns on tablets, two on phones). Desktop has none, as in Figma.
+  - "Navigate To" on the receiver post: Figma lists eight buttons and leaves out "DiPA"; DiPA is added so every topic can be reached (it sits alone in a third row on tablets). The German labels ("Navigieren zu", "Einleitung", the topic names) are not in Figma: they are the German topic titles without the part in brackets. Please confirm.
+  - Figma has 24px space above and below "Navigate To" on three frames and none on the receiver mobile frame; 24px is used on all.
+  - The "Read More" boxes start closed; the long text is the open state of the Figma component.
+  - Text fixes: English receiver "are aids make home care …" written "Care aids make …"; German "Wohnraumanspassung" written "Wohnraumanpassung", "genutzten haben" written "genutzt haben", taker intro "einräumen … ein" written "räumen … ein"; a leading space removed in the German DiPA text.
+  - Taker post, "Job-protected leave": Figma repeats the "Accident insurance" note from "Social security" (English and German); the copy is left out.
+  - Receiver post, "Day & Night Care": its paragraph in Figma is the same as the one under "Short-Term Care" (English and German). Kept as in Figma; **the real text is needed.**
+  - The banner keeps the Figma size per frame (370 / 466 / 553px). Figma uses 20px banner text on the tablet frame; the shared banner uses 18px below 1200px, as on the other pages.
 - **Header menu** keeps the Figma hover (bold, slightly larger) without shifting neighbouring items. At large text sizes the menu wraps to two lines instead of overflowing.
 
 ## Open design and content issues (from the Figma review)
@@ -246,6 +257,6 @@ Missing designs:
 - [x] News and news post (DE/EN, desktop / tablet / mobile)
 - [x] Contact (DE/EN, desktop / tablet / mobile; form not connected)
 - [x] Careers and job post (DE/EN, desktop / tablet / mobile; form not connected)
-- [ ] Care rights posts
+- [x] Care rights posts (DE/EN, desktop / tablet / mobile)
 - [ ] Legal pages (need content)
 - [ ] Cookie banner, analytics (if any), forms backend, search

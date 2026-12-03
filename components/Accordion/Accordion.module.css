@@ -66,12 +66,13 @@
 
 /* ---------- small ("Read More") ---------- */
 
+/* Figma: 8px / 24px padding (24px open) with the 3px stroke inside it (40px closed) */
 .small {
-  padding: var(--space-xs) var(--space-m);
+  padding: calc(var(--space-xs) - var(--border-width-card)) calc(var(--space-m) - var(--border-width-card));
 }
 
 .small[open] {
-  padding: var(--space-m);
+  padding: calc(var(--space-m) - var(--border-width-card));
 }
 
 .small .title {
