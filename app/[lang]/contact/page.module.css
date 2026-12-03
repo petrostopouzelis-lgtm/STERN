@@ -1,0 +1,364 @@
+/* Contact page.
+   Desktop  >= 1200px: Figma 1280 frame
+   Tablet   768-1199px: Figma 834 frame (mobile type styles)
+   Mobile   < 768px:    Figma 393 frame */
+
+/* ---------- intro over the photo ---------- */
+
+/* Figma "Frame 5": 718px high, photo behind a page-coloured veil */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 718px;
+}
+
+.heroImage {
+  z-index: -1;
+  object-fit: cover;
+}
+
+/* Figma "Frame 8": 7.7px background blur, 49% page colour plus a fade to the
+   page colour at the bottom; 56px / 64px padding, 40px gap, both columns centred */
+.heroInner {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-l);
+  padding: var(--space-xl) var(--page-margin);
+  background:
+    linear-gradient(180deg, rgba(246, 246, 238, 0) 0%, var(--color-background) 100%),
+    rgba(246, 246, 238, 0.49);
+  -webkit-backdrop-filter: blur(7.7px);
+  backdrop-filter: blur(7.7px);
+}
+
+.heroText {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-l);
+}
+
+.eyebrow {
+  color: var(--color-primary);
+}
+
+/* Figma: 590px wide on desktop */
+.heroBody {
+  max-width: 590px;
+  font-size: var(--type-content-main-size);
+  line-height: var(--line-height-content);
+}
+
+/* Figma "Frame 77": red pill with the "button 3d effect", 16px / 24px padding,
+   10px gap, page-coloured 20px text; the icon sets the height (52px) */
+.emergency {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-s) var(--space-m);
+  border-radius: 40px;
+  background: var(--color-accent-red);
+  color: var(--color-background);
+  font-size: var(--type-content-main-size);
+  text-decoration: none;
+  box-shadow: var(--shadow-button-3d);
+}
+
+.emergency:hover {
+  background: #d81f2c;
+}
+
+.emergency:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Figma: 20px icon (15px on tablet, 37px on mobile) */
+.emergencyIcon {
+  display: flex;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+/* Figma trims the text box to the cap height (as the buttons do) */
+.emergencyText {
+  display: block;
+  line-height: 1;
+  margin-block: -0.15em;
+}
+
+.emergencyText strong {
+  font-weight: 700;
+}
+
+/* Figma "Frame 21": green box, 445px wide, 24px padding and gap, soft shadow */
+.contactBox {
+  flex: 0 0 445px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding: var(--space-m);
+  border-radius: var(--radius-standard);
+  background: var(--color-primary);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.25);
+  font-style: normal;
+}
+
+/* Figma: 20px text here (18px below 1200px) */
+.contactBox > p {
+  font-size: var(--type-content-main-size);
+}
+
+/* ---------- message form ---------- */
+
+/* Figma "Frame 11": 56px top/bottom, 24px gaps */
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding-block: var(--space-xl);
+}
+
+.messageHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.messageText {
+  font-size: var(--type-content-main-size);
+  line-height: var(--line-height-content);
+}
+
+/* ---------- careers / locations cards ---------- */
+
+/* Figma "Frame 46": grey band, 64px all round, 40px gaps */
+.cardsBand {
+  background: var(--color-surface-muted);
+}
+
+.cardsInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  padding-block: var(--space-2xl);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Figma "Consultation": page colour with a 23% photo (multiply), 3px brand
+   border, standard shadow */
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  overflow: hidden;
+  border: var(--border-width-card) solid var(--color-primary);
+  border-radius: var(--radius-standard);
+  background: var(--color-background);
+  box-shadow: var(--shadow-standard);
+}
+
+.cardPhoto {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.23;
+  mix-blend-mode: multiply;
+}
+
+.coverBottom .cardImage {
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+.contain .cardImage {
+  object-fit: contain;
+}
+
+/* Figma "Frame 65": 6.65px background blur, 40px padding and gaps; the
+   second card spreads its content over the shared height */
+.cardContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-l);
+  padding: calc(var(--space-l) - var(--border-width-card));
+  -webkit-backdrop-filter: blur(6.65px);
+  backdrop-filter: blur(6.65px);
+}
+
+/* Figma: the Locations card spaces its content out evenly (Figma ignores the
+   40px gap there), so the Careers card sets the shared height */
+.spread .cardContent {
+  gap: 0;
+}
+
+/* pc/title/secondary, centred, brand colour */
+.cardTitle {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--type-title-secondary-size);
+  line-height: var(--line-height-heading);
+  color: var(--color-primary);
+  text-align: center;
+}
+
+/* pc/content/highlighted (20px SemiBold); 18px Bold below 1200px */
+.cardText {
+  font-size: var(--type-content-main-size);
+  font-weight: 600;
+  line-height: var(--line-height-content);
+  text-align: center;
+}
+
+.shortLabel {
+  display: none;
+}
+
+/* ---------- tablet + mobile ---------- */
+
+@media (max-width: 1199px) {
+  /* Figma: stacked, 40px top/bottom, 32px gaps */
+  .heroInner {
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 32px;
+    padding: var(--space-l) 32px;
+  }
+
+  .heroText {
+    flex: none;
+    gap: 32px;
+  }
+
+  .heroBody {
+    max-width: none;
+  }
+
+  .emergencyIcon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .contactBox {
+    flex: none;
+  }
+
+  .message {
+    padding-block: var(--space-l);
+  }
+
+  /* Figma: 56px top/bottom, 40px sides, 32px gaps */
+  .cardsInner {
+    width: min(100% - 2 * var(--space-l), var(--container-max));
+    gap: 32px;
+    padding-block: var(--space-xl);
+  }
+
+  /* Figma: the divider row is 24px high, the 48px logo overflows it */
+  .logoDivider {
+    gap: 32px;
+  }
+
+  .logoDivider img {
+    margin-block: -12px;
+  }
+
+  .cards {
+    gap: var(--space-m);
+  }
+
+  .cardContent {
+    padding: calc(var(--space-m) - var(--border-width-card));
+  }
+
+  .cardText {
+    font-weight: 700;
+  }
+}
+
+/* ---------- tablet (Figma 834 frame) ---------- */
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .emergency {
+    align-self: flex-start;
+  }
+
+  /* Figma: the four lines in a 2 x 2 grid, 24px apart */
+  .contactBox {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- mobile (Figma 393 frame) ---------- */
+
+@media (max-width: 767px) {
+  /* Figma mobile frame: the content (677px) is taller than the 718px frame minus
+     its 40px padding, so Figma draws it about 20px from the top and bottom.
+     Built as drawn, so the band stays 718px high. */
+  .heroInner {
+    padding: 20px var(--page-margin);
+  }
+
+  /* Figma: full width, icon at the start, the two lines centred */
+  .emergency {
+    align-self: stretch;
+    justify-content: space-between;
+    font-size: var(--type-content-main-size);
+  }
+
+  .emergencyIcon {
+    width: 37px;
+    height: 37px;
+  }
+
+  .emergencyText {
+    flex: 1;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .emergencyLabel {
+    display: block;
+  }
+
+  /* Figma: the address runs on as one text */
+  .addressBreak {
+    display: none;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  /* Figma mobile card: content from the top with 40px gaps (the second card is just taller) */
+  .cardContent,
+  .spread .cardContent {
+    justify-content: flex-start;
+    gap: var(--space-l);
+  }
+
+  .wideLabel {
+    display: none;
+  }
+
+  .shortLabel {
+    display: inline;
+  }
+}

@@ -22,3 +22,9 @@
   color: inherit;
   text-underline-position: from-font;
 }
+
+@media (max-width: 1199px) {
+  .breakLabel .label {
+    display: block;
+  }
+}

@@ -105,7 +105,8 @@ In components, always use the `--type-*-size` tokens for font sizes.
 | `PostCard` | blog post card | vertical / horizontal (horizontal turns vertical on phones, as in Figma); `id` names the button for screen readers; `dateTime` for `<time>` |
 | `PostSidebar` | Frame 129 ("Other Posts") | link groups in a box that opens and closes (`<details>`, open by default as on the Figma pages) |
 | `Accordion` | Frame 131 / Read More | native `<details>`, large and small |
-| `ContactInfo` | contact info | |
+| `ContactInfo` | contact info | `breakLabel` puts "Email:" etc. on its own line below 1200px (Contact page) |
+| `ContactForm` | Contact form (Frame 11) | labels on the left (column at least 136px, wider for long German labels), on top on phones; no backend yet |
 | `FormField`, `FileUpload` | text box, upload | label on top or left |
 | `Panel` | framed boxes | gradient border; padding measured like Figma's centred stroke |
 | `Hero` | Frame 5 (home) / Frame 87 (Services) | photo header with progressive blur; variant `home` (darkened, 749px) or `page` (556 / 703 / 426px) |
@@ -187,6 +188,16 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - Vertical post cards: the title box is a fixed two-line height in Figma, kept (`min-height`) so cards side by side line up; the fixed four-line summary box isn't (longer summaries would be cut off).
   - The post page opts out of the dev-only instant-navigation check (`export const instant = false`): every post is prerendered, so there is nothing to stream.
   - The page section backgrounds in Figma (page colour at 49% plus a fade and a background blur) sit on the page colour and have no visible effect; left out.
+- **Contact**
+  - The form has no backend yet: submitting checks the required fields and sends nothing (nothing goes into the URL). Connect it in `components/ContactForm/ContactForm.js` (`handleSubmit`). Figma has no success or error messages; they are needed once it sends.
+  - The two name fields share the "Your Name" label; each field is announced by its own placeholder text ("First Name", "Last Name").
+  - The "Privacy Policy" link goes to the privacy page route, which has no design or content yet.
+  - Emergency pill: a `tel:` link to the emergency number. The phone number and email in the green box are links too.
+  - Mobile: the intro content is taller than Figma's 718px frame minus its padding, so Figma draws it about 20px from the edges. Built as drawn (20px padding, the band stays 718px).
+  - Mobile Locations card button says "View Locations" (Figma mobile frame). There is no German mobile frame, so German phones keep the full label.
+  - The Locations card spreads its content over the card height as in Figma, so the Careers card sets the height of both.
+  - Privacy note: two lines in English, one in German, as in Figma.
+  - Photos are decorative (empty `alt`). The hero photo from Figma is 1024px wide; it sits behind a blur, so the size doesn't show.
 - **Header menu** keeps the Figma hover (bold, slightly larger) without shifting neighbouring items. At large text sizes the menu wraps to two lines instead of overflowing.
 
 ## Open design and content issues (from the Figma review)
@@ -221,6 +232,7 @@ Missing designs:
 - [x] Care for a loved one (DE/EN, desktop / tablet / mobile)
 - [x] Locations (DE/EN, desktop / tablet / mobile)
 - [x] News and news post (DE/EN, desktop / tablet / mobile)
-- [ ] Other pages (contact, careers, career post, care rights posts)
+- [x] Contact (DE/EN, desktop / tablet / mobile; form not connected)
+- [ ] Other pages (careers, career post, care rights posts)
 - [ ] Legal pages (need content)
 - [ ] Cookie banner, analytics (if any), forms backend, search

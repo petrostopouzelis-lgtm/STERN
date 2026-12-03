@@ -1,0 +1,129 @@
+/* Contact form (Figma "Frame 11" form box).
+   Desktop >= 1200px and tablet: label column of 136px (wider when a German
+   label needs it), 24px to the fields. Mobile < 768px: labels on top. */
+
+/* Figma: bg 2 grey, standard radius, "primary downwards" shadow, 24px padding, 16px between rows */
+.form {
+  display: grid;
+  grid-template-columns: minmax(136px, max-content) minmax(0, 1fr);
+  column-gap: var(--space-m);
+  row-gap: var(--space-s);
+  padding: var(--space-m);
+  border-radius: var(--radius-standard);
+  background: var(--color-surface-muted);
+  box-shadow: var(--shadow-downwards);
+}
+
+/* every row shares the form's two columns */
+.row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+/* Figma: name and message labels line up with the top of the field, the email label is centred */
+.top {
+  align-items: start;
+}
+
+.middle {
+  align-items: center;
+}
+
+/* pc/content/highlighted (20px SemiBold) in the brand colour; 18px Bold below 1200px */
+.label {
+  font-size: var(--type-content-main-size);
+  font-weight: 600;
+  line-height: var(--line-height-content);
+  color: var(--color-primary);
+}
+
+/* Figma: the two name fields share the width, 16px apart */
+.names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-s);
+}
+
+/* Figma "text box": white, 8px radius, 8px / 24px padding, 18px text (16px below 1200px) */
+.control {
+  width: 100%;
+  min-width: 0;
+  /* the 1px transparent border (shows in forced-colours mode) is part of Figma's 8px / 24px padding */
+  padding: calc(var(--space-xs) - 1px) calc(var(--space-m) - 1px);
+  border: 1px solid transparent;
+  border-radius: var(--radius-standard);
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: inherit;
+  font-size: var(--type-content-secondary-size);
+  line-height: var(--line-height-content);
+}
+
+.control::placeholder {
+  color: var(--color-black);
+  opacity: 0.85;
+}
+
+.control:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 0;
+}
+
+/* Figma: 138px high */
+.message {
+  display: block;
+  height: 138px;
+  min-height: 138px;
+  resize: vertical;
+}
+
+/* content/small (16px), right-aligned */
+.privacy {
+  grid-column: 1 / -1;
+  font-size: var(--type-content-small-size);
+  line-height: var(--line-height-content);
+  text-align: right;
+}
+
+.privacyLink {
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.privacyLink:hover {
+  text-decoration: underline;
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 1199px) {
+  /* mobile/content/highlighted: 18px Bold */
+  .label {
+    font-weight: 700;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Figma mobile frame: one column, label 8px above its field, name fields stacked */
+  .form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-xs);
+  }
+
+  .names {
+    grid-template-columns: 1fr;
+  }
+}
