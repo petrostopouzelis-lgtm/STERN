@@ -3,7 +3,8 @@
  * taker post"), German and English.
  *
  * Each topic: title, text, notes (the bold lines), more (the "Read More" box).
- * nav is the button label in the tablet / mobile "Navigate To" box, id its anchor.
+ * nav is the button label in the tablet / mobile "Navigate To" box, id its anchor
+ * (\u00ad: soft hyphen, so long German words break with a hyphen in the small boxes).
  * Text fixes against Figma are listed in the README.
  */
 
@@ -158,7 +159,7 @@ export const rightsPosts = {
         },
         {
           "id": "in-kind-care",
-          "nav": "Pflegesachleistungen",
+          "nav": "Pflegesach\u00adleistungen",
           "title": "Pflegesachleistungen (Professionelle Pflege zu Hause)",
           "text": "Pflegesachleistungen bedeuten, dass ein zugelassener ambulanter Pflegedienst Sie zu Hause besucht, um Sie bei der Körperpflege, der Mobilität, der Medikamentenvergabe, der Wundversorgung und ähnlichen Aufgaben zu unterstützen. Die Pflegekasse bezahlt den Dienstleister direkt bis zu einem monatlichen Höchstbetrag. Viele Menschen kombinieren Sachleistungen mit privater Pflege, um eine realistische Wochenstruktur aufzubauen: Profis für medizinische oder zeitkritische Aufgaben, die Familie für den Rest.",
           "notes": [
@@ -168,7 +169,7 @@ export const rightsPosts = {
         },
         {
           "id": "short-term-care",
-          "nav": "Kurzzeitpflege & Verhinderungspflege",
+          "nav": "Kurzzeitpflege & Verhinderungs\u00adpflege",
           "title": "Kurzzeitpflege & Verhinderungspflege (wenn eine Pflege zu Hause vorübergehend nicht möglich ist – oder die Pflegeperson eine Auszeit benötigt)",
           "text": "Die Kurz- und Verhinderungspflege überbrückt vorübergehende Engpässe: Erholungsphasen, plötzliche gesundheitliche Veränderungen oder eine Auszeit der Pflegeperson. Je nach Bedarf kann die Unterstützung zu Hause durch eine Ersatzpflegekraft oder in einer Pflegeeinrichtung erfolgen. Der Schwerpunkt liegt auf Kontinuität – damit Sie sicher und gut versorgt sind, während die gewohnte Routine pausiert.",
           "notes": [
@@ -188,7 +189,7 @@ export const rightsPosts = {
         },
         {
           "id": "care-aids",
-          "nav": "Pflegehilfsmittel",
+          "nav": "Pflegehilfs\u00admittel",
           "title": "Pflegehilfsmittel (Geräte & Verbrauchsprodukte)",
           "text": "Pflegehilfsmittel machen die häusliche Pflege sicherer und reibungsloser. Zu den Verbrauchsmaterialien gehören Handschuhe, Unterlagen und Desinfektionsmittel, die in der täglichen Pflege verwendet werden. Technische Hilfsmittel umfassen Gegenstände wie Duschhocker, Anti-Dekubitus-Matratzen, Bettgitter oder Rollstühle. Hilfsmittel werden passend zu Ihren spezifischen Bedürfnissen verordnet oder empfohlen, und viele Anbieter rechnen direkt mit der Pflegekasse ab.",
           "notes": [
@@ -198,7 +199,7 @@ export const rightsPosts = {
         },
         {
           "id": "home-modifications",
-          "nav": "Wohnraumanpassung",
+          "nav": "Wohnraum\u00adanpassung",
           "title": "Wohnraumanpassung (Ihr Zuhause barrierefrei gestalten)",
           "text": "Dauerhafte Veränderungen im Zuhause wie eine ebenerdige Dusche, Haltegriffe, Türverbreiterungen, Rampen oder Treppenlifte ermöglichen ein selbstbestimmtes Leben und eine sichere Pflege. Dies sind einmalige Investitionen mit großer Wirkung: weniger Stürze, Erleichterung beim Umsetzen und weniger Belastung für alle Beteiligten.",
           "notes": [
@@ -320,7 +321,7 @@ export const rightsPosts = {
         },
         {
           "id": "support-allowance",
-          "nav": "Unterstützungsleistung",
+          "nav": "Unterstützungs\u00adleistung",
           "title": "Unterstützungsleistung (bezahlte kurzzeitige Freistellung)",
           "text": "Akute Situationen kommen vor: Krankenhausentlassung, eine plötzliche Verschlechterung, dringende Organisation der Pflege. Arbeitnehmer können sich bis zu 10 Arbeitstage pro Kalenderjahr von der Arbeit freistellen lassen, um die Pflege eines nahen Angehörigen zu organisieren oder sicherzustellen – und erhalten für diesen Zeitraum Pflegeunterstützungsgeld, eine Entgeltersatzleistung von der Pflegekasse. Dies soll Ihnen Zeit geben, die Situation zu stabilisieren, ohne einen Verdienstausfall zu erleiden.",
           "notes": [
@@ -354,7 +355,7 @@ export const rightsPosts = {
         },
         {
           "id": "job-protected-leave",
-          "nav": "Kündigungsgeschützte Freistellung",
+          "nav": "Kündigungs\u00adgeschützte Freistellung",
           "title": "Kündigungsgeschützte Freistellung über 10 Tage hinaus (wenn die Pflege länger andauert)",
           "text": "Wenn die Pflege zu einer längeren Phase wird, bietet das deutsche Recht zwei geschützte Modelle – die oft direkt nacheinander genutzt werden. Die Pflegezeit ermöglicht eine bis zu 6-monatige vollständige oder teilweise Freistellung; die Familienpflegezeit erlaubt bis zu 24 Monate bei einer wöchentlichen Arbeitszeit von mindestens 15 Stunden. In beiden Fällen können Sie den Einkommensausfall durch ein zinsloses Bundesdarlehen abfedern, das in monatlichen Raten ausgezahlt wird (zu beantragen über das BAFzA). Es gelten Schwellenwerte für die Betriebsgröße sowie Ankündigungsfristen.",
           "notes": [

@@ -118,11 +118,13 @@
 
 .tocList > li {
   display: flex;
+  min-width: 0;
 }
 
 /* Figma: brand-colour box, 16px padding, standard radius and shadow, white 18px text */
 .tocLink {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -134,6 +136,9 @@
   font-size: var(--type-content-main-size);
   line-height: var(--line-height-content);
   text-align: center;
+  /* long German labels break (with a hyphen where possible) inside the box */
+  hyphens: auto;
+  overflow-wrap: anywhere;
   color: var(--color-white);
   text-decoration: none;
 }

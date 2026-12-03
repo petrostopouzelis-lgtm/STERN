@@ -28,6 +28,9 @@ body {
   color: var(--text-default);
   font-family: var(--font-sans);
   font-size: var(--type-content-main-size);
+  /* very long words (German compounds, email addresses) wrap instead of
+     pushing the page wider than the screen */
+  overflow-wrap: break-word;
   line-height: var(--line-height-content);
   font-variation-settings: "opsz" 14;
   -webkit-font-smoothing: antialiased;
