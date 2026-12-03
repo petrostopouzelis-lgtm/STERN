@@ -1,0 +1,361 @@
+/* Care pages ("Care for myself", "Care for a loved one").
+   Desktop  >= 1200px: Figma 1280 frames
+   Tablet   768-1199px: Figma 834 frames (mobile type styles)
+   Mobile   < 768px:    Figma 393 frames */
+
+.centeredText {
+  font-size: var(--type-content-main-size);
+  line-height: var(--line-height-content);
+  text-align: center;
+}
+
+/* ---------- intro ---------- */
+
+/* Figma "Frame 5": text and photo share the width, the text overlaps the photo by 160px */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1fr);
+  min-height: 599px;
+  overflow: hidden;
+}
+
+/* Figma "Frame 8": text box centred vertically, background blur growing downwards */
+.introText {
+  position: relative;
+  grid-column: 1 / 3;
+  grid-row: 1;
+  align-self: center;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  padding: var(--space-xl) var(--space-l) var(--space-xl) var(--page-margin);
+}
+
+.introHead,
+.introBody {
+  position: relative;
+}
+
+.eyebrow {
+  color: var(--color-primary);
+}
+
+.introBody {
+  font-size: var(--type-content-main-size);
+  line-height: var(--line-height-content);
+}
+
+/* Figma "Frame 10": photo with a progressive blur, fading into the page colour on the left */
+.introPhoto {
+  position: relative;
+  grid-column: 2 / 4;
+  grid-row: 1;
+}
+
+.introImage {
+  object-fit: cover;
+}
+
+.introPhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(270deg, rgba(246, 246, 238, 0) 43.91%, var(--color-background) 97.17%);
+}
+
+.blurNarrow {
+  display: none;
+}
+
+/* ---------- how we begin ---------- */
+
+/* Figma: 56px top/bottom, 16px between title and text */
+.begin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding-block: var(--space-xl);
+}
+
+.beginHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  text-align: center;
+}
+
+/* ---------- topics (accordions) ---------- */
+
+.topics {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+/* two columns that open independently (as in Figma: two stacks, not rows) */
+.topicColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: var(--space-m);
+}
+
+.topicColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+/* ---------- privacy ---------- */
+
+.privacy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding-block: var(--space-xl);
+}
+
+.privacyTitle {
+  text-align: center;
+}
+
+/* ---------- care level, care rights ---------- */
+
+/* Figma "Frame 45": grey fading into the page colour at the bottom */
+.panelsBand {
+  padding-block: var(--space-2xl);
+  background: linear-gradient(180deg, var(--color-surface-muted) 76.48%, var(--color-background) 100%);
+}
+
+.panels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.photoPanel {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+}
+
+.end .panelPhoto {
+  order: 1;
+}
+
+/* Figma: 394px photo, mirrored, fading into the panel colour towards the text */
+.panelPhoto {
+  position: relative;
+  flex: none;
+  width: 394px;
+}
+
+.panelImage {
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.panelPhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.start .panelPhoto::after {
+  background: linear-gradient(90deg, rgba(246, 246, 238, 0) 0%, var(--color-background) 94.18%);
+}
+
+.end .panelPhoto::after {
+  background: linear-gradient(90deg, var(--color-background) 0%, rgba(246, 246, 238, 0) 100%);
+}
+
+.panelText {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  padding: calc(var(--space-l) - var(--panel-inset));
+}
+
+/* pc/title/secondary; mobile/title/small (24px) below 1200px */
+.panelTitle {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--type-title-secondary-size);
+  line-height: var(--line-height-heading);
+  color: var(--color-primary);
+}
+
+.panelBody {
+  font-size: var(--type-content-main-size);
+  line-height: var(--line-height-content);
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Figma desktop frame: these two texts use "normal" line height (about 1.3), not the 1.4 text style */
+@media (min-width: 1200px) {
+  .panelBody {
+    line-height: 1.3;
+  }
+}
+
+.panelActions {
+  display: flex;
+}
+
+.alignEnd {
+  justify-content: flex-end;
+}
+
+/* ---------- tablet + mobile ---------- */
+
+@media (max-width: 1199px) {
+  .introText {
+    gap: 32px;
+    padding: var(--space-l);
+  }
+
+  /* Figma: mobile/content/secondary (16px) */
+  .introBody {
+    font-size: var(--type-content-secondary-size);
+  }
+
+  .begin,
+  .privacy {
+    padding-block: var(--space-l);
+  }
+
+  .topics {
+    width: calc(100% - 2 * var(--space-m));
+    gap: 32px;
+  }
+
+  .topic > div {
+    padding-top: 32px;
+  }
+
+  .panelsBand {
+    padding-block: var(--space-xl);
+  }
+
+  .panels {
+    gap: 32px;
+  }
+
+  .logoDivider {
+    gap: 32px;
+  }
+
+  .panelPhoto {
+    width: 149px;
+  }
+
+  .panelText {
+    gap: var(--space-s);
+    padding: calc(var(--space-m) - var(--panel-inset));
+  }
+
+  .panelTitle {
+    font-size: var(--type-title-small-size);
+  }
+
+  /* Figma: banner 466px high, text in Bold, 40px button padding */
+  .banner {
+    --banner-height: 466px;
+    --banner-text-weight: 700;
+    --banner-button-padding: var(--space-l);
+  }
+}
+
+@media (max-width: 767px) {
+  /* Figma mobile frame: photo on top, the text box overlaps it by 160px */
+  .intro {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .introPhoto {
+    order: -1;
+    height: 313px;
+  }
+
+  .introText {
+    margin-top: -160px;
+    padding: var(--space-l) var(--page-margin);
+  }
+
+  .introPhoto::after {
+    background: linear-gradient(180deg, rgba(246, 246, 238, 0) 5.09%, var(--color-background) 71.98%);
+  }
+
+  .blurWide {
+    display: none;
+  }
+
+  .blurNarrow {
+    display: block;
+  }
+
+  .begin {
+    padding-block: var(--space-s);
+  }
+
+  .topics {
+    width: calc(100% - 2 * var(--page-margin));
+  }
+
+  .topicColumns {
+    grid-template-columns: 1fr;
+  }
+
+  /* Figma mobile frame: this title is left-aligned (the text under it is centred) */
+  .privacyTitle {
+    text-align: left;
+  }
+
+  /* Figma: photo on top (171 / 139px), the text overlaps it by 48px */
+  .photoPanel {
+    flex-direction: column;
+  }
+
+  .end .panelPhoto {
+    order: 0;
+  }
+
+  .panelPhoto {
+    width: auto;
+    height: 171px;
+    margin-bottom: -48px;
+  }
+
+  .end .panelPhoto {
+    height: 139px;
+  }
+
+  .start .panelPhoto::after {
+    background: linear-gradient(180deg, rgba(246, 246, 238, 0) 43.95%, var(--color-background) 96.64%);
+  }
+
+  .end .panelPhoto::after {
+    background: linear-gradient(180deg, rgba(246, 246, 238, 0) 43.95%, var(--color-background) 96.64%);
+  }
+
+  .panelBody {
+    font-size: var(--type-content-secondary-size);
+  }
+
+  .banner {
+    --banner-height: 553px;
+    --banner-photo-height: 100%;
+  }
+
+  .banner img {
+    object-position: 25% 50%;
+  }
+}

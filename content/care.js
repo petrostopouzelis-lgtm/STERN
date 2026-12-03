@@ -1,0 +1,156 @@
+/**
+ * "Care for myself" and "Care for a loved one" pages, German and English,
+ * copied from the Figma pages "pc pages german" / "pc pages"
+ * (STERN Care For Myself Page / Care For A Loved One Page - Standard PC).
+ *
+ * topics: the two accordion columns, left column first.
+ */
+
+const care = {
+  myself: {
+    de: {
+      metaTitle: "Pflege für mich",
+      intro: {
+        eyebrow: "Ressourcen",
+        title: "Ich suche Pflege für mich selbst",
+        // Figma: "das Heft des Handlens" (typo, fixed)
+        text: "Zu Hause zu leben sollte sich natürlich anfühlen – und nicht so, als würden Papierkram und neue Routinen Ihr Leben bestimmen. Die Rolle von STERN ist einfach: Ihnen genau die richtige Unterstützung zu bieten – präzise dort, wo sie einen Unterschied macht, während Sie selbst das Heft des Handelns in der Hand behalten. Wir konzentrieren uns auf die alltäglichen Momente, die einen Tag zu Ihrem Tag machen: Sicher aufstehen, sich frisch und wohl fühlen, gut essen, den Haushalt im Griff haben, Medikamente pünktlich einnehmen und jemanden an der Tür zu wissen, den Sie kennen und dem Sie vertrauen, wenn es an der Zeit ist.",
+      },
+      begin: {
+        title: "Wie wir beginnen: Ruhig und gründlich",
+        text: "Zuerst hören wir zu. Eine Pflegefachkraft besucht Sie zu Hause, lernt Ihre Gewohnheiten kennen, prüft, was bereits gut funktioniert, und hält fest, wo es schwieriger wird. Gemeinsam verwandeln wir dieses Gespräch in einen Plan, der zu Ihrem Lebensrhythmus passt: Was ist täglich zu tun, was wöchentlich, und was überprüfen wir nach ein paar Besuchen gemeinsam. Wenn Ihr Arzt bestimmte behandlungspflegerische Aufgaben verordnet hat, koordinieren wir auch diese – damit sich alles wie ein einziger, stimmiger Plan anfühlt und nicht wie fünf verschiedene.",
+      },
+      topics: [
+        [
+          {
+            title: "Körperbezogene Pflege, mit Würde durchgeführt",
+            text: "Wir unterstützen Sie beim Baden, Ankleiden, bei der Mund- und Körperpflege, bei der Mobilität und beim Positionswechsel, bei Kontinenzfragen sowie bei der Sturzprophylaxe. Das Ziel ist nicht, Ihnen alles abzunehmen – sondern die Phasen des Tages zu stabilisieren, die Sie Energie oder Selbstvertrauen kosten, und das zu bewahren, was Sie weiterhin selbst tun möchten. Wir schlagen kleine Anpassungen vor (Haltegriffe, Stuhlhöhe, ein sicherer Weg durch den Flur), die den Alltag erleichtern, ohne das zu verändern, was Sie ausmacht.",
+          },
+          {
+            title: "Häusliche Krankenpflege, nahtlos und professionell",
+            text: "Auf ärztliche Verordnung übernehmen wir die medizinische Behandlungspflege: Wundversorgung, Injektionen, das Richten und Verabreichen von Medikamenten, Blutzuckermessungen, Katheter- und Stomapflege, Sondenernährung sowie das Überwachen der Vitalwerte. Wir führen eine lückenlose Dokumentation, kommunizieren Veränderungen frühzeitig und stimmen uns mit Ihrem Hausarzt sowie Therapeuten ab – damit Informationen schnell fließen und Sie sich nicht wiederholen müssen.",
+          },
+          {
+            title: "Den Haushalt im Griff behalten",
+            text: "Eine aufgeräumte Küche, saubere Wäsche, ein gefüllter Kühlschrank – das ist kein Luxus. Es ist das Fundament für Wohlbefinden. Wir kümmern uns um den Einkauf, die Zubereitung von Mahlzeiten, leichte Reinigungsarbeiten und die Wäsche – ganz nach Ihren Wünschen. Ob Sie gerne gemeinsam kochen oder fertige Mahlzeiten bevorzugen: Wir passen uns an. Wenn es eine ganz bestimmte Tasse braucht, damit der Morgenkaffee auch wirklich Ihr Morgenkaffee ist, sorgen wir dafür, dass sie bereitsteht.",
+          },
+          {
+            title: "Gedächtnis, Orientierung und Gesellschaft",
+            text: "Für Menschen, die mit Vergesslichkeit oder kognitiven Veränderungen leben, bieten wir eine ruhige, strukturierte Unterstützung: sanfte Erinnerungen, Orientierungshilfen im Alltag, sichere Spaziergänge, Gespräche und sinnvolle Beschäftigungen. Wir nutzen eine klare Sprache und vertraute Anker (dieselben Gesichter, gewohnte Abläufe, gleiche Zeitfenster), um Stress zu reduzieren und das Selbstvertrauen zu stärken.",
+          },
+        ],
+        [
+          {
+            title: "Nach einem Krankenhausaufenthalt",
+            text: "Wir helfen beim Übergang zurück nach Hause: Wir bestellen Medikamente und Pflegehilfsmittel, etablieren sichere Routinen, überprüfen das Wohnumfeld und begleiten Sie in den ersten, kritischen Tagen besonders aufmerksam. Wenn sich Ihre Ziele ändern – sei es mehr Physiotherapie, ein anderer Rhythmus beim Verbandswechsel oder eine neue Ernährungsform –, passen wir den Plan umgehend an.",
+          },
+          {
+            title: "Wie sich Besuche anfühlen – planbar, respektvoll, pünktlich",
+            text: "Sie lernen ein kleines, festes Team kennen. Die Zeitfenster für unsere Besuche werden im Vorfeld vereinbart, und wir rufen an, falls sich etwas verschiebt. Ihre persönlichen Vorlieben sind in Ihrer Pflegeakte hinterlegt (z. B. „Duschen vor dem Frühstück“, „Körperlotion mit Lavendelduft“ oder „zweimal den Flur entlanggehen vor dem Hinsetzen“). Wir räumen auf, während wir da sind, hinterlassen gut lesbare Notizen und drängen niemals zur Eile, wenn ein wichtiges Gespräch ansteht.",
+          },
+          {
+            title: "Kommunikation, die den Aufwand minimiert",
+            text: "Ein fester Ansprechpartner koordiniert Ihren Pflegeplan. Mit Ihrem Einverständnis halten wir auch Ihre Familie oder eine Vertrauensperson auf dem Laufenden. Änderungen bei den Medikamenten, Therapietermine und neue Empfehlungen halten wir schriftlich fest, damit alle Beteiligten immer auf demselben Stand sind.",
+          },
+          {
+            title: "Anpassung an Veränderungen im Leben",
+            text: "Bedürfnisse sind nicht in Stein gemeißelt – Pflegepläne sollten es auch nicht sein. Wir vereinbaren regelmäßige Abstimmungen, passen die Anzahl der Besuche flexibel an und helfen Ihnen bei der Vorbereitung auf Erst- oder Höherstufungsbegutachtungen, damit die Unterstützung immer perfekt zu Ihrem echten Leben passt.",
+          },
+        ],
+      ],
+      privacy: {
+        title: "Privatsphäre, Respekt und kulturelle Passung",
+        text: "Pflege findet in Ihrem Zuhause statt – nach Ihren Regeln. Wir achten strikt auf Ihre Privatsphäre, berücksichtigen Ihre Wünsche bezüglich der Pflegekräfte, wann immer möglich (einschließlich Sprache und Geschlecht), und handhaben die Dokumentation so, dass sensible Informationen absolut sicher bleiben.",
+      },
+      careLevel: {
+        title: "Welchen Pflegegrad brauche ich?",
+        text: "Wenn Sie sich entscheiden, einen Pflegegrad zu beantragen, begutachtet eine unabhängige Prüfung Ihre alltäglichen Fähigkeiten: Mobilität, Kommunikation und Kognition, Verhalten, Selbstversorgung, Umgang mit krankheitsbedingten Anforderungen sowie die Gestaltung des Alltagslebens und sozialer Kontakte. Das Ergebnis (Pflegegrad 1–5) entscheidet darüber, welche Arten von Hilfen zu Hause übernommen werden können. Von professionellen Pflegeeinsätzen bis hin zu anerkannten Alltagsunterstützungen – wir bereiten Sie auf die Begutachtung vor, begleiten Sie auf Wunsch und übersetzen die Entscheidung anschließend in einen einfachen Plan, der zu Ihrem Alltag passt.",
+        button: "Pflegeleistungen entdecken",
+      },
+      rights: {
+        title: "Entdecken Sie Ihre Rechte in der Pflege",
+        text: "Sie haben oft mehr Optionen, als Ihnen bewusst ist: Kostenübernahme für professionelle Pflege in Ihrem Zuhause, Unterstützung zur Entlastung bei alltäglichen Aufgaben, anerkannte Entlastungsleistungen, Hilfsmittel und Pflegeverbrauchsmaterialien, Wohnraumanpassungen sowie zugelassene digitale Pflegeanwendungen. Wir erklären Ihnen genau, was auf Ihre Situation zutrifft, übernehmen die nötigen Schritte und halten den Prozess für Sie klar und überschaubar.",
+        button: "Mehr erfahren",
+      },
+      banner: {
+        title: "Lassen Sie uns über Ihre Optionen sprechen",
+        text: "Buchen Sie eine kostenlose Beratung. Wir besprechen Ihre Bedürfnisse und zeigen Ihnen die Möglichkeiten verständlich auf.",
+        button: "Beratung buchen",
+      },
+    },
+
+    en: {
+      metaTitle: "Care for Myself",
+      intro: {
+        eyebrow: "Resources",
+        title: "I’m Looking for Care for Myself",
+        text: "Staying at home should feel natural, not like paperwork and new routines taking over your life. STERN’s role is simple: give you just the right help, exactly where it makes a difference, and keep you in the driver’s seat. We focus on the ordinary moments that make a day feel like your day. Getting up safely, feeling fresh and comfortable, eating well, keeping the house steady, taking medicine on time, and having someone you know and trust at the door when it’s time.",
+      },
+      begin: {
+        title: "How we begin: quietly and thoroughly",
+        text: "First, we listen. A nurse visits you at home, learns your routines, checks what already works, and notes the spots that are getting difficult. Together, we turn that conversation into a plan that fits your rhythm: what to do daily, what to do weekly, and what we’ll review after a few visits. If your doctor has prescribed specific nursing tasks, we coordinate those too so everything feels like one plan, not five different ones.",
+      },
+      topics: [
+        [
+          {
+            title: "Personal care, done with dignity",
+            text: "We support bathing, dressing, oral care, skincare, mobility and transfers, continence, and fall prevention. The goal isn’t to “take over”—it’s to steady the parts of the day that cost you energy or confidence, and protect the things you want to keep doing yourself. We’ll suggest small adaptations (grab points, chair height, a safer route through the hallway) that make daily life smoother without changing who you are.",
+          },
+          {
+            title: "Nursing care at home, seamless and professional",
+            text: "When ordered by your doctor, we provide wound care, injections, medication setup and administration, blood sugar checks, catheter and stoma care, tube feeding, and vital-sign monitoring. We keep clear records, report changes early, and coordinate with your GP and therapists so information moves quickly and you don’t have to repeat yourself.",
+          },
+          {
+            title: "Keeping the household steady",
+            text: "A tidy kitchen, clean laundry, a stocked fridge—these are not luxuries. They are the backdrop of wellbeing. We handle shopping, meal preparation, light cleaning, and laundry according to your preferences. If you like to cook together or prefer meals ready to heat, we adapt. If a certain mug makes morning coffee morning coffee, we make sure it’s there.",
+          },
+          {
+            title: "Memory, orientation, and companionship",
+            text: "For people living with forgetfulness or cognitive change, we offer calm, structured support: gentle reminders, cueing for routines, safe walks, conversation, and meaningful activities. We use clear language and familiar anchors (same faces, same sequence, same time window) to reduce stress and keep confidence high.",
+          },
+        ],
+        [
+          {
+            title: "After a hospital stay",
+            text: "We help with the transition home: ordering medications and supplies, setting safe routines, checking the home layout, and watching closely during those first critical days. If goals change—more physiotherapy, different dressing schedule, a new diet—we adapt the plan immediately.",
+          },
+          {
+            title: "How visits feel—predictable, respectful, on time",
+            text: "You’ll meet a small, consistent team. Visit windows are agreed in advance, and we call if anything shifts. Your preferences live in your care file (e.g., “shower before breakfast,” “lotion with lavender,” “walk the hallway twice before sitting”). We tidy as we go, leave notes you can actually read, and never rush conversation that matters.",
+          },
+          {
+            title: "Communication that reduces effort",
+            text: "One point of contact coordinates your plan. We update your family or trusted contact with your permission. Medication changes, therapy appointments, and new recommendations are captured in writing so everyone is on the same page.",
+          },
+          {
+            title: "Adjusting as life changes",
+            text: "Needs aren’t fixed; plans shouldn’t be either. We schedule check-ins, add or reduce visits as needed, and help you prepare for assessments or re-assessments so the support around you always matches real life.",
+          },
+        ],
+      ],
+      privacy: {
+        title: "Privacy, respect, and cultural fit",
+        text: "Care happens in your home, your rules. We observe privacy carefully, match caregiver preferences when possible (including language and gender), and handle documentation so that sensitive information stays secure.",
+      },
+      careLevel: {
+        title: "What care level do I need?",
+        text: "If you decide to apply for a care level (Pflegegrad), an independent assessment looks at everyday abilities—mobility, communication and thinking, behavior, self-care, managing health tasks, and daily life/social participation. The result (Grades 1–5) unlocks which kinds of help can be covered at home, from professional nursing visits to recognized everyday support. We prepare you for the assessment, accompany you if desired, and then translate the decision into a simple plan that fits your day.",
+        button: "Explore Care Services",
+      },
+      rights: {
+        title: "Discover Your Care Rights",
+        text: "You may have more options than you realize: coverage for professional care in your home, support that lightens everyday tasks, recognized respite solutions, assistive devices and consumable supplies, home adaptations, and approved digital tools. We explain what applies to your situation, handle the steps, and keep the process clear and manageable.",
+        button: "Read More",
+      },
+      banner: {
+        title: "Let’s talk through your options",
+        text: "Book a free consultation. We’ll review needs and outline options in plain language.",
+        button: "Book Consultation",
+      },
+    },
+  },
+};
+
+export function getCareContent(page, lang) {
+  return care[page][lang];
+}

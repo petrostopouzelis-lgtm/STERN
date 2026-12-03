@@ -49,8 +49,9 @@
 
 /* ---------- large ---------- */
 
+/* Figma: 24px padding with the 3px stroke inside it (82px closed) */
 .large {
-  padding: var(--space-m);
+  padding: calc(var(--space-m) - var(--border-width-card));
 }
 
 .large .title {

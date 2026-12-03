@@ -109,6 +109,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
 | `Panel` | framed boxes | gradient border; padding measured like Figma's centred stroke |
 | `Hero` | Frame 5 (home) / Frame 87 (Services) | photo header with progressive blur; variant `home` (darkened, 749px) or `page` (556 / 703 / 426px) |
 | `ConsultationBanner` | Frame 67 ("Let's talk through your options") | photo, title, text, white button; tone `dark` (blurred dark overlay, Mission) or `light` (photo fading into the page colour, About, Services). Pages whose frames differ set `--banner-height`, `--banner-photo-height`, `--banner-text-weight`, `--banner-button-padding` |
+| `CareGuide` | Care for myself / a loved one pages | the whole page layout shared by both care pages (same Figma frames, different text and photos) |
 | `ServiceCard` | Services cards (Frame 68 …) | faded icon, title, text, button; icon left or right; icon on top on phones |
 | `CareRightsCard` | "I am a Care Taker / Receiver" | tones `pale`, `blue` |
 | `LanguagesBox` | languages box | the spoken languages, each marked with its own `lang`; home and About |
@@ -157,6 +158,14 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - Figma tablet and mobile: only the first two service cards use the mobile type sizes (20px titles, 18px text); the other four (hidden in the scroll box) still have desktop sizes. The mobile sizes are used for all six.
   - The closing banner is taller here than on About (466px tablet, 553px mobile) and its text is Bold; built per frame.
   - Photos have empty `alt` (decorative).
+- **Care for myself** (and Care for a loved one, same layout in `components/CareGuide`)
+  - The accordions are two independent columns, as in Figma: opening one doesn't move the other column. On phones the right column follows the left one.
+  - Figma's open accordion variants for "Keeping the household steady" and "Memory, orientation, and companionship" carry the title "Nursing care at home, seamless and professional" (copy-paste slip). The closed titles are used.
+  - The two photo panels: Figma capitalises every word of the panel text (`text-transform`) and uses a tighter line height on desktop. Shown as written; the line height (1.3) is kept.
+  - "Explore Care Services" links to the Services page; "Read More" (care rights) links to the care receiver rights page (care taker rights on the loved-one page).
+  - Figma mobile frame: "Privacy, respect, and cultural fit" is left-aligned while the text under it is centred. Built as designed.
+  - German intro: "das Heft des Handlens" fixed to "Handelns".
+  - Photos have empty `alt` (decorative).
 - **Header menu** keeps the Figma hover (bold, slightly larger) without shifting neighbouring items. At large text sizes the menu wraps to two lines instead of overflowing.
 
 ## Open design and content issues (from the Figma review)
@@ -186,6 +195,7 @@ Missing designs:
 - [x] Mission page (DE/EN, desktop / tablet / mobile)
 - [x] About page (DE/EN, desktop / tablet / mobile)
 - [x] Services page (DE/EN, desktop / tablet / mobile)
+- [x] Care for myself (DE/EN, desktop / tablet / mobile)
 - [ ] Other pages ( care for myself / a loved one, locations, news, contact, careers, posts)
 - [ ] Legal pages (need content)
 - [ ] Cookie banner, analytics (if any), forms backend, search
