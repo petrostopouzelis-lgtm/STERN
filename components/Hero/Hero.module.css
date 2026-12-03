@@ -110,3 +110,50 @@
     min-height: 788px;
   }
 }
+
+/* ---------- page variant (Services, Figma "Frame 87"): 556 / 703 / 426px tall ---------- */
+
+.page {
+  min-height: 556px;
+  padding-block: var(--space-xl);
+}
+
+/* Figma blurs this photo through the overlay (2px), so it barely needs enlarging to hide the blurred edges */
+.page .image {
+  transform: scale(1.02);
+}
+
+/* same fade into the page colour, without the 20% black */
+.page .overlay {
+  background:
+    linear-gradient(180deg, rgba(246, 246, 238, 0) 62.55%, rgba(246, 246, 238, 0.4) 96.26%),
+    linear-gradient(180deg, rgba(246, 246, 238, 0) 60.03%, var(--color-background) 92.63%);
+}
+
+.page .content {
+  gap: var(--space-xl);
+}
+
+/* Figma: white title and text here (the home hero uses the page colour) */
+.page .title,
+.page .text {
+  color: var(--color-white);
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .page {
+    min-height: 703px;
+    padding-block: var(--space-l);
+  }
+
+  .page .content {
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    min-height: 426px;
+    padding-block: var(--space-l);
+  }
+}

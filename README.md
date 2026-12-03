@@ -107,7 +107,10 @@ In components, always use the `--type-*-size` tokens for font sizes.
 | `ContactInfo` | contact info | |
 | `FormField`, `FileUpload` | text box, upload | label on top or left |
 | `Panel` | framed boxes | gradient border; padding measured like Figma's centred stroke |
-| `ConsultationBanner` | Frame 67 ("Let's talk through your options") | photo, title, text, white button; tone `dark` (blurred dark overlay, Mission) or `light` (photo fading into the page colour, About) |
+| `Hero` | Frame 5 (home) / Frame 87 (Services) | photo header with progressive blur; variant `home` (darkened, 749px) or `page` (556 / 703 / 426px) |
+| `ConsultationBanner` | Frame 67 ("Let's talk through your options") | photo, title, text, white button; tone `dark` (blurred dark overlay, Mission) or `light` (photo fading into the page colour, About, Services). Pages whose frames differ set `--banner-height`, `--banner-photo-height`, `--banner-text-weight`, `--banner-button-padding` |
+| `ServiceCard` | Services cards (Frame 68 …) | faded icon, title, text, button; icon left or right; icon on top on phones |
+| `CareRightsCard` | "I am a Care Taker / Receiver" | tones `pale`, `blue` |
 | `LanguagesBox` | languages box | the spoken languages, each marked with its own `lang`; home and About |
 | `ProgressiveBlur` | progressive layer blur | stacked `backdrop-filter` layers with mask gradients, to copy Figma's progressive blur (Figma radius ÷ 2 = CSS blur) |
 | `BulletList` | pointer | |
@@ -146,6 +149,14 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - Figma mobile: the "What to expect" step titles are 18px in one place and 16px in others; 16px is used throughout.
   - The red dashed border around the team photo is left out (see below).
   - Photos have empty `alt` (decorative).
+- **Services page**
+  - The six services are in a fixed-height box that scrolls, as in Figma ("Frame 155": 460px desktop, 484px tablet, 396px mobile; only the first one or two cards show). Same concern as on the Mission page: showing all six is recommended.
+  - "Read More" on each service: Figma has no service detail pages, so the buttons link to Contact for now. Screen readers hear the service name with each button.
+  - "Discover your care rights" links to `/care-taker-rights` and `/care-receiver-rights` (German `/rechte-pflegepersonen`, `/rechte-pflegebeduerftige`), the Figma "care taker post" / "care receiver post" pages.
+  - Figma tablet frame: the "I am a Care Receiver" card has no button and a tiny icon (looks collapsed by accident). Built like the "Care Taker" card beside it, so that section is 64px taller than the frame.
+  - Figma tablet and mobile: only the first two service cards use the mobile type sizes (20px titles, 18px text); the other four (hidden in the scroll box) still have desktop sizes. The mobile sizes are used for all six.
+  - The closing banner is taller here than on About (466px tablet, 553px mobile) and its text is Bold; built per frame.
+  - Photos have empty `alt` (decorative).
 - **Header menu** keeps the Figma hover (bold, slightly larger) without shifting neighbouring items. At large text sizes the menu wraps to two lines instead of overflowing.
 
 ## Open design and content issues (from the Figma review)
@@ -174,6 +185,7 @@ Missing designs:
 - [x] Home page (DE/EN, desktop / tablet / mobile)
 - [x] Mission page (DE/EN, desktop / tablet / mobile)
 - [x] About page (DE/EN, desktop / tablet / mobile)
-- [ ] Other pages (services, care for myself / a loved one, locations, news, contact, careers, posts)
+- [x] Services page (DE/EN, desktop / tablet / mobile)
+- [ ] Other pages ( care for myself / a loved one, locations, news, contact, careers, posts)
 - [ ] Legal pages (need content)
 - [ ] Cookie banner, analytics (if any), forms backend, search

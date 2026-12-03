@@ -1,0 +1,199 @@
+/* ---------- Hero: Figma photo crop per frame ---------- */
+
+.hero img {
+  object-position: 50% 28.5%;
+}
+
+/* ---------- How we care ---------- */
+
+/* Figma "Frame 11": 56px top/bottom, 40px gap */
+.howWeCare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  padding-block: var(--space-xl);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  text-align: center;
+}
+
+/* pc/header/secondary in black */
+.lead {
+  font-size: var(--type-header-secondary-size);
+  font-weight: 500;
+  line-height: var(--line-height-heading);
+}
+
+/* Figma "Frame 155": fixed-height box that scrolls vertically */
+.scrollBox {
+  height: 460px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.scrollBox:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Consultation ---------- */
+
+/* Figma "Frame 46": 64px all round */
+.consultationBand {
+  padding-block: var(--space-2xl);
+}
+
+/* Figma: gradient border, "primary standard" shadow, photo at 20% (multiply) behind a 5.2px blur */
+.consultation {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: var(--shadow-standard);
+}
+
+.consultationPhoto {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.2;
+  mix-blend-mode: multiply;
+}
+
+.consultationImage {
+  object-fit: cover;
+}
+
+.consultationContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  padding: calc(var(--space-l) - var(--panel-inset));
+  -webkit-backdrop-filter: blur(5.2px);
+  backdrop-filter: blur(5.2px);
+}
+
+.consultationHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  text-align: center;
+}
+
+.consultationText {
+  text-align: center;
+}
+
+.rights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.rightsCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-l);
+}
+
+/* ---------- Tablet (Figma 834 frame) ---------- */
+
+@media (max-width: 1199px) {
+  .rightsCards {
+    grid-template-columns: 1fr;
+  }
+
+  .consultationLogo {
+    width: 48px;
+    height: auto;
+  }
+
+  /* Figma: banner 466px high, text in Bold, 40px button padding */
+  .banner {
+    --banner-height: 466px;
+    --banner-text-weight: 700;
+    --banner-button-padding: var(--space-l);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .hero img {
+    object-position: 83.5% 50%;
+  }
+
+  /* Figma: 40px top/bottom, 32px sides and gap */
+  .howWeCare {
+    width: calc(100% - 2 * 32px);
+    gap: 32px;
+    padding-block: var(--space-l);
+  }
+
+  .scrollBox {
+    height: 484px;
+  }
+
+  /* Figma: 56px top/bottom, 24px sides */
+  .consultationBand {
+    padding-block: var(--space-xl);
+  }
+
+  .consultationBand > :global(.container) {
+    width: calc(100% - 2 * var(--space-m));
+  }
+
+  .consultationContent {
+    padding: calc(32px - var(--panel-inset));
+  }
+}
+
+/* ---------- Mobile (Figma 393 frame) ---------- */
+
+@media (max-width: 767px) {
+  .hero img {
+    object-position: 58% 50%;
+  }
+
+  /* Figma: 40px top/bottom, 32px gap */
+  .howWeCare {
+    gap: 32px;
+    padding-block: var(--space-l);
+  }
+
+  .scrollBox {
+    height: 396px;
+  }
+
+  .consultationBand {
+    padding-block: var(--space-xl);
+  }
+
+  .consultationContent {
+    gap: var(--space-m);
+    padding: calc(var(--space-s) - var(--panel-inset));
+  }
+
+  /* Figma: banner 553px high, the photo fills it */
+  .banner {
+    --banner-height: 553px;
+    --banner-photo-height: 100%;
+  }
+
+  .banner img {
+    object-position: 25% 50%;
+  }
+}

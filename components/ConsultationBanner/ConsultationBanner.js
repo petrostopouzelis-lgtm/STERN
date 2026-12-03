@@ -16,10 +16,10 @@ const LIGHT_BLUR = blurLayers(14.15, -3.6, 83.4);
  *
  *   <ConsultationBanner tone="light" image="/images/…" title="…" text="…" buttonLabel="…" href="/kontakt" />
  */
-export default function ConsultationBanner({ image, title, text, buttonLabel, href, tone = "dark", headingLevel = 2 }) {
+export default function ConsultationBanner({ image, title, text, buttonLabel, href, tone = "dark", headingLevel = 2, className = "" }) {
   const Heading = `h${headingLevel}`;
   return (
-    <section className={`${styles.banner} ${styles[tone]}`}>
+    <section className={`${styles.banner} ${styles[tone]} ${className}`}>
       <div className={styles.photo} aria-hidden="true">
         <Image src={image} alt="" fill sizes="100vw" className={styles.image} />
       </div>

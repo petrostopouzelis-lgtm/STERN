@@ -1,10 +1,12 @@
-/* Figma "Frame 67": 370px high at every width.
-   Figma blur radii are halved for CSS (Figma 23.1 = CSS blur(11.55px)). */
+/* Figma "Frame 67": 370px high at every width on Mission and About.
+   Figma blur radii are halved for CSS (Figma 23.1 = CSS blur(11.55px)).
+   Pages whose frames differ set these through className:
+     --banner-height, --banner-photo-height, --banner-text-weight, --banner-button-padding */
 .banner {
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: 370px;
+  min-height: var(--banner-height, 370px);
   overflow: hidden;
 }
 
@@ -40,13 +42,13 @@
 .text {
   width: 100%;
   font-size: var(--type-content-main-size);
-  font-weight: 600;
+  font-weight: var(--banner-text-weight, 600);
   line-height: var(--line-height-content);
 }
 
 /* Figma: 56px side padding, pc/buttons/main */
 .button {
-  padding-inline: var(--space-xl);
+  padding-inline: var(--banner-button-padding, var(--space-xl));
 }
 
 /* ---------- dark (Mission): rgba(0,0,0,0.37) + background blur over the photo ---------- */
@@ -71,7 +73,7 @@
 
 .light .photo {
   bottom: auto;
-  height: 748px;
+  height: var(--banner-photo-height, 748px);
 }
 
 .light .photo::after {
@@ -101,7 +103,7 @@
 /* Figma tablet and mobile frames: text in mobile/content/main (18px Regular) */
 @media (max-width: 1199px) {
   .text {
-    font-weight: 400;
+    font-weight: var(--banner-text-weight, 400);
   }
 }
 

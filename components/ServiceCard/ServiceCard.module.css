@@ -1,0 +1,101 @@
+/* Figma: 3px brand stroke (inside), 8px corners, 24px padding and gap */
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  padding: calc(var(--space-m) - var(--border-width-card));
+  border: var(--border-width-card) solid var(--color-primary);
+  border-radius: var(--radius-standard);
+  background: var(--color-background);
+}
+
+/* Figma: icon at 41% opacity, 177 x 162 box on desktop */
+.iconSlot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  align-self: stretch;
+  width: 177px;
+  min-height: 162px;
+  opacity: 0.41;
+}
+
+/* the artwork fills the box and keeps its proportions (CSS mask, contain) */
+.icon {
+  position: absolute;
+  inset: 0;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-s);
+}
+
+/* pc/header/secondary (24px Medium); 20px below 1200px */
+.title {
+  font-size: var(--type-header-secondary-size);
+  font-weight: 500;
+  line-height: var(--line-height-heading);
+  color: var(--color-primary);
+}
+
+/* pc/content/main, justified as in Figma */
+.text {
+  font-size: var(--type-content-main-size);
+  line-height: var(--line-height-content);
+  text-align: justify;
+}
+
+/* icon on the right: text first, button at the right edge */
+.end .iconSlot {
+  order: 1;
+}
+
+.end .body {
+  align-items: flex-end;
+}
+
+.end .title,
+.end .text {
+  align-self: stretch;
+}
+
+/* Figma tablet frame: 190 x 174 icon box */
+@media (max-width: 1199px) {
+  .iconSlot {
+    width: 190px;
+    min-height: 174px;
+  }
+}
+
+/* Figma mobile frame: icon on top (96 x 88), full-width button */
+@media (max-width: 767px) {
+  .card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .iconSlot,
+  .end .iconSlot {
+    order: 0;
+    align-self: center;
+    width: 96px;
+    min-height: 88px;
+    height: 88px;
+  }
+
+  .body,
+  .end .body {
+    align-items: stretch;
+  }
+
+  .button {
+    width: 100%;
+  }
+}

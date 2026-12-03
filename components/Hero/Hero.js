@@ -1,5 +1,9 @@
 import Image from "next/image";
+import ProgressiveBlur, { blurLayers } from "@/components/ProgressiveBlur/ProgressiveBlur";
 import styles from "./Hero.module.css";
+
+/* page variant: Figma progressive background blur, radius 0 -> 20 from 24.7% to 87.25% */
+const PAGE_BLUR = blurLayers(10, 24.7, 87.25);
 
 /**
  * Full-width photo hero (Figma "Frame 5" on the home page).
@@ -9,18 +13,24 @@ import styles from "./Hero.module.css";
  *   title    array of lines (each line is its own line break in Figma)
  *   text     lead paragraph
  *   actions  buttons
+ *   variant  "home"  749px tall, darkened photo (home page)
+ *            "page"  shorter page header, photo not darkened (Services page, Figma "Frame 87")
  */
-export default function Hero({ image, title, text, actions }) {
+export default function Hero({ image, title, text, actions, variant = "home", className = "" }) {
   return (
-    <section className={styles.hero}>
+    <section className={`${styles.hero} ${styles[variant]} ${className}`}>
       <div className={styles.media} aria-hidden="true">
         <Image src={image} alt="" fill priority sizes="100vw" className={styles.image} />
         <div className={styles.overlay} />
-        <div className={styles.blur}>
-          {[1, 2, 3, 4, 5].map((step) => (
-            <span key={step} />
-          ))}
-        </div>
+        {variant === "page" ? (
+          <ProgressiveBlur layers={PAGE_BLUR} />
+        ) : (
+          <div className={styles.blur}>
+            {[1, 2, 3, 4, 5].map((step) => (
+              <span key={step} />
+            ))}
+          </div>
+        )}
       </div>
       <div className={`container ${styles.content}`}>
         <h1 className={`title-main ${styles.title}`}>
