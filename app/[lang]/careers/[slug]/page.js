@@ -4,7 +4,7 @@ import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { jobPostingLd, breadcrumbLd } from "@/lib/structured-data";
 import JsonLd from "@/components/JsonLd/JsonLd";
-import { getCareersContent, getJob, getJobs, jobs } from "@/content/careers";
+import { getCareersContent, getJob, getJobs, getJobSlugs } from "@/content/careers";
 import { formatDate } from "@/content/news";
 import { getSidebarContent, getSidebarGroups } from "@/content/sidebar";
 import Button from "@/components/Button/Button";
@@ -18,13 +18,15 @@ import styles from "./page.module.css";
    check is switched off as on the news post (see README). */
 export const instant = false;
 
-export function generateStaticParams() {
-  return jobs.map((job) => ({ slug: job.slug }));
+export async function generateStaticParams() {
+  const slugs = (await getJobSlugs()).map(({ slug }) => ({ slug }));
+  // at least one entry is needed for the build; an unknown slug shows the 404 page
+  return slugs.length ? slugs : [{ slug: "none" }];
 }
 
 export async function generateMetadata({ params }) {
   const { lang, slug } = await params;
-  const job = getJob(slug, lang);
+  const job = await getJob(slug, lang);
   return job ? pageMetadata({ route: "careers", rest: slug, lang, title: job.title, description: job.excerpt, image: job.image }) : {};
 }
 
@@ -42,12 +44,12 @@ function jobDescriptionHtml(job) {
 
 export default async function CareerPostPage({ params }) {
   const { lang, slug } = await params;
-  const job = getJob(slug, lang);
+  const job = await getJob(slug, lang);
   if (!job) notFound();
 
   const t = getCareersContent(lang);
   const s = getSidebarContent(lang);
-  const jobLinks = getJobs(lang).map((j) => ({ label: j.title, href: href("careers", lang, j.slug) }));
+  const jobLinks = (await getJobs(lang)).map((j) => ({ label: j.title, href: href("careers", lang, j.slug) }));
   const c = job.contact;
 
   const url = href("careers", lang, slug);
@@ -104,18 +106,30 @@ export default async function CareerPostPage({ params }) {
               {c && (
                 <address className={styles.contact}>
                   {t.post.contactTitle}
-                  <br />
-                  {c.name}
+                  {c.name && (
+                    <>
+                      <br />
+                      {c.name}
+                    </>
+                  )}
                   <br />
                   {c.company}
                   <br />
                   {c.street}
                   <br />
                   {c.city}
-                  <br />
-                  {t.post.mobile} <a href={c.mobile.href}>{c.mobile.label}</a>
-                  <br />
-                  {t.post.email} <a href={`mailto:${c.email}`}>{c.email}</a>
+                  {c.mobile && (
+                    <>
+                      <br />
+                      {t.post.mobile} <a href={c.mobile.href}>{c.mobile.label}</a>
+                    </>
+                  )}
+                  {c.email && (
+                    <>
+                      <br />
+                      {t.post.email} <a href={`mailto:${c.email}`}>{c.email}</a>
+                    </>
+                  )}
                 </address>
               )}
             </div>
@@ -127,7 +141,7 @@ export default async function CareerPostPage({ params }) {
 
         <div className={styles.aside}>
           <PostSidebar title={t.post.jobsTitle} groups={[{ links: jobLinks }]} collapsible={false} className={styles.sidebar} />
-          <PostSidebar title={s.title} groups={getSidebarGroups(lang)} open={false} className={styles.sidebar} />
+          <PostSidebar title={s.title} groups={await getSidebarGroups(lang)} open={false} className={styles.sidebar} />
         </div>
       </div>
     </article>

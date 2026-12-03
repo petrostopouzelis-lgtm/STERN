@@ -6,7 +6,7 @@ Website for **Ambulante Alten- und Krankenpflege Stern GmbH** (Frankfurt), built
 This repo is the handover build: design system and pages, ready for implementation and hosting.
 
 - Next.js 16 (App Router), plain JavaScript, plain CSS (CSS Modules + custom properties). No TypeScript, no Tailwind.
-- No CMS yet. UI text lives in `dictionaries/`, page text in `content/` (one file per page, `de` and `en`), so it can move to a CMS or a small `/admin` later.
+- No CMS. UI text lives in `dictionaries/`, page text in `content/` (one file per page, `de` and `en`). News posts and jobs are managed in a small `/admin` (see below).
 - German is the main language at `/`, English at `/en`.
 - One codebase for three domains (Frankfurt, Offenbach, Rodgau). Only Frankfurt is built; the others differ only in logo and colours.
 
@@ -32,6 +32,8 @@ app/[lang]/            all pages; [lang] is "de" or "en"
   layout.js            <html>, fonts, top bar, header, footer
   page.js              home page (+ page.module.css)
   design-system/       component overview for design review
+app/admin/             /admin: login, list, add and delete news posts and jobs
+app/media/[file]/      serves images uploaded in /admin (/media/<file>)
 app/sitemap.js         /sitemap.xml (both languages)
 app/robots.js          /robots.txt
 components/            one folder per component: Component.js + Component.module.css
@@ -43,12 +45,15 @@ lib/i18n.js            locales
 lib/a11y.js            accessibility settings (storage key + boot script)
 lib/seo.js             site address, page metadata (canonical, hreflang, previews)
 lib/structured-data.js schema.org data (business, articles, jobs, breadcrumbs)
+lib/store.js           news posts and jobs (JSON files in data/, cached, seeded from content/)
+lib/admin-auth.js      /admin login (signed cookie)
 proxy.js               German URL rewriting (Next 16 "Proxy" = former Middleware)
 styles/tokens.css      design tokens (colours, type, spacing, radius, shadows, motion)
 styles/base.css        reset, base typography, .container, utilities
 public/brand/          logos (Frankfurt, Offenbach, Rodgau)
 public/icons/          SVG icons exported from Figma
 public/images/         photos, one folder per page
+data/                  created at run time, not in git: news.json, jobs.json, uploads/
 ```
 
 ## Languages and URLs
@@ -76,12 +81,23 @@ To switch by domain later: fill in `offenbach` / `rodgau` in `brands.js`, map ho
 `app/[lang]/layout.js` replace `brands[defaultBrandId]` with `getBrandForHost(host)` (read the host from
 `headers()`, or pass it from `proxy.js`). The Offenbach and Rodgau logos are already in `public/brand/`.
 
+## Admin (news and jobs)
+
+**<http://localhost:3000/admin>** (on the live site: `/admin`). Lists all news posts and jobs, newest first, and lets you add and delete them. There is no editing: to change a post, delete it and add it again.
+
+- **Login:** username `123`, password `123` for now. **Change it before launch** with the environment variables `ADMIN_USERNAME` and `ADMIN_PASSWORD` (see `.env.example`); the admin shows a red warning while the default is in use. Optional `ADMIN_SESSION_SECRET` signs the login cookie (by default it is derived from the login, so changing the password logs everyone out). A login lasts 8 hours. `/admin` is `noindex` and blocked in `robots.txt`.
+- **Figma mockups:** the 6 news posts and 2 jobs from Figma are marked as mockups: striped yellow with a "delete before launch" label, and a count at the top. Delete them (or replace them with real posts) before the site goes live.
+- **Adding:** image (JPG, PNG, WebP or AVIF, max 8 MB, landscape), date (older dates are fine, the lists are sorted by date), author, and per language title, summary (card and search engines) and text. The URL is made from the English title unless you type one. News: optional intro under the title (otherwise the summary), text with an empty line between paragraphs. Jobs: intro text, two lists ("Ihr Profil" / "Ihre Aufgaben", one point per line) and a contact person (name, phone, email; company and address come from the brand). German and English title and summary are required. The contact box heading on job posts is "Ihre Ansprechpartnerin" (feminine, from Figma): change it in `content/careers.js` if the contact is a man.
+- **Publishing:** saving or deleting updates the lists, the "Other Posts" boxes, the post pages and the sitemap straight away, no new build needed. One known gap: a deleted post that was already there at build time (e.g. a mockup) can still open once more at its own address; the next visit shows the 404 page. Nothing links to it anymore.
+- **Storage:** `data/news.json`, `data/jobs.json` and `data/uploads/` (set `DATA_DIR` to keep them elsewhere). On first start they are filled from `content/news.js` and `content/careers.js`. This needs a host with a normal, lasting disk (a VPS or a Node server, e.g. with a mounted volume) and **one** server instance; the folder must survive deploys and should be backed up. Serverless hosting (e.g. Vercel) does not keep files, so there the store would have to move to a database and the images to file storage (only `lib/store.js` and `app/media` change).
+- Uploads are served from `/media/<file>` (files added to `public/` after the build are not served by Next.js).
+
 ## SEO
 
 - **Domain:** set `NEXT_PUBLIC_SITE_URL` (see `.env.example`) to the live address before launch, e.g. in the hosting settings. Canonical links, hreflang, the sitemap, `robots.txt`, link previews and the structured data use it. Until it is set they point to `http://localhost:3000`.
 - **Per page** (`pageMetadata()` in `lib/seo.js`): title (`<page> | STERN`), meta description, canonical URL, German / English versions (`hreflang`, German as `x-default`), Open Graph and Twitter preview with the page's own photo. Descriptions are taken from each page's intro text in Figma (whole sentences up to about 160 characters). Better, hand-written descriptions can replace them: pass `description` in the page's `generateMetadata`.
 - **`/sitemap.xml`** (`app/sitemap.js`): all built pages, news posts and jobs in both languages, each with its other language version. Pages without a design yet (team, legal pages) are left out; add them to `PAGES` when they exist.
-- **`/robots.txt`** (`app/robots.js`): everything may be crawled except `/design-system`, which is also marked `noindex`.
+- **`/robots.txt`** (`app/robots.js`): everything may be crawled except `/design-system` and `/admin`, which are also marked `noindex`.
 - **Structured data** (JSON-LD, `lib/structured-data.js`): the care service as a `MedicalBusiness` (name, address, phone, fax, email, logo) on the home and contact pages; `NewsArticle` and breadcrumbs on news posts; `Article` on the two care rights posts; `JobPosting` and breadcrumbs on job posts. Only facts shown on the site are used. Before launch: the email (see open issues) and the "John Doe" author placeholder are in this data too; job posts have no closing date (`validThrough`) or employment type, add them to `content/careers.js` and `jobPostingLd` when known. Check with Google's Rich Results Test once the site is live.
 - **One address per page:** a German URL typed with the English slug (`/about-us`) is redirected (308) to the German one (`/ueber-uns`); `/de/...` already redirects to the URL without `/de`.
 - Already in place from the build: `lang` on `<html>` per language, one `<h1>` per page, `alt` on every image (empty for decorative photos), fonts served from this site, images through `next/image` (sizes, lazy loading).
@@ -195,7 +211,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - Cards: the Figma background blur on the white cards has no visible effect and is left out; buttons are pushed to the bottom so they line up when the texts differ in length.
   - Figma has a background blur on the intro text box with only the page colour behind it; left out (no visible effect).
 - **News**
-  - Posts live in `content/news.js` (newest first), one slug per post for both languages (`/aktuelles/<slug>`, `/en/news/<slug>`), so the language switcher keeps the post. All posts are prerendered.
+  - Posts are managed in `/admin` (stored in `data/news.json`, first filled from `content/news.js`), one slug per post for both languages (`/aktuelles/<slug>`, `/en/news/<slug>`), so the language switcher keeps the post. Posts are prerendered and rebuilt when something changes in the admin.
   - Only the first post has a full text in Figma. The other post pages show the summary under the title and no text yet; add `body` when the texts exist.
   - Author ("John Doe") and date (22 September 2025) are Figma placeholders. Dates are stored as `2025-09-22` and written per language ("September 22, 2025" / "22. September 2025"); Figma shows the English format on the German page too.
   - Fixes to Figma text: leading space in " Caregiver Support Initiative Introduced" removed; missing full stop added to the "Support for Family Caregivers" summary; German post text: "eines Wochenend-Tagespflegeprogramm" fixed to "…programms".
@@ -216,7 +232,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - Privacy note: two lines in English, one in German, as in Figma.
   - Photos are decorative (empty `alt`). The hero photo from Figma is 1024px wide; it sits behind a blur, so the size doesn't show.
 - **Careers**
-  - Jobs live in `content/careers.js`, one slug per job for both languages (`/karriere/<slug>`, `/en/careers/<slug>`), all prerendered. Only the nursing job has a full text in Figma; the accountant page shows the summary until `body` is added. Author and date are the same placeholders as on the news posts.
+  - Jobs are managed in `/admin` (stored in `data/jobs.json`, first filled from `content/careers.js`), one slug per job for both languages (`/karriere/<slug>`, `/en/careers/<slug>`), all prerendered. Only the nursing job has a full text in Figma; the accountant page shows the summary until `body` is added. Author and date are the same placeholders as on the news posts.
   - German page: Figma has "Karriere" as both the eyebrow and the title (English: "Careers" / "Grow with us"). Built as in Figma; a German title is needed.
   - The application form has no backend yet (same as the contact form): connect it in `components/ApplicationForm/ApplicationForm.js`. Figma has no success or error messages.
   - "Keep my application for future roles" starts switched off, although Figma shows it on: keeping applications for later needs the applicant's active consent (GDPR).
@@ -274,5 +290,6 @@ Missing designs:
 - [x] Careers and job post (DE/EN, desktop / tablet / mobile; form not connected)
 - [x] Care rights posts (DE/EN, desktop / tablet / mobile)
 - [x] SEO basics (metadata, hreflang, sitemap, robots, structured data; domain to be set)
+- [x] `/admin` for news posts and jobs (add, delete; login to be changed; needs a host with a lasting disk)
 - [ ] Legal pages (need content)
 - [ ] Cookie banner, analytics (if any), forms backend, search

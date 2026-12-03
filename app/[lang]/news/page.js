@@ -15,7 +15,7 @@ export async function generateMetadata({ params }) {
 export default async function NewsPage({ params }) {
   const { lang } = await params;
   const t = getNewsContent(lang);
-  const posts = getPosts(lang);
+  const posts = await getPosts(lang);
 
   return (
     <>

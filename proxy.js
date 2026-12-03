@@ -4,6 +4,7 @@ import { englishSlugToGermanPath, germanPathToInternal, switchLanguagePath } fro
 /**
  * Language routing
  *  - /en/...      English, served as is (app/[lang]/... with lang = "en")
+ *  - /admin/...   the admin area, served as is (no language)
  *  - /de/...      redirected to the German URL without "/de"
  *  - German URL with an English slug (/about-us): redirected to /ueber-uns
  *  - everything else is German: rewritten internally to /de/<internal slug>
@@ -14,7 +15,7 @@ import { englishSlugToGermanPath, germanPathToInternal, switchLanguagePath } fro
 export function proxy(request) {
   const { pathname } = request.nextUrl;
 
-  if (pathname === "/en" || pathname.startsWith("/en/")) {
+  if (pathname === "/en" || pathname.startsWith("/en/") || pathname === "/admin" || pathname.startsWith("/admin/")) {
     return NextResponse.next();
   }
 

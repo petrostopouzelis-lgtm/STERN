@@ -10,6 +10,8 @@
  * title on the post page, when it differs from the card summary.
  */
 
+import { getCollection } from "@/lib/store";
+
 const pages = {
   de: {
     metaTitle: "Aktuelles",
@@ -41,9 +43,15 @@ const pages = {
   },
 };
 
-export const posts = [
+/*
+ * Seed posts: the Figma mockups. On first start they are copied into the
+ * store (data/news.json) and from then on edited in /admin. mock: true marks
+ * them in /admin so they are deleted before launch.
+ */
+export const seedPosts = [
   {
     slug: "weekend-care-program",
+    mock: true,
     image: "/images/news/post-1.png",
     author: "John Doe",
     date: "2025-09-22",
@@ -81,6 +89,7 @@ Registration for the weekend care program is now open, with limited places avail
   },
   {
     slug: "weekend-day-care",
+    mock: true,
     image: "/images/news/post-2.png",
     author: "John Doe",
     date: "2025-09-22",
@@ -95,6 +104,7 @@ Registration for the weekend care program is now open, with limited places avail
   },
   {
     slug: "caregiver-support-initiative",
+    mock: true,
     image: "/images/news/post-3.png",
     author: "John Doe",
     date: "2025-09-22",
@@ -109,6 +119,7 @@ Registration for the weekend care program is now open, with limited places avail
   },
   {
     slug: "activity-program",
+    mock: true,
     image: "/images/news/post-4.png",
     author: "John Doe",
     date: "2025-09-22",
@@ -123,6 +134,7 @@ Registration for the weekend care program is now open, with limited places avail
   },
   {
     slug: "personalized-care-plans",
+    mock: true,
     image: "/images/news/post-5.png",
     author: "John Doe",
     date: "2025-09-22",
@@ -137,6 +149,7 @@ Registration for the weekend care program is now open, with limited places avail
   },
   {
     slug: "family-caregiver-support",
+    mock: true,
     image: "/images/news/post-6.png",
     author: "John Doe",
     date: "2025-09-22",
@@ -155,14 +168,20 @@ export function getNewsContent(lang) {
   return pages[lang] || pages.de;
 }
 
-/** Posts in one language: { slug, image, author, date, title, excerpt, lead, body } */
-export function getPosts(lang) {
+/** Posts in one language, newest first: { slug, image, author, date, title, excerpt, lead, body } */
+export async function getPosts(lang) {
   const l = pages[lang] ? lang : "de";
+  const posts = await getCollection("news");
   return posts.map(({ de, en, ...meta }) => ({ ...meta, ...(l === "en" ? en : de) }));
 }
 
-export function getPost(slug, lang) {
-  return getPosts(lang).find((post) => post.slug === slug) || null;
+export async function getPost(slug, lang) {
+  return (await getPosts(lang)).find((post) => post.slug === slug) || null;
+}
+
+/** Slugs of all posts (for generateStaticParams and the sitemap). */
+export async function getPostSlugs() {
+  return (await getCollection("news")).map((post) => ({ slug: post.slug, date: post.date }));
 }
 
 /** "2025-09-22" -> "September 22, 2025" / "22. September 2025" */

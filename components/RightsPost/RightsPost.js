@@ -20,7 +20,7 @@ import styles from "./RightsPost.module.css";
  * Tablet and mobile add the "Navigate To" box (links to each topic) under the
  * header; desktop has none, as in Figma.
  */
-export default function RightsPost({ route, lang }) {
+export default async function RightsPost({ route, lang }) {
   const t = getRightsPost(route, lang);
   const s = getSidebarContent(lang);
   const titleId = `${route}-title`;
@@ -103,7 +103,7 @@ export default function RightsPost({ route, lang }) {
             {t.outro && <p className={styles.text}>{t.outro}</p>}
           </div>
 
-          <PostSidebar title={s.title} groups={getSidebarGroups(lang)} className={styles.sidebar} />
+          <PostSidebar title={s.title} groups={await getSidebarGroups(lang)} className={styles.sidebar} />
         </div>
       </article>
 

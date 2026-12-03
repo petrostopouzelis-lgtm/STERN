@@ -1,7 +1,7 @@
 import { href } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/seo";
-import { posts } from "@/content/news";
-import { jobs } from "@/content/careers";
+import { getPostSlugs } from "@/content/news";
+import { getJobSlugs } from "@/content/careers";
 
 /*
  * /sitemap.xml: every public page in German and English, each with its other
@@ -33,7 +33,8 @@ function entry(route, rest, extra = {}) {
   }));
 }
 
-export default function sitemap() {
+export default async function sitemap() {
+  const [posts, jobs] = await Promise.all([getPostSlugs(), getJobSlugs()]);
   return [
     ...PAGES.flatMap((route) => entry(route, "", { priority: route === "home" ? 1 : 0.8 })),
     ...posts.flatMap((post) => entry("news", post.slug, { lastModified: post.date, priority: 0.6 })),

@@ -8,6 +8,8 @@
  * Author and date are Figma placeholders (see README).
  */
 
+import { getCollection } from "@/lib/store";
+
 const pages = {
   de: {
     metaTitle: "Karriere",
@@ -114,9 +116,15 @@ const pages = {
 };
 
 /* Newest first. `body` is optional (see the note at the top). */
-export const jobs = [
+/*
+ * Seed jobs: the Figma mockups. On first start they are copied into the store
+ * (data/jobs.json) and from then on edited in /admin. mock: true marks them in
+ * /admin so they are deleted before launch.
+ */
+export const seedJobs = [
   {
     slug: "registered-nurse",
+    mock: true,
     image: "/images/careers/job-nurse.jpg",
     author: "John Doe",
     date: "2025-09-22",
@@ -196,6 +204,7 @@ export const jobs = [
   },
   {
     slug: "payroll-accountant",
+    mock: true,
     image: "/images/careers/job-accountant.jpg",
     author: "John Doe",
     date: "2025-09-22",
@@ -217,8 +226,9 @@ export function getCareersContent(lang) {
 }
 
 /** Jobs in one language: { slug, image, author, date, title, excerpt, body?, contact? } */
-export function getJobs(lang) {
+export async function getJobs(lang) {
   const l = lang === "en" ? "en" : "de";
+  const jobs = await getCollection("jobs");
   return jobs.map(({ de, en, contact, ...job }) => ({
     ...job,
     ...(l === "en" ? en : de),
@@ -233,6 +243,11 @@ export function getJobs(lang) {
   }));
 }
 
-export function getJob(slug, lang) {
-  return getJobs(lang).find((job) => job.slug === slug) || null;
+export async function getJob(slug, lang) {
+  return (await getJobs(lang)).find((job) => job.slug === slug) || null;
+}
+
+/** Slugs of all jobs (for generateStaticParams and the sitemap). */
+export async function getJobSlugs() {
+  return (await getCollection("jobs")).map((job) => ({ slug: job.slug, date: job.date }));
 }

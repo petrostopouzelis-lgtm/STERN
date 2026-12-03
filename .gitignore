@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# /admin data store (news, jobs, uploaded images): lives on the server, not in git
+/data/

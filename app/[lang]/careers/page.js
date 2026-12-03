@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
 export default async function CareersPage({ params }) {
   const { lang } = await params;
   const t = getCareersContent(lang);
-  const jobs = getJobs(lang);
+  const jobs = await getJobs(lang);
 
   return (
     <>

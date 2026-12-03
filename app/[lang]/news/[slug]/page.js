@@ -4,7 +4,7 @@ import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { articleLd, breadcrumbLd } from "@/lib/structured-data";
 import JsonLd from "@/components/JsonLd/JsonLd";
-import { getNewsContent, getPost, getPosts, posts, formatDate } from "@/content/news";
+import { getNewsContent, getPost, getPosts, getPostSlugs, formatDate } from "@/content/news";
 import { getSidebarContent, getSidebarGroups } from "@/content/sidebar";
 import Icon from "@/components/Icon/Icon";
 import PostCard from "@/components/PostCard/PostCard";
@@ -19,13 +19,15 @@ import styles from "./page.module.css";
    switched off here instead of adding a loading state no one would see. */
 export const instant = false;
 
-export function generateStaticParams() {
-  return posts.map((post) => ({ slug: post.slug }));
+export async function generateStaticParams() {
+  const slugs = (await getPostSlugs()).map(({ slug }) => ({ slug }));
+  // at least one entry is needed for the build; an unknown slug shows the 404 page
+  return slugs.length ? slugs : [{ slug: "none" }];
 }
 
 export async function generateMetadata({ params }) {
   const { lang, slug } = await params;
-  const post = getPost(slug, lang);
+  const post = await getPost(slug, lang);
   return post
     ? pageMetadata({ route: "news", rest: slug, lang, title: post.title, description: post.excerpt, image: post.image, type: "article", published: post.date })
     : {};
@@ -33,12 +35,12 @@ export async function generateMetadata({ params }) {
 
 export default async function NewsPostPage({ params }) {
   const { lang, slug } = await params;
-  const post = getPost(slug, lang);
+  const post = await getPost(slug, lang);
   if (!post) notFound();
 
   const t = getNewsContent(lang);
   const s = getSidebarContent(lang);
-  const all = getPosts(lang);
+  const all = await getPosts(lang);
   const others = all.filter((p) => p.slug !== slug);
 
 
@@ -81,7 +83,7 @@ export default async function NewsPostPage({ params }) {
           <div className={styles.body}>
             {post.body?.split("\n\n").map((paragraph) => <p key={paragraph.slice(0, 40)}>{paragraph}</p>)}
           </div>
-          <PostSidebar title={s.title} groups={getSidebarGroups(lang)} className={styles.sidebar} />
+          <PostSidebar title={s.title} groups={await getSidebarGroups(lang)} className={styles.sidebar} />
         </div>
       </article>
 

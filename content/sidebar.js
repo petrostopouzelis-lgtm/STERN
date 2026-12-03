@@ -57,12 +57,13 @@ const SERVICES = [
 ];
 
 /** Figma link groups: the 4 newest news posts, the two rights pages and the six services. */
-export function getSidebarGroups(lang) {
+export async function getSidebarGroups(lang) {
   const s = getSidebarContent(lang);
+  const posts = await getPosts(lang);
   return [
     {
       title: s.news,
-      links: getPosts(lang)
+      links: posts
         .slice(0, 4)
         .map((p) => ({ label: p.title, href: href("news", lang, p.slug) })),
     },
