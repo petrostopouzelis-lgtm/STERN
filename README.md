@@ -102,7 +102,8 @@ In components, always use the `--type-*-size` tokens for font sizes.
 | `Divider` | divider | gradient or `solid` (brand colour), plain or with logos in the middle |
 | `ServiceTile` | Treatment Care etc. | |
 | `CtaCard` | Consultation / News / Services | tones `primary`, `pale`, `blue` |
-| `PostCard` | blog post card | vertical / horizontal |
+| `PostCard` | blog post card | vertical / horizontal (horizontal turns vertical on phones, as in Figma); `id` names the button for screen readers; `dateTime` for `<time>` |
+| `PostSidebar` | Frame 129 ("Other Posts") | link groups in a box that opens and closes (`<details>`, open by default as on the Figma pages) |
 | `Accordion` | Frame 131 / Read More | native `<details>`, large and small |
 | `ContactInfo` | contact info | |
 | `FormField`, `FileUpload` | text box, upload | label on top or left |
@@ -175,6 +176,17 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - "i am in Rodgau" written as "I am in Rodgau" (EN). Mobile shows the Rodgau card first, as in Figma.
   - Cards: the Figma background blur on the white cards has no visible effect and is left out; buttons are pushed to the bottom so they line up when the texts differ in length.
   - Figma has a background blur on the intro text box with only the page colour behind it; left out (no visible effect).
+- **News**
+  - Posts live in `content/news.js` (newest first), one slug per post for both languages (`/aktuelles/<slug>`, `/en/news/<slug>`), so the language switcher keeps the post. All posts are prerendered.
+  - Only the first post has a full text in Figma. The other post pages show the summary under the title and no text yet; add `body` when the texts exist.
+  - Author ("John Doe") and date (22 September 2025) are Figma placeholders. Dates are stored as `2025-09-22` and written per language ("September 22, 2025" / "22. September 2025"); Figma shows the English format on the German page too.
+  - Fixes to Figma text: leading space in " Caregiver Support Initiative Introduced" removed; missing full stop added to the "Support for Family Caregivers" summary; German post text: "eines Wochenend-Tagespflegeprogramm" fixed to "…programms".
+  - Post page "Read More" shows the two newest other posts (Figma shows the first two posts, including the one being read).
+  - "Other Posts" box: the 4 newest posts, the two rights pages and the six services (linked to their card on the Services page). The German service labels are the box's own from Figma ("Häusliche Pflege", "Vorsorgepflege" …), which differ from the Services page titles; one of the two should change.
+  - The Figma tablet and mobile post frames have no consultation banner (desktop has one), so it's hidden below 1200px. Remove the `.banner { display: none }` rule in the post page CSS to show it everywhere.
+  - Vertical post cards: the title box is a fixed two-line height in Figma, kept (`min-height`) so cards side by side line up; the fixed four-line summary box isn't (longer summaries would be cut off).
+  - The post page opts out of the dev-only instant-navigation check (`export const instant = false`): every post is prerendered, so there is nothing to stream.
+  - The page section backgrounds in Figma (page colour at 49% plus a fade and a background blur) sit on the page colour and have no visible effect; left out.
 - **Header menu** keeps the Figma hover (bold, slightly larger) without shifting neighbouring items. At large text sizes the menu wraps to two lines instead of overflowing.
 
 ## Open design and content issues (from the Figma review)
@@ -208,6 +220,7 @@ Missing designs:
 - [x] Care for myself (DE/EN, desktop / tablet / mobile)
 - [x] Care for a loved one (DE/EN, desktop / tablet / mobile)
 - [x] Locations (DE/EN, desktop / tablet / mobile)
-- [ ] Other pages (news, contact, careers, posts)
+- [x] News and news post (DE/EN, desktop / tablet / mobile)
+- [ ] Other pages (contact, careers, career post, care rights posts)
 - [ ] Legal pages (need content)
 - [ ] Cookie banner, analytics (if any), forms backend, search

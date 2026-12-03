@@ -6,6 +6,9 @@ import styles from "./PostCard.module.css";
 /**
  * News / job post card (Figma "blog post card pc").
  * layout: "vertical" (image on top) | "horizontal" (image on the left)
+ * id: heading id; the button is described by it, so the six "Learn More"
+ *     links can be told apart by screen readers
+ * dateTime: machine-readable date for <time> (date is the text shown)
  */
 export default function PostCard({
   layout = "vertical",
@@ -14,7 +17,9 @@ export default function PostCard({
   title,
   author,
   date,
+  dateTime,
   excerpt,
+  id,
   href,
   buttonLabel,
   headingLevel = "h3",
@@ -27,17 +32,19 @@ export default function PostCard({
       </div>
       <div className={styles.body}>
         <div className={styles.text}>
-          <Heading className={styles.title}>{title}</Heading>
+          <Heading id={id} className={styles.title}>
+            {title}
+          </Heading>
           {(author || date) && (
             <p className={styles.meta}>
               {author && <span>{author}</span>}
               {author && date && <Icon name="dot" />}
-              {date && <span>{date}</span>}
+              {date && <time dateTime={dateTime}>{date}</time>}
             </p>
           )}
           <p className={styles.excerpt}>{excerpt}</p>
         </div>
-        <Button href={href} className={styles.button}>
+        <Button href={href} className={styles.button} aria-describedby={id}>
           {buttonLabel}
         </Button>
       </div>

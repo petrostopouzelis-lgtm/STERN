@@ -1,0 +1,37 @@
+/* News page.
+   Desktop  >= 1200px: Figma 1280 frame
+   Tablet   768-1199px: Figma 834 frame (mobile type styles)
+   Mobile   < 768px:    Figma 393 frame (cards with the photo on top) */
+
+/* Figma "Frame 8": 56px top/bottom, 40px between title and text */
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  padding-block: var(--space-xl);
+}
+
+.eyebrow {
+  color: var(--color-primary);
+}
+
+/* Figma "Frame 9": 56px top/bottom, 40px between the cards */
+.posts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  margin-block: 0;
+  padding: var(--space-xl) 0;
+  list-style: none;
+}
+
+@media (max-width: 1199px) {
+  .intro {
+    padding-block: var(--space-l);
+  }
+
+  .posts {
+    gap: var(--space-m);
+    padding-block: var(--space-l);
+  }
+}

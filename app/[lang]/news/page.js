@@ -1,0 +1,51 @@
+import { href } from "@/lib/routes";
+import { getNewsContent, getPosts, formatDate } from "@/content/news";
+import PostCard from "@/components/PostCard/PostCard";
+import styles from "./page.module.css";
+
+/* News page (Figma "STERN News Page - Standard PC"). Text: content/news.js */
+
+export async function generateMetadata({ params }) {
+  const { lang } = await params;
+  return { title: getNewsContent(lang).metaTitle };
+}
+
+export default async function NewsPage({ params }) {
+  const { lang } = await params;
+  const t = getNewsContent(lang);
+  const posts = getPosts(lang);
+
+  return (
+    <>
+      <section className={`container ${styles.intro}`} aria-labelledby="news-title">
+        <div>
+          <p className={`header-secondary ${styles.eyebrow}`}>{t.eyebrow}</p>
+          <h1 id="news-title" className="title-secondary">
+            {t.title}
+          </h1>
+        </div>
+        <p className="content-main">{t.intro}</p>
+      </section>
+
+      <ul className={`container ${styles.posts}`}>
+        {posts.map((post) => (
+          <li key={post.slug}>
+            <PostCard
+              layout="horizontal"
+              id={`post-${post.slug}`}
+              headingLevel="h2"
+              image={post.image}
+              title={post.title}
+              author={`${t.by} ${post.author}`}
+              date={formatDate(post.date, lang)}
+              dateTime={post.date}
+              excerpt={post.excerpt}
+              href={href("news", lang, post.slug)}
+              buttonLabel={t.button}
+            />
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}

@@ -1,0 +1,106 @@
+/* Figma "Frame 129": page colour, 3px brand border, "primary downwards" shadow, 24px padding */
+.sidebar {
+  width: 360px;
+  max-width: 100%;
+  border: var(--border-width-card) solid var(--color-primary);
+  border-radius: var(--radius-standard);
+  background: var(--color-background);
+  box-shadow: var(--shadow-downwards);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--space-m) - var(--border-width-card));
+}
+
+.details[open] {
+  gap: var(--space-m);
+}
+
+/* pc/header/secondary with the gradient triangle (points up when open) */
+.summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--type-header-secondary-size);
+  font-weight: 500;
+  line-height: var(--line-height-heading);
+  color: var(--color-primary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.arrow {
+  flex: none;
+  width: 24px;
+  height: 20px;
+  -webkit-mask: url(/icons/accordion-closed.svg) center / contain no-repeat;
+  mask: url(/icons/accordion-closed.svg) center / contain no-repeat;
+  background: var(--gradient-brand-horizontal);
+}
+
+.details[open] .arrow {
+  transform: rotate(180deg);
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+/* pc/content/highlighted */
+.groupTitle {
+  font-size: var(--type-content-main-size);
+  font-weight: 600;
+  line-height: var(--line-height-content);
+  color: var(--color-primary);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0 var(--space-s);
+  list-style: none;
+}
+
+/* Figma: the first text line sits on the bottom of the 26px arrow */
+.link {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  font-size: var(--type-content-small-size);
+  line-height: var(--line-height-content);
+  color: var(--color-black);
+}
+
+.linkIcon {
+  flex: none;
+}
+
+.linkLabel {
+  padding-top: 4px;
+  text-decoration: underline;
+}
+
+.link:hover .linkLabel {
+  color: var(--color-primary);
+}

@@ -20,12 +20,13 @@
   flex: none;
 }
 
+/* Figma sizes are measured to the middle of the 3px border */
 .vertical .media {
-  height: 240px;
+  height: calc(240px - var(--border-width-card));
 }
 
 .horizontal .media {
-  width: 280px;
+  width: calc(280px - var(--border-width-card));
 }
 
 .image {
@@ -39,7 +40,17 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-m);
-  padding: var(--space-m);
+  /* 24px, less the border on the sides that have one (not next to the photo) */
+  --body-edge: calc(var(--space-m) - var(--border-width-card));
+  padding: var(--body-edge);
+}
+
+.vertical .body {
+  padding-top: var(--space-m);
+}
+
+.horizontal .body {
+  padding-left: var(--space-m);
 }
 
 .text {
@@ -56,8 +67,16 @@
   color: var(--color-primary);
 }
 
+/* Figma: in the vertical card the title box is a fixed 59px (two lines), so
+   cards side by side line up */
+.vertical .title {
+  min-height: 59px;
+}
+
 .meta {
   display: flex;
+  flex-wrap: wrap;
+  line-height: var(--line-height-content);
   align-items: center;
   gap: var(--space-s);
   font-size: var(--type-content-secondary-size);
@@ -80,12 +99,17 @@
     flex-direction: column;
   }
 
-  .horizontal .media {
-    width: 100%;
-    height: 240px;
+  .horizontal .title {
+    min-height: 59px;
   }
 
-  .excerpt {
-    text-align: left;
+  .horizontal .body {
+    padding-top: var(--space-m);
+    padding-left: var(--body-edge);
+  }
+
+  .horizontal .media {
+    width: 100%;
+    height: calc(240px - var(--border-width-card));
   }
 }

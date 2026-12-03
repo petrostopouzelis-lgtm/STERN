@@ -24,6 +24,7 @@ export const ICON_SIZES = {
   "accordion-closed": [24, 20],
   "accordion-open": [24, 20],
   bullet: [24, 30],
+  "sub-arrow": [20, 26],
   dot: [8, 8],
   // contact
   location: [24, 24],

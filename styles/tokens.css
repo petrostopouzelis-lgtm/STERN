@@ -81,6 +81,7 @@
   --type-button-secondary-size: calc(var(--type-button-secondary-base) * var(--text-scale));
   --type-content-main-size: calc(var(--type-content-main-base) * var(--text-scale));
   --type-content-secondary-size: calc(var(--type-content-secondary-base) * var(--text-scale));
+  --type-content-small-size: calc(1rem * var(--text-scale)); /* content/small 16px at every size */
   --type-title-small-size: calc(var(--type-title-small-base) * var(--heading-scale));
 
   /* Some Figma components keep the PC style at every width (service tiles, the hero
