@@ -67,7 +67,8 @@
   }
 }
 
-@media (hover: none) {
+/* Figma tablet and mobile frames show the coloured map; touch screens have no hover either */
+@media (hover: none), (max-width: 1199px) {
   .shapeActive,
   .logo {
     opacity: 1;

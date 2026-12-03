@@ -13,7 +13,7 @@ export default function CtaCard({ icon, text, buttonLabel, href, tone = "primary
         <Icon name={icon} color="white" />
       </span>
       <p className={styles.text}>{text}</p>
-      <Button href={href} variant="light" fullWidth>
+      <Button href={href} variant="light" fullWidth className={styles.button}>
         {buttonLabel}
       </Button>
     </div>

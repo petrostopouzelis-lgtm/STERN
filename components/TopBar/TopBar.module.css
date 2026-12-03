@@ -46,7 +46,7 @@
   border: 0;
   background: none;
   color: var(--color-white);
-  font-size: var(--type-content-main-size);
+  font-size: var(--type-pc-content-main-size); /* 20px on PC and tablet frames */
   line-height: var(--line-height-content);
 }
 

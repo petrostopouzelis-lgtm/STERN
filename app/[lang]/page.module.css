@@ -1,7 +1,11 @@
-/* Home page. Desktop values from the 1280px Figma frame, mobile from the 390px one. */
+/* Home page. Each breakpoint follows its Figma frame:
+   PC "STERN Landing Page - Standard PC" (1280px), tablet "... - Tablet" (834px, used 768-1199px),
+   mobile "... - Mobile" (393px, used below 768px). */
 
+/* Figma keeps the PC button style (20px) on the hero at every width */
 .heroButton {
   padding-inline: var(--space-xl);
+  font-size: var(--type-pc-button-main-size);
 }
 
 .centered {
@@ -72,7 +76,7 @@
 
 .journeyImage {
   position: relative;
-  flex: 0 0 clamp(16rem, 30vw, 383px); /* Figma: 383px at 1280; narrower on tablets so the text keeps room */
+  flex: 0 0 383px;
 }
 
 .journeyImage img {
@@ -181,56 +185,42 @@
   padding-block: var(--space-2xl);
 }
 
-/* ---------- Tablet ---------- */
+/* ---------- Tablet (Figma tablet frame, 834px) ---------- */
 
 @media (max-width: 1199px) {
-  .tiles {
-    grid-template-columns: repeat(auto-fit, 10rem);
-    justify-content: center;
+  .heroButton {
+    padding-inline: var(--space-l);
   }
-}
 
-/* text and map side by side need ~1024px; below that they stack */
-@media (max-width: 1023px) {
+  .logoDivider {
+    gap: calc(var(--space-s) * 2); /* 32px */
+  }
+
+  /* map on top, centred; text and buttons full width underneath */
+  .locations {
+    padding-block: var(--space-xl);
+  }
+
   .locationsRow {
     flex-direction: column;
     align-items: stretch;
   }
 
-  /* the map comes before the text, as on the Figma mobile page */
   .locationsMap {
     order: -1;
     flex-basis: auto;
   }
-}
 
-/* ---------- Mobile (Figma "mobile" page) ---------- */
-
-@media (max-width: 767px) {
-  /* justified text in a narrow column leaves big gaps, where the browser can't hyphenate */
-  .justified {
-    text-align: start;
+  .journey {
+    padding-block: calc(var(--space-s) * 2); /* 32px */
   }
 
-  .languages {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .logoDivider {
-    gap: var(--space-m);
-  }
-
-  .journeyBody {
-    flex-direction: column;
-  }
-
-  .journeyImage {
-    flex-basis: auto;
-    aspect-ratio: 16 / 10;
+  .journeyBanner {
+    padding-inline: var(--space-s);
   }
 
   .journeyText {
-    padding: var(--space-l) var(--page-margin);
+    padding: var(--space-xl) calc(var(--space-s) * 2); /* 56px 32px */
   }
 
   .journeyButtons {
@@ -239,14 +229,85 @@
 
   .journeyButtons > * {
     flex-basis: auto;
+    padding-inline: var(--space-m);
+  }
+
+  .languages {
+    width: min(100% - 4rem, var(--container-max)); /* 32px side margins in this section */
+    gap: var(--space-l);
+    padding-block: var(--space-xl);
+  }
+
+  .languagesBox {
+    font-size: var(--type-content-main-size); /* 18px */
+  }
+
+  .services {
+    padding-block: var(--space-xl);
+  }
+
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-m);
+  }
+
+  .cta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-block: var(--space-m);
+  }
+}
+
+/* ---------- Mobile (Figma mobile frame, 393px) ---------- */
+
+@media (max-width: 767px) {
+  .locations {
+    padding-block: var(--space-l);
+  }
+
+  .locationsRow {
+    gap: var(--space-m);
+  }
+
+  /* Figma: the map is 26px wider than the text column */
+  .locationsMap {
+    margin-inline: -13px;
+  }
+
+  .journeyBanner {
+    padding-inline: var(--page-margin);
+    font-size: var(--type-title-small-size); /* mobile/title/small 24px */
+  }
+
+  .journeyBody {
+    flex-direction: column;
+  }
+
+  .journeyImage {
+    flex-basis: auto;
+    height: 187px;
+  }
+
+  .journeyText {
+    gap: var(--space-m);
+    padding: var(--space-m) var(--page-margin);
+  }
+
+  .languages {
+    width: min(100% - 2 * var(--page-margin), var(--container-max));
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .servicesPanel {
-    padding: var(--space-l) var(--space-m);
+    gap: var(--space-s);
+    padding: var(--space-m);
   }
 
   .tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-s);
+    gap: var(--space-xs);
+  }
+
+  .cta {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

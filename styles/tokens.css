@@ -56,6 +56,7 @@
   --type-button-secondary-base: 1.125rem;/* 18px  DM Sans Bold */
   --type-content-main-base: 1.25rem;     /* 20px  DM Sans Regular */
   --type-content-secondary-base: 1.125rem; /* 18px DM Sans Regular */
+  --type-title-small-base: 1.5rem;       /* 24px  DM Serif Text, Figma "mobile/title/small" */
 
   /* Text-size setting (accessibility menu). Only text grows, never spacing or
      layout. --text-scale is set on <html> (1 .. 1.3); body text and buttons use
@@ -71,6 +72,12 @@
   --type-button-secondary-size: calc(var(--type-button-secondary-base) * var(--text-scale));
   --type-content-main-size: calc(var(--type-content-main-base) * var(--text-scale));
   --type-content-secondary-size: calc(var(--type-content-secondary-base) * var(--text-scale));
+  --type-title-small-size: calc(var(--type-title-small-base) * var(--heading-scale));
+
+  /* Some Figma components keep the PC style at every width (service tiles, the hero
+     button, the top-bar menus on tablet). They use these, which don't switch. */
+  --type-pc-content-main-size: calc(1.25rem * var(--text-scale)); /* pc/content/main 20px */
+  --type-pc-button-main-size: calc(1.25rem * var(--text-scale));  /* pc/buttons/main 20px */
 
   --line-height-heading: 1.2;
   --line-height-content: 1.4;
@@ -109,8 +116,10 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* ---------- Typography: mobile scale (Figma "mobile typography") ---------- */
-@media (max-width: 767px) {
+/* ---------- Typography: mobile scale (Figma "mobile typography") ----------
+   The Figma tablet frames (834px) use the mobile type styles too, so this
+   applies to tablets and phones. */
+@media (max-width: 1199px) {
   :root {
     --type-title-main-base: 2.25rem;       /* 36px */
     --type-title-secondary-base: 1.75rem;  /* 28px */
@@ -121,7 +130,12 @@
     --type-button-secondary-base: 1rem;    /* 16px */
     --type-content-main-base: 1.125rem;    /* 18px */
     --type-content-secondary-base: 1rem;   /* 16px */
+  }
+}
 
+/* ---------- Mobile spacing ---------- */
+@media (max-width: 767px) {
+  :root {
     --page-margin: 1.5rem;                 /* 24px mobile side margin */
     --space-2xl: 2.5rem;
     --space-3xl: 3rem;

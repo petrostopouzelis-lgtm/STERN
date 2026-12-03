@@ -82,11 +82,11 @@ In components, always use the `--type-*-size` tokens for font sizes.
 | Group      | Tokens |
 | ---------- | ------ |
 | Colour     | `--color-primary` #2F6A57, `--color-primary-light` #97F4D6, `--gradient-brand` (#2F6A57 → #5CD0AB, 45°), `--color-background` #F6F6EE, `--color-light-gray`, accents pale #EB9D9D / blue #102542 / red #F02D3A |
-| Type       | `.title-main` 48, `.title-secondary` 36 (DM Serif Text); `.header-main` 28, `.header-secondary` 24, `.content-main` 20, `.content-secondary` 18 (DM Sans). Mobile sizes switch automatically below 768px. |
+| Type       | `.title-main` 48, `.title-secondary` 36 (DM Serif Text); `.header-main` 28, `.header-secondary` 24, `.content-main` 20, `.content-secondary` 18 (DM Sans). Below 1200px the mobile sizes apply (the Figma tablet frames use the mobile type styles too). A few components keep the PC 20px style at every width, as in Figma: service tiles, the hero button and the top-bar menus (`--type-pc-*` tokens). |
 | Spacing    | `--space-xs` 8, `-s` 16, `-m` 24, `-l` 40, `-xl` 56, `-2xl` 64, `-3xl` 80 |
 | Layout     | `--page-margin` 64 / 40 tablet / 24 mobile, `--container-max` 1440 |
 | Shape      | `--radius-standard` 8, `--radius-card-large` 24, `--radius-pill`, `--border-width-card` 3 |
-| Breakpoints | mobile < 768, tablet 768–1199, desktop ≥ 1200 (header switches to the burger menu below 1100) |
+| Breakpoints | mobile < 768 (Figma 393px frames), tablet 768–1199 (Figma 834px frames), desktop ≥ 1200 (Figma 1280px frames). Each breakpoint follows its Figma frame; widths between frames scale between them. The header switches to the burger menu below 1100. |
 
 ## Components
 
@@ -94,7 +94,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
 | --------- | ---------- | ----- |
 | `TopBar` | top bar | accessibility menu, language switcher, emergency button (`tel:` link) |
 | `AccessibilityMenu` | Accssibility Dropdown | high contrast, animations on/off, text size 100–130% (text only, layout unchanged); saved in `localStorage`, applied before first paint |
-| `Header` | PC Header / mobile Header | desktop menu + search; burger panel below 1100px. Sticky; the top bar sits underneath it and any scroll up uncovers the bar again |
+| `Header` | PC Header / Tablet Header / mobile Header | desktop menu + search; burger panel below 1100px (logo centred on tablets, left on phones). Sticky; the top bar sits underneath it and any scroll up uncovers the bar again |
 | `Footer` | footer | |
 | `Button` | pc primary/secondary button | variants `primary`, `light`, `outline-light`, `emergency`; renders a link or a button |
 | `Icon` | icons | CSS mask, so the colour follows the brand |
@@ -122,9 +122,9 @@ In components, always use the `--type-*-size` tokens for font sizes.
 - **Spacing**: Figma's `spacing/l` and `spacing/xl` are both 40, but the pages use 56 between sections, so `--space-xl` is 56.
 - **Home page**
   - The Offenbach / Rodgau buttons and map areas should link to the partner sites. Their URLs are unknown, so they link to the Locations page until `partnerSites` in `config/brands.js` is filled in.
-  - Map (`components/LocationsMap`): grey areas with names; on hover or keyboard focus an area grows and shows its colour and logo (Figma variants). Touch screens have no hover, so they always show the coloured version, as on the Figma mobile page.
+  - Map (`components/LocationsMap`): grey areas with names; on hover or keyboard focus an area grows and shows its colour and logo (Figma variants). Below 1200px (and on touch screens) the coloured version is always shown, as on the Figma tablet and mobile frames.
   - Service tiles: Figma breaks long German words mid-word ("Hauswirtscha-ftshilfe"). The labels in `content/home.js` carry soft hyphens (`\u00AD`) at syllable breaks; the browser uses the last one that fits and shows a hyphen only there.
-  - Justified text is left-aligned on phones: in a narrow column it leaves big gaps wherever the browser has no German hyphenation.
+  - Tablet call-to-action buttons: Figma pads them 24px, but browsers render "Book Consultation" about 5px wider than Figma does, so it would wrap at 834px. They use 16px padding to stay on one line.
   - Photos have empty `alt` (decorative). Add real descriptions if the photos carry meaning.
 - **Header menu** keeps the Figma hover (bold, slightly larger) without shifting neighbouring items. At large text sizes the menu wraps to two lines instead of overflowing.
 
@@ -132,7 +132,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
 
 Accessibility (WCAG 2.2 AA / BFSG):
 - White text on the pale pink card (#EB9D9D) and on the light end of the gradient (#5CD0AB) fails contrast (about 2.1:1 and 1.9:1; AA needs 4.5:1). Darker shades or dark text are needed.
-- Justified body text (used in several Figma sections and the horizontal post card) creates uneven gaps; left-aligned is recommended.
+- Justified body text (used in several Figma sections and the horizontal post card) creates uneven gaps, especially on phones and in German; left-aligned is recommended. Built as designed (justified).
 
 Placeholder content still in Figma:
 - Contact email `info@medicare-frankfurt.de` and a Gmail address on the contact page: please confirm the real address.

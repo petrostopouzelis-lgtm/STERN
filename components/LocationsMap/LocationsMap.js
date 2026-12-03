@@ -7,8 +7,8 @@ import styles from "./LocationsMap.module.css";
  *
  * Default: grey areas with the town name. Hover / keyboard focus: the area
  * grows, takes its brand colour and shows the logo (Figma "Vector" variants).
- * On touch screens there is no hover, so the coloured version is shown, as in
- * the Figma mobile page.
+ * Below 1200px and on touch screens the coloured version is always shown, as in
+ * the Figma tablet and mobile frames.
  *
  * Positions are percentages of the 536 x 488 Figma frame, so the map scales
  * with its column.

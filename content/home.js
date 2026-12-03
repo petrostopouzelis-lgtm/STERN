@@ -94,7 +94,7 @@ const home = {
         basicCare: "Basic Care",
         homeCare: "Home Care",
         domesticHelp: "Domestic Help",
-        preventativeCare: "Preventative Care",
+        preventativeCare: "Preven\u00ADtative Care", // soft hyphen, as in the German tiles
         additionalServices: "Additional Services",
       },
     },

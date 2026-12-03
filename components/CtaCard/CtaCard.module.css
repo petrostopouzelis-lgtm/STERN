@@ -38,3 +38,30 @@
   line-height: var(--line-height-content);
   text-align: center;
 }
+
+/* Figma tablet frame: 18px text (mobile/content/main), 16px button (mobile/buttons/secondary) */
+@media (max-width: 1199px) {
+  .text {
+    font-size: var(--type-content-main-size);
+  }
+
+  .card .button {
+    font-size: var(--type-button-secondary-size);
+    /* Figma pads 24px, but browsers render "Book Consultation" ~5px wider than Figma,
+       which would wrap it at 834px; 16px keeps it on one line as designed */
+    padding-inline: var(--space-s);
+  }
+}
+
+/* Figma mobile frame: icon beside the text, button underneath */
+@media (max-width: 767px) {
+  .card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+  }
+
+  .button {
+    grid-column: 1 / -1;
+  }
+}

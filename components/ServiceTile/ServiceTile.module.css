@@ -35,7 +35,7 @@
   display: flex;
   align-items: center;
   min-height: 56px;
-  font-size: var(--type-content-main-size);
+  font-size: var(--type-pc-content-main-size); /* 20px in every Figma frame, phone included */
   line-height: var(--line-height-content);
   /* long German words (Hauswirtschaftshilfe) break with a hyphen instead of overflowing */
   hyphens: auto;

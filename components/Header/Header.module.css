@@ -115,7 +115,7 @@
   justify-content: flex-end;
 }
 
-/* ---------- tablet + mobile (Figma "mobile Header") ---------- */
+/* ---------- tablet + mobile (Figma "Tablet Header" / "mobile Header") ---------- */
 
 @media (max-width: 1099px) {
   .inner {
@@ -185,6 +185,26 @@
 .mobileLink[aria-current="page"] {
   color: var(--color-primary);
   font-weight: 700;
+}
+
+/* Figma "Tablet Header": 54px logo centred, menu button on the right, 24px padding */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .inner {
+    position: relative;
+    justify-content: center;
+    padding-block: var(--space-m);
+  }
+
+  .logoMonogram {
+    width: 54px;
+  }
+
+  .menuButton {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+  }
 }
 
 @media (min-width: 1100px) {

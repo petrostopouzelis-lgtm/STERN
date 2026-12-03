@@ -90,12 +90,23 @@
   gap: var(--space-m);
 }
 
-@media (max-width: 767px) {
-  .hero {
-    min-height: 640px;
-  }
-
+/* Figma tablet and mobile frames: 40px between title, text and button */
+@media (max-width: 1199px) {
   .content {
     gap: var(--space-l);
+  }
+}
+
+/* Figma tablet frame: 56px side padding (the page margin is 40) */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .content {
+    padding-inline: calc(var(--space-xl) - var(--page-margin));
+  }
+}
+
+/* Figma mobile frame: 788px tall */
+@media (max-width: 767px) {
+  .hero {
+    min-height: 788px;
   }
 }
