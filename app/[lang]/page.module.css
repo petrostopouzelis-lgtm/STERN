@@ -1,0 +1,252 @@
+/* Home page. Desktop values from the 1280px Figma frame, mobile from the 390px one. */
+
+.heroButton {
+  padding-inline: var(--space-xl);
+}
+
+.centered {
+  text-align: center;
+}
+
+.justified {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  width: 100%;
+}
+
+/* ---------- Locations ---------- */
+
+.locations {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding-block: var(--space-2xl);
+}
+
+.locationsRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-l);
+}
+
+.locationsText {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  min-width: 0;
+}
+
+.locationsMap {
+  flex: 0 1 536px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- Care journey (full width, like Figma) ---------- */
+
+.journey {
+  padding-block: var(--space-l);
+}
+
+.journeyBanner {
+  padding: var(--space-s) var(--page-margin);
+  background: linear-gradient(47deg, var(--color-gradient-start) 0%, var(--color-gradient-end) 100%);
+  color: var(--color-white);
+  text-align: center;
+  filter: drop-shadow(0 5px 3.5px rgba(0, 0, 0, 0.2));
+  position: relative;
+  z-index: 1;
+}
+
+.journeyBody {
+  display: flex;
+  background: var(--color-surface-muted);
+}
+
+.journeyImage {
+  position: relative;
+  flex: 0 0 clamp(16rem, 30vw, 383px); /* Figma: 383px at 1280; narrower on tablets so the text keeps room */
+}
+
+.journeyImage img {
+  object-fit: cover;
+}
+
+.journeyText {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  padding: var(--space-2xl);
+  text-align: center;
+}
+
+.journeyLead {
+  font-size: var(--type-header-secondary-size);
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+  color: var(--color-primary);
+}
+
+.journeyButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+.journeyButtons > * {
+  flex: 1 1 16rem;
+  padding-inline: var(--space-s); /* Figma: the long English label only just fits */
+}
+
+/* ---------- Languages ---------- */
+
+.languages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--space-xl);
+  padding-block: var(--space-2xl);
+}
+
+.languagesText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.languagesBox {
+  margin: 0;
+  padding: var(--space-s);
+  list-style: none;
+  border-radius: var(--radius-standard);
+  background: linear-gradient(83deg, var(--color-gradient-start) 0%, var(--color-gradient-end) 100%);
+  color: var(--color-white);
+  font-size: var(--type-content-secondary-size);
+  font-weight: 700;
+  line-height: var(--line-height-content);
+  text-align: center;
+  filter: drop-shadow(0 5px 3.5px rgba(0, 0, 0, 0.2));
+}
+
+/* ---------- Services ---------- */
+
+.services {
+  padding-block: var(--space-2xl);
+}
+
+.servicesPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.servicesHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+  text-align: center;
+}
+
+/* Figma: six 160px tiles, 16px apart; they shrink a little rather than wrap early */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 10rem));
+  justify-content: space-between;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Call-to-action cards ---------- */
+
+.cta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-m);
+  padding-block: var(--space-2xl);
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1199px) {
+  .tiles {
+    grid-template-columns: repeat(auto-fit, 10rem);
+    justify-content: center;
+  }
+}
+
+/* text and map side by side need ~1024px; below that they stack */
+@media (max-width: 1023px) {
+  .locationsRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* the map comes before the text, as on the Figma mobile page */
+  .locationsMap {
+    order: -1;
+    flex-basis: auto;
+  }
+}
+
+/* ---------- Mobile (Figma "mobile" page) ---------- */
+
+@media (max-width: 767px) {
+  /* justified text in a narrow column leaves big gaps, where the browser can't hyphenate */
+  .justified {
+    text-align: start;
+  }
+
+  .languages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .logoDivider {
+    gap: var(--space-m);
+  }
+
+  .journeyBody {
+    flex-direction: column;
+  }
+
+  .journeyImage {
+    flex-basis: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .journeyText {
+    padding: var(--space-l) var(--page-margin);
+  }
+
+  .journeyButtons {
+    flex-direction: column;
+  }
+
+  .journeyButtons > * {
+    flex-basis: auto;
+  }
+
+  .servicesPanel {
+    padding: var(--space-l) var(--space-m);
+  }
+
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-s);
+  }
+}

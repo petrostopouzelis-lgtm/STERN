@@ -6,9 +6,9 @@ import styles from "./ServiceTile.module.css";
  * Square service link (Figma "Treatment Care", "Basic Care", ... 160px wide).
  * Default: solid brand colour. Hover: gradient with white border, bold label.
  */
-export default function ServiceTile({ href, icon, label }) {
+export default function ServiceTile({ href, icon, label, className = "" }) {
   return (
-    <Link href={href} className={styles.tile}>
+    <Link href={href} className={`${styles.tile} ${className}`}>
       <span className={styles.iconSlot}>
         <Icon name={icon} color="white" />
       </span>

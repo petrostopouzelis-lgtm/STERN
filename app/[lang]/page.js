@@ -1,22 +1,173 @@
-import Link from "next/link";
+import Image from "next/image";
 import { href } from "@/lib/routes";
+import { brands, defaultBrandId } from "@/config/brands";
+import { getHomeContent, spokenLanguages } from "@/content/home";
+import Hero from "@/components/Hero/Hero";
+import Button from "@/components/Button/Button";
+import Divider from "@/components/Divider/Divider";
+import Logo from "@/components/Logo/Logo";
+import LocationsMap from "@/components/LocationsMap/LocationsMap";
+import Panel from "@/components/Panel/Panel";
+import ServiceTile from "@/components/ServiceTile/ServiceTile";
+import CtaCard from "@/components/CtaCard/CtaCard";
+import styles from "./page.module.css";
 
-/*
- * Home page: not built yet (next step after the design system).
- * Temporary developer placeholder, not client copy.
- */
+/* Home page (Figma "STERN Landing Page - Standard PC"). Text: content/home.js */
+
+const SERVICE_TILES = [
+  { key: "treatmentCare", icon: "treatment-care" },
+  { key: "basicCare", icon: "basic-care" },
+  { key: "homeCare", icon: "home-care" },
+  { key: "domesticHelp", icon: "domestic-help" },
+  { key: "preventativeCare", icon: "preventative-care" },
+  { key: "additionalServices", icon: "additional-services" },
+];
+
 export default async function HomePage({ params }) {
   const { lang } = await params;
+  const t = getHomeContent(lang);
+  const brand = brands[defaultBrandId];
+
+  const locationsHref = href("locations", lang);
+  const partnerHref = (id) => brand.partnerSites[id] || locationsHref;
+
   return (
-    <section className="section">
-      <div className="container">
-        <p className="eyebrow">Work in progress</p>
-        <h1 className="title-main">STERN</h1>
-        <p className="content-main" style={{ marginTop: "var(--space-m)" }}>
-          The pages are not built yet. Review the components on the{" "}
-          <Link href={href("designSystem", lang)}>design system page</Link>.
-        </p>
-      </div>
-    </section>
+    <>
+      <Hero
+        image="/images/home/hero.png"
+        title={t.hero.title}
+        text={t.hero.text}
+        actions={
+          <Button href={href("mission", lang)} variant="outline-light" className={styles.heroButton}>
+            {t.hero.button}
+          </Button>
+        }
+      />
+
+      {/* Locations */}
+      <section className={`container ${styles.locations}`} aria-labelledby="home-locations">
+        <Divider className={styles.logoDivider}>
+          <Image src="/brand/offenbach-monogram-primary.png" alt="" width={45} height={26} />
+          <Logo variant="monogram" width={54} />
+          <Image src="/brand/rodgau-monogram-primary.png" alt="" width={45} height={38} />
+        </Divider>
+        <h2 id="home-locations" className={`title-secondary ${styles.centered}`}>
+          {t.locations.title}
+        </h2>
+        <div className={styles.locationsRow}>
+          <div className={styles.locationsText}>
+            <p className={`content-main ${styles.justified}`}>{t.locations.text}</p>
+            <div className={styles.stack}>
+              <Button href={partnerHref("offenbach")} size="secondary" fullWidth>
+                {t.locations.offenbachButton}
+              </Button>
+              <Button href={partnerHref("rodgau")} size="secondary" fullWidth>
+                {t.locations.rodgauButton}
+              </Button>
+            </div>
+          </div>
+          <div className={styles.locationsMap}>
+            <LocationsMap
+              links={{
+                frankfurt: locationsHref,
+                offenbach: partnerHref("offenbach"),
+                rodgau: partnerHref("rodgau"),
+              }}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Care journey */}
+      <section className={styles.journey} aria-labelledby="home-journey">
+        <h2 id="home-journey" className={`title-secondary ${styles.journeyBanner}`}>
+          {t.journey.banner}
+        </h2>
+        <div className={styles.journeyBody}>
+          <div className={styles.journeyImage}>
+            <Image src="/images/home/care-journey.jpg" alt="" fill sizes="(max-width: 767px) 100vw, 383px" />
+          </div>
+          <div className={styles.journeyText}>
+            <p className={styles.journeyLead}>{t.journey.lead}</p>
+            <p className="content-main">{t.journey.text}</p>
+            <div className={styles.journeyButtons}>
+              <Button href={href("careForMyself", lang)} size="secondary" fullWidth>
+                {t.journey.myselfButton}
+              </Button>
+              <Button href={href("careForLovedOne", lang)} size="secondary" fullWidth>
+                {t.journey.lovedOneButton}
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Languages */}
+      <section className={`container ${styles.languages}`} aria-labelledby="home-languages">
+        <div className={styles.languagesText}>
+          <h2 id="home-languages" className="title-secondary">
+            {t.languages.title}
+          </h2>
+          <p className={`content-main ${styles.justified}`}>{t.languages.text}</p>
+        </div>
+        <ul className={styles.languagesBox}>
+          {spokenLanguages.map((item) => (
+            <li key={item.lang} lang={item.lang} dir={item.dir || "auto"}>
+              {item.text}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Services */}
+      <section className={`container ${styles.services}`} aria-labelledby="home-services">
+        <Panel padding="xl" className={styles.servicesPanel}>
+          <div className={styles.servicesHead}>
+            <Logo variant="monogram" width={54} />
+            <h2 id="home-services" className="title-secondary">
+              {t.services.title}
+            </h2>
+          </div>
+          <Divider />
+          <p className={`content-main ${styles.justified}`}>{t.services.text}</p>
+          <ul className={styles.tiles}>
+            {SERVICE_TILES.map((tile) => (
+              <li key={tile.key}>
+                <ServiceTile
+                  href={href("services", lang)}
+                  icon={tile.icon}
+                  label={t.services.tiles[tile.key]}
+                  className={styles.tile}
+                />
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      </section>
+
+      {/* Closing call-to-action cards */}
+      <section className={`container ${styles.cta}`}>
+        <CtaCard
+          icon="consultation"
+          text={t.cta.consultation.text}
+          buttonLabel={t.cta.consultation.button}
+          href={href("contact", lang)}
+        />
+        <CtaCard
+          tone="pale"
+          icon="news"
+          text={t.cta.news.text}
+          buttonLabel={t.cta.news.button}
+          href={href("news", lang)}
+        />
+        <CtaCard
+          tone="blue"
+          icon="additional-services"
+          text={t.cta.services.text}
+          buttonLabel={t.cta.services.button}
+          href={href("services", lang)}
+        />
+      </section>
+    </>
   );
 }

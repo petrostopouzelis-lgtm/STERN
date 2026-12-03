@@ -25,6 +25,13 @@ export const brands = {
       emergency: { label: "0176 723 376 26", href: "tel:+4917672337626" },
       management: "Natalia Sadetskaya",
     },
+    // Partner sites linked from the home page ("I am looking for care in …"
+    // buttons and the map). TODO: their web addresses aren't in Figma; until
+    // they're filled in, those links go to the Locations page.
+    partnerSites: {
+      offenbach: null,
+      rodgau: null,
+    },
     colors: {
       primary: "#2f6a57",       // color/primary frankfurt/full
       primaryLight: "#97f4d6",  // color/primary frankfurt/light

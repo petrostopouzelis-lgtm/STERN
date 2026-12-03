@@ -11,6 +11,10 @@
   padding: var(--space-3xl) var(--space-l);
 }
 
+.xl {
+  padding: var(--space-xl);
+}
+
 .medium {
   padding: var(--space-l);
 }

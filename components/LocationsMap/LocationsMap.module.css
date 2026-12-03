@@ -1,0 +1,87 @@
+.map {
+  position: relative;
+  width: 100%;
+  max-width: 536px;
+  aspect-ratio: 536 / 488;
+  container-type: inline-size;
+}
+
+.region {
+  position: absolute;
+  display: block;
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+/* the SVGs include their white outline, which reaches slightly past the box */
+.shape {
+  inset: var(--bleed) !important;
+  width: auto !important;
+  height: auto !important;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.shapeActive {
+  opacity: 0;
+  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.25));
+}
+
+/* Figma: 20px bold white on a 536px map, scales with the map */
+.label {
+  position: absolute;
+  font-size: clamp(0.75rem, 3.73cqi, 1.25rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-white);
+  white-space: nowrap;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: auto;
+  transform: translate(calc(-50% + var(--shift-x)), -50%);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+/* active state: coloured, larger (Figma variant is ~16% bigger), logo instead of name */
+@media (hover: hover) {
+  .region:hover,
+  .region:focus-visible {
+    z-index: 1;
+    transform: scale(1.16);
+  }
+
+  .region:hover .shapeActive,
+  .region:focus-visible .shapeActive,
+  .region:hover .logo,
+  .region:focus-visible .logo {
+    opacity: 1;
+  }
+
+  .region:hover .label,
+  .region:focus-visible .label {
+    opacity: 0;
+  }
+}
+
+@media (hover: none) {
+  .shapeActive,
+  .logo {
+    opacity: 1;
+  }
+
+  .label {
+    opacity: 0;
+  }
+}
+
+.region:focus-visible {
+  outline: none;
+}
+
+.region:focus-visible .shapeActive {
+  filter: drop-shadow(0 0 0 var(--focus-ring)) drop-shadow(0 0 3px var(--focus-ring));
+}

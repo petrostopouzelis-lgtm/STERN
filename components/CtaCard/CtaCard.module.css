@@ -2,9 +2,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between; /* cards in a row share the tallest height; buttons line up */
   gap: var(--space-m);
   padding: var(--space-m);
-  border-radius: var(--radius-card-large);
+  border-radius: var(--radius-standard);
   color: var(--color-white);
   filter: drop-shadow(0 5px 3.5px rgba(0, 0, 0, 0.2));
 }
@@ -13,7 +14,7 @@
   background: var(--color-primary);
 }
 
-/* NOTE: white text on the pale pink fails WCAG AA contrast (about 2.2:1).
+/* NOTE: white text on the pale pink fails WCAG AA contrast (about 2.1:1).
    Kept as designed for now, see README "Open design issues". */
 .pale {
   background: var(--color-accent-pale);

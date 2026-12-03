@@ -6,7 +6,7 @@ Website for **Ambulante Alten- und Krankenpflege Stern GmbH** (Frankfurt), built
 This repo is the handover build: design system and pages, ready for implementation and hosting.
 
 - Next.js 16 (App Router), plain JavaScript, plain CSS (CSS Modules + custom properties). No TypeScript, no Tailwind.
-- No CMS yet. Text lives in `dictionaries/` and page files, so it can move to a CMS or a small `/admin` later.
+- No CMS yet. UI text lives in `dictionaries/`, page text in `content/` (one file per page, `de` and `en`), so it can move to a CMS or a small `/admin` later.
 - German is the main language at `/`, English at `/en`.
 - One codebase for three domains (Frankfurt, Offenbach, Rodgau). Only Frankfurt is built; the others differ only in logo and colours.
 
@@ -30,10 +30,11 @@ and component with its Figma name. It is `noindex` and can be removed before lau
 ```
 app/[lang]/            all pages; [lang] is "de" or "en"
   layout.js            <html>, fonts, top bar, header, footer
-  page.js              home (placeholder until the pages are built)
+  page.js              home page (+ page.module.css)
   design-system/       component overview for design review
 components/            one folder per component: Component.js + Component.module.css
-config/brands.js       per-domain brand: company name, contact details, colours, logos
+config/brands.js       per-domain brand: company name, contact details, colours, logos, partner sites
+content/               page text, one file per page (home.js …), German and English
 dictionaries/          UI text (de.js, en.js): menu, footer, labels
 lib/routes.js          every page's English and German URL
 lib/i18n.js            locales
@@ -43,6 +44,7 @@ styles/tokens.css      design tokens (colours, type, spacing, radius, shadows, m
 styles/base.css        reset, base typography, .container, utilities
 public/brand/          logos (Frankfurt, Offenbach, Rodgau)
 public/icons/          SVG icons exported from Figma
+public/images/         photos and map shapes, one folder per page
 ```
 
 ## Languages and URLs
@@ -118,6 +120,12 @@ In components, always use the `--type-*-size` tokens for font sizes.
 - **High contrast** (no Figma design): replaces gradients with solid brand colour and darkens the light accents. See `:root[data-contrast="high"]` in `tokens.css`.
 - **Animations off** sets all motion durations to 0. The OS "reduce motion" setting does the same.
 - **Spacing**: Figma's `spacing/l` and `spacing/xl` are both 40, but the pages use 56 between sections, so `--space-xl` is 56.
+- **Home page**
+  - The Offenbach / Rodgau buttons and map areas should link to the partner sites. Their URLs are unknown, so they link to the Locations page until `partnerSites` in `config/brands.js` is filled in.
+  - Map (`components/LocationsMap`): grey areas with names; on hover or keyboard focus an area grows and shows its colour and logo (Figma variants). Touch screens have no hover, so they always show the coloured version, as on the Figma mobile page.
+  - Service tiles: Figma breaks long German words mid-word ("Hauswirtscha-ftshilfe"). The labels in `content/home.js` carry soft hyphens (`\u00AD`) at syllable breaks; the browser uses the last one that fits and shows a hyphen only there.
+  - Justified text is left-aligned on phones: in a narrow column it leaves big gaps wherever the browser has no German hyphenation.
+  - Photos have empty `alt` (decorative). Add real descriptions if the photos carry meaning.
 - **Header menu** keeps the Figma hover (bold, slightly larger) without shifting neighbouring items. At large text sizes the menu wraps to two lines instead of overflowing.
 
 ## Open design and content issues (from the Figma review)
@@ -128,6 +136,8 @@ Accessibility (WCAG 2.2 AA / BFSG):
 
 Placeholder content still in Figma:
 - Contact email `info@medicare-frankfurt.de` and a Gmail address on the contact page: please confirm the real address.
+- Home (English): the divider between the two partner logos uses the Rodgau logo where the German page has the STERN logo. The STERN logo is used in both.
+- Home (German): "Zusätzliche Leistungenv" typo (fixed in the build).
 - "Wiesbaden" in one location text, "John Doe" as post author, © 2024 (English) vs © 2026 (German) in the footer.
 - Red dashed borders around team photos (look like a designer's note).
 
@@ -139,6 +149,7 @@ Missing designs:
 
 - [x] Design tokens, brand config, DE/EN routing
 - [x] Core components and `/design-system` overview
-- [ ] Pages (home, about, mission, services, care for myself / a loved one, locations, news, contact, careers, posts)
+- [x] Home page (DE/EN, desktop / tablet / mobile)
+- [ ] Other pages (about, mission, services, care for myself / a loved one, locations, news, contact, careers, posts)
 - [ ] Legal pages (need content)
 - [ ] Cookie banner, analytics (if any), forms backend, search

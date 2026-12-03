@@ -27,7 +27,7 @@
   --color-black: #000000;
   --color-light-gray: #eaeaea;      /* color/elementary/light gray */
   --color-background: #f6f6ee;      /* color/elementary/background 1 */
-  --color-surface-muted: #e2e1db;   /* grey section bands on About/Services pages (sampled, not a Figma variable) */
+  --color-surface-muted: #dfdfd8;   /* color/elementary/bg 2: grey section bands */
 
   /* ---------- Colour: accents ---------- */
   --color-accent-pale: #eb9d9d;     /* color/accent/pale */

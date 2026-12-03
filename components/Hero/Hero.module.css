@@ -1,0 +1,73 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 749px;
+  padding-block: var(--space-xl) calc(var(--space-xl) + 5rem); /* extra room for the fade at the bottom */
+  overflow: hidden;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+/* Figma: 14.2px backdrop blur over the photo; scaled up so blurred edges don't show */
+.image {
+  object-fit: cover;
+  filter: blur(14px);
+  transform: scale(1.08);
+}
+
+/* Figma: 20% black over the photo, then a fade to the page background at the bottom */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(246, 246, 238, 0) 62.55%, rgba(246, 246, 238, 0.4) 96.26%),
+    linear-gradient(180deg, rgba(246, 246, 238, 0) 60.03%, var(--color-background) 92.63%),
+    rgba(0, 0, 0, 0.2);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+  text-align: center;
+}
+
+.title {
+  color: var(--color-background);
+}
+
+.line {
+  display: block;
+}
+
+.text {
+  max-width: 72rem;
+  font-size: var(--type-header-secondary-size);
+  font-weight: 500;
+  line-height: var(--line-height-heading);
+  color: var(--color-background);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-m);
+}
+
+@media (max-width: 767px) {
+  .hero {
+    min-height: 640px;
+  }
+
+  .content {
+    gap: var(--space-l);
+  }
+}
