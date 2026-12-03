@@ -1,4 +1,5 @@
-/* Sticky: slides over the top bar and stays at the top of the window. */
+/* Sticky: slides over the top bar and stays at the top of the window.
+   Header.js moves its `top` between 0 and the top bar's height while scrolling. */
 .header {
   position: sticky;
   top: 0;

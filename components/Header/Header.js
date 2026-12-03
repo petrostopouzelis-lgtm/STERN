@@ -34,6 +34,55 @@ export default function Header({ items, homeHref, labels }) {
     setSearchOpen(false);
   }
 
+  // Scroll-linked reveal of the top bar. The header is sticky; its `top` is how
+  // much of the top bar is showing (0 .. bar height). Scrolling down slides the
+  // header over the bar; any scroll up first slides the header back down,
+  // uncovering the bar, and the page keeps scrolling with it.
+  useEffect(() => {
+    const header = ref.current;
+    const bar = document.querySelector("[data-top-bar]");
+    if (!header || !bar) return;
+
+    let barHeight = bar.offsetHeight;
+    let offset = barHeight; // bar fully visible at the top of the page
+    let lastY = currentY();
+
+    function currentY() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      return Math.min(Math.max(window.scrollY, 0), Math.max(max, 0)); // ignore overscroll bounce
+    }
+
+    // The bar can be taller than the header (mobile), so it is also clipped
+    // to the part above the header (--top-bar-visible, used in TopBar.module.css).
+    function apply() {
+      header.style.top = `${offset}px`;
+      bar.style.setProperty("--top-bar-visible", `${offset}px`);
+    }
+
+    function update() {
+      const y = currentY();
+      offset = Math.min(barHeight, Math.max(0, offset - (y - lastY)));
+      lastY = y;
+      apply();
+    }
+
+    // bar height changes with the window width and the text-size setting
+    const observer = new ResizeObserver(() => {
+      const wasFullyShown = offset === barHeight;
+      barHeight = bar.offsetHeight;
+      offset = wasFullyShown ? barHeight : Math.min(offset, barHeight);
+      apply();
+    });
+    observer.observe(bar);
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", update);
+      observer.disconnect();
+    };
+  }, []);
+
   useEffect(() => {
     if (!menuOpen && !searchOpen) return;
     const onKey = (e) => {

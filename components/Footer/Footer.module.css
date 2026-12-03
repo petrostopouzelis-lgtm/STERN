@@ -1,6 +1,4 @@
 .footer {
-  position: relative;
-  z-index: 1;
   background: linear-gradient(66deg, var(--color-gradient-start) 0%, var(--color-gradient-end) 100%);
   color: var(--color-white);
 }

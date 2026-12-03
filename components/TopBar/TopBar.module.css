@@ -1,16 +1,20 @@
-/* The bar is a layer underneath the page: it stays at the top while the
-   sticky header and the page scroll over it, and scrolling back up uncovers it.
+/* The bar is a layer under the sticky header: it stays at the top of the
+   window, the header slides over it when scrolling down, and any scroll up
+   slides the header back down to uncover it (see components/Header/Header.js).
+   It sits above the page content, so content never shows above the header.
    While one of its menus is open it comes forward so the menu isn't covered. */
 .bar {
   position: sticky;
   top: 0;
-  z-index: 0;
+  z-index: 10;
+  clip-path: inset(0 0 calc(100% - var(--top-bar-visible, 100%)) 0);
   background: var(--gradient-brand);
   color: var(--color-white);
 }
 
 .bar:has([aria-expanded="true"]) {
   z-index: 30;
+  clip-path: none;
 }
 
 .inner {
@@ -122,8 +126,9 @@
   }
 
   .dropdowns {
+    flex-wrap: wrap; /* large text size on narrow phones: language goes to its own line */
     justify-content: space-between;
-    gap: var(--space-s);
+    gap: var(--space-xs) var(--space-s);
   }
 
   .trigger {

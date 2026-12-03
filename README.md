@@ -72,8 +72,10 @@ To switch by domain later: fill in `offenbach` / `rodgau` in `brands.js`, map ho
 
 ## Design tokens
 
-All in `styles/tokens.css`, named after the Figma variables. Sizes are in `rem` (16px base) so the text-size slider
-in the accessibility menu scales the whole layout.
+All in `styles/tokens.css`, named after the Figma variables. Sizes are in `rem` (16px base), so browser zoom and the
+browser's own font-size setting scale everything. The text-size slider in the accessibility menu only scales text:
+the `--type-*-size` tokens are multiplied by `--text-scale` (headings by half as much), and spacing stays put.
+In components, always use the `--type-*-size` tokens for font sizes.
 
 | Group      | Tokens |
 | ---------- | ------ |
@@ -89,8 +91,8 @@ in the accessibility menu scales the whole layout.
 | Component | Figma name | Notes |
 | --------- | ---------- | ----- |
 | `TopBar` | top bar | accessibility menu, language switcher, emergency button (`tel:` link) |
-| `AccessibilityMenu` | Accssibility Dropdown | high contrast, animations on/off, text size 100–150%; saved in `localStorage`, applied before first paint |
-| `Header` | PC Header / mobile Header | desktop menu + search; burger panel below 1100px |
+| `AccessibilityMenu` | Accssibility Dropdown | high contrast, animations on/off, text size 100–130% (text only, layout unchanged); saved in `localStorage`, applied before first paint |
+| `Header` | PC Header / mobile Header | desktop menu + search; burger panel below 1100px. Sticky; the top bar sits underneath it and any scroll up uncovers the bar again |
 | `Footer` | footer | |
 | `Button` | pc primary/secondary button | variants `primary`, `light`, `outline-light`, `emergency`; renders a link or a button |
 | `Icon` | icons | CSS mask, so the colour follows the brand |

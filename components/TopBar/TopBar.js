@@ -12,7 +12,7 @@ import styles from "./TopBar.module.css";
 export default function TopBar({ lang, dict, brand }) {
   const languages = { de: "Deutsch", en: "English" };
   return (
-    <div className={styles.bar}>
+    <div className={styles.bar} data-top-bar>
       <div className={`container ${styles.inner}`}>
         <div className={styles.dropdowns}>
           <AccessibilityMenu labels={{ ...dict.topBar, ...dict.accessibilityMenu }} />

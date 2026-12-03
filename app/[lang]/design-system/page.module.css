@@ -27,7 +27,7 @@
 .figma,
 .meta,
 .note {
-  font-size: 0.875rem;
+  font-size: calc(0.875rem * var(--text-scale));
   line-height: 1.4;
   color: #4b4b4b;
 }
@@ -38,7 +38,7 @@
 
 .page code {
   font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
-  font-size: 0.875rem;
+  font-size: calc(0.875rem * var(--text-scale));
 }
 
 .stack {
@@ -191,7 +191,7 @@
 }
 
 .iconCell code {
-  font-size: 0.75rem;
+  font-size: calc(0.75rem * var(--text-scale));
   word-break: break-word;
 }
 

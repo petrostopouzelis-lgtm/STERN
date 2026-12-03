@@ -47,15 +47,30 @@
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
   /* ---------- Typography: scale (desktop, Figma "pc typography") ---------- */
-  --type-title-main-size: 3rem;          /* 48px  DM Serif Text */
-  --type-title-secondary-size: 2.25rem;  /* 36px  DM Serif Text */
-  --type-header-main-size: 1.75rem;      /* 28px  DM Sans Medium */
+  --type-title-main-base: 3rem;          /* 48px  DM Serif Text */
+  --type-title-secondary-base: 2.25rem;  /* 36px  DM Serif Text */
+  --type-header-main-base: 1.75rem;      /* 28px  DM Sans Medium */
   --type-header-main-weight: 500;
-  --type-header-secondary-size: 1.5rem;  /* 24px  DM Sans Medium */
-  --type-button-main-size: 1.25rem;      /* 20px  DM Sans Bold */
-  --type-button-secondary-size: 1.125rem;/* 18px  DM Sans Bold */
-  --type-content-main-size: 1.25rem;     /* 20px  DM Sans Regular */
-  --type-content-secondary-size: 1.125rem; /* 18px DM Sans Regular */
+  --type-header-secondary-base: 1.5rem;  /* 24px  DM Sans Medium */
+  --type-button-main-base: 1.25rem;      /* 20px  DM Sans Bold */
+  --type-button-secondary-base: 1.125rem;/* 18px  DM Sans Bold */
+  --type-content-main-base: 1.25rem;     /* 20px  DM Sans Regular */
+  --type-content-secondary-base: 1.125rem; /* 18px DM Sans Regular */
+
+  /* Text-size setting (accessibility menu). Only text grows, never spacing or
+     layout. --text-scale is set on <html> (1 .. 1.3); body text and buttons use
+     it fully, headings half as much so big titles don't break the layout.
+     Use the --type-*-size tokens below in components, never the -base values. */
+  --text-scale: 1;
+  --heading-scale: calc(1 + (var(--text-scale) - 1) / 2);
+  --type-title-main-size: calc(var(--type-title-main-base) * var(--heading-scale));
+  --type-title-secondary-size: calc(var(--type-title-secondary-base) * var(--heading-scale));
+  --type-header-main-size: calc(var(--type-header-main-base) * var(--heading-scale));
+  --type-header-secondary-size: calc(var(--type-header-secondary-base) * var(--heading-scale));
+  --type-button-main-size: calc(var(--type-button-main-base) * var(--text-scale));
+  --type-button-secondary-size: calc(var(--type-button-secondary-base) * var(--text-scale));
+  --type-content-main-size: calc(var(--type-content-main-base) * var(--text-scale));
+  --type-content-secondary-size: calc(var(--type-content-secondary-base) * var(--text-scale));
 
   --line-height-heading: 1.2;
   --line-height-content: 1.4;
@@ -97,15 +112,15 @@
 /* ---------- Typography: mobile scale (Figma "mobile typography") ---------- */
 @media (max-width: 767px) {
   :root {
-    --type-title-main-size: 2.25rem;       /* 36px */
-    --type-title-secondary-size: 1.75rem;  /* 28px */
-    --type-header-main-size: 1.5rem;       /* 24px */
+    --type-title-main-base: 2.25rem;       /* 36px */
+    --type-title-secondary-base: 1.75rem;  /* 28px */
+    --type-header-main-base: 1.5rem;       /* 24px */
     --type-header-main-weight: 600;        /* SemiBold on mobile */
-    --type-header-secondary-size: 1.25rem; /* 20px */
-    --type-button-main-size: 1.125rem;     /* 18px */
-    --type-button-secondary-size: 1rem;    /* 16px */
-    --type-content-main-size: 1.125rem;    /* 18px */
-    --type-content-secondary-size: 1rem;   /* 16px */
+    --type-header-secondary-base: 1.25rem; /* 20px */
+    --type-button-main-base: 1.125rem;     /* 18px */
+    --type-button-secondary-base: 1rem;    /* 16px */
+    --type-content-main-base: 1.125rem;    /* 18px */
+    --type-content-secondary-base: 1rem;   /* 16px */
 
     --page-margin: 1.5rem;                 /* 24px mobile side margin */
     --space-2xl: 2.5rem;
