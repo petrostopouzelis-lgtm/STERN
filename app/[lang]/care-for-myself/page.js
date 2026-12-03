@@ -4,9 +4,9 @@ import CareGuide from "@/components/CareGuide/CareGuide";
 /* "Care for myself" (Figma "STERN Care For Myself Page - Standard PC"). Text: content/care.js */
 
 const IMAGES = {
-  intro: "/images/care-for-myself/intro.jpg",
-  careLevel: "/images/care-for-myself/care-level.jpg",
-  rights: "/images/care-for-myself/care-rights.jpg",
+  intro: "/images/care/myself-intro.jpg",
+  careLevel: "/images/care/care-level.jpg",
+  rights: "/images/care/care-rights.jpg",
 };
 
 export async function generateMetadata({ params }) {

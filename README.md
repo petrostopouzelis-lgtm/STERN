@@ -165,6 +165,8 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - "Explore Care Services" links to the Services page; "Read More" (care rights) links to the care receiver rights page (care taker rights on the loved-one page).
   - Figma mobile frame: "Privacy, respect, and cultural fit" is left-aligned while the text under it is centred. Built as designed.
   - German intro: "das Heft des Handlens" fixed to "Handelns".
+  - Care for a loved one: Figma uses the "Care for myself" accordion texts word for word (they address the person receiving care, not the family). Reused as they are; they may need rewriting for families.
+  - Care for a loved one (German): the intro paragraph is in the Figma text box twice; shown once. English intro: missing full stop at the end added.
   - Photos have empty `alt` (decorative).
 - **Header menu** keeps the Figma hover (bold, slightly larger) without shifting neighbouring items. At large text sizes the menu wraps to two lines instead of overflowing.
 
@@ -196,6 +198,7 @@ Missing designs:
 - [x] About page (DE/EN, desktop / tablet / mobile)
 - [x] Services page (DE/EN, desktop / tablet / mobile)
 - [x] Care for myself (DE/EN, desktop / tablet / mobile)
+- [x] Care for a loved one (DE/EN, desktop / tablet / mobile)
 - [ ] Other pages ( care for myself / a loved one, locations, news, contact, careers, posts)
 - [ ] Legal pages (need content)
 - [ ] Cookie banner, analytics (if any), forms backend, search

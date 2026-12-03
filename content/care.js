@@ -3,7 +3,9 @@
  * copied from the Figma pages "pc pages german" / "pc pages"
  * (STERN Care For Myself Page / Care For A Loved One Page - Standard PC).
  *
- * topics: the two accordion columns, left column first.
+ * topics: the two accordion columns, left column first. Figma uses the same
+ * accordion texts on both pages (written to the person receiving care), so the
+ * loved-one page reuses them.
  */
 
 const care = {
@@ -148,6 +150,68 @@ const care = {
         button: "Book Consultation",
       },
     },
+  },
+};
+
+care.lovedOne = {
+  de: {
+    metaTitle: "Pflege für Angehörige",
+    intro: {
+      eyebrow: "Ressourcen",
+      title: "Ich suche Pflege für einen Angehörigen",
+      // Figma repeats this paragraph twice in one text box (shown once)
+      text: "Einen geliebten Menschen zu pflegen, ist eine sinnvolle Aufgabe – aber sie kann auch sehr belastend sein. Unsere Rolle bei STERN ist es, den Alltag zu entlasten, damit Ihre Beziehung wieder aufatmen kann. Wir kommen zu Ihrem Angehörigen nach Hause, helfen dort, wo es schwierig wird, und legen den Fokus auf das, was ihm oder ihr weiterhin Freude bereitet. Sie erhalten einen zuverlässigen Partner an Ihrer Seite; Ihr Angehöriger erfährt eine beständige, respektvolle Unterstützung. Niemand sollte diesen Weg alleine gehen müssen.",
+    },
+    begin: {
+      title: "Wie wir beginnen: Wir hören Ihnen beiden zu",
+      text: "Wir beginnen mit einem ruhigen Gespräch bei Ihnen zu Hause. Wir fragen nach alltäglichen Abläufen, nach Dingen, die gut funktionieren, und Bereichen, in denen sich Belastungen einschleichen – sei es Mobilität, Körperpflege, Ernährung, Medikamente, Gedächtnis, Stimmung oder Sicherheit. Gemeinsam entwerfen wir einen Plan, der die Selbstständigkeit Ihres Angehörigen unterstützt und gleichzeitig Ihr Leben spürbar entlastet. Wenn der Arzt bestimmte behandlungspflegerische Aufgaben verordnet hat, integrieren wir diese von Tag eins an, sodass alles nahtlos aufeinander abgestimmt ist.",
+    },
+    topics: care.myself.de.topics,
+    privacy: {
+      title: "Privatsphäre, Einverständnis und kulturelle Passung",
+      text: "Pflege findet im Zuhause Ihres Angehörigen statt. Wir richten uns nach seinen und Ihren Wünschen, berücksichtigen bei der Auswahl der Pflegekräfte nach Möglichkeit persönliche Kriterien (wie Sprache und Geschlecht) und gehen diskret mit der Dokumentation um.",
+    },
+    careLevel: {
+      title: "Welchen Pflegegrad braucht Ihr Angehöriger?",
+      text: "Wenn Sie sich entscheiden, einen Pflegegrad zu beantragen, begutachtet eine unabhängige Prüfung die alltäglichen Fähigkeiten: Mobilität, Kommunikation und Kognition, Verhalten, Selbstversorgung, Umgang mit krankheitsbedingten Anforderungen sowie die Gestaltung des Alltagslebens und sozialer Kontakte. Das Ergebnis (Pflegegrad 1–5) entscheidet darüber, welche Arten von Hilfen zu Hause übernommen werden können. Von professionellen Pflegeeinsätzen bis hin zu anerkannter Alltagsunterstützung – wir können Ihnen bei der Vorbereitung helfen, sind auf Wunsch beim Termin dabei und übersetzen die Entscheidung anschließend in einen einfachen Plan, der zum echten Leben passt.",
+      button: "Pflegeleistungen entdecken",
+    },
+    rights: {
+      title: "Entdecken Sie Ihre Rechte in der Pflege",
+      text: "Familien haben oft mehr Optionen, als ihnen bewusst ist: Kostenübernahme für professionelle Pflegeeinsätze, anerkannte Alltagsunterstützung, Verhinderungs- und Kurzzeitpflege, Hilfsmittel und Pflegeverbrauchsmaterialien, Wohnraumanpassungen sowie zugelassene digitale Pflegeanwendungen. Wir erklären Ihnen genau, was auf Ihre Situation zutrifft, koordinieren die einzelnen Schritte und halten den Prozess übersichtlich – damit Hilfe ohne bürokratischen Kampf ankommt.",
+      button: "Mehr erfahren",
+    },
+    banner: care.myself.de.banner,
+  },
+
+  en: {
+    metaTitle: "Care for a Loved One",
+    intro: {
+      eyebrow: "Resources",
+      title: "I’m Looking for Care for a Loved One",
+      // Figma: last sentence without a full stop (added)
+      text: "Caring for someone you love is meaningful—and it can be a lot. Our role at STERN is to steady the day so your relationship can breathe again. We come to your loved one’s home, help with what’s becoming difficult, and keep the focus on what still brings them joy. You get a reliable partner; they get consistent, respectful support. Nobody should have to navigate this alone.",
+    },
+    begin: {
+      title: "How we begin: listening to both of you",
+      text: "We start with a calm conversation at home. We ask about routines, what’s working, and where strain is creeping in—mobility, personal care, meals, medications, memory, mood, safety. Together we sketch a plan that supports your loved one’s independence while making life more sustainable for you. If a doctor has prescribed specific nursing tasks, we integrate those from day one so everything feels coordinated.",
+    },
+    topics: care.myself.en.topics,
+    privacy: {
+      title: "Privacy, consent, and cultural fit",
+      text: "Care happens in your loved one’s home. We follow their preferences and yours, match caregiver attributes when possible (including language and gender), and handle documentation discreetly.",
+    },
+    careLevel: {
+      title: "What care level do they need?",
+      text: "If you choose to apply for a care level (Pflegegrad), an independent assessment looks at everyday abilities—mobility, communication and thinking, behavior, self-care, managing health-related tasks, and daily life/social participation. The result (Grades 1–5) determines what types of help can be covered at home, from professional nursing visits to recognized everyday support. We can help you prepare, be present if desired, and then translate the decision into a simple plan that fits real life.",
+      button: "Explore Care Services",
+    },
+    rights: {
+      title: "Discover Your Care Rights",
+      text: "Families often have more options than they realize: coverage for professional visits, recognized everyday support, respite and short-term solutions, assistive devices and consumable supplies, home adaptations, and approved digital tools. We explain what applies in your situation, coordinate the steps, and keep the process clear—so help arrives without a battle.",
+      button: "Read More",
+    },
+    banner: care.myself.en.banner,
   },
 };
 
