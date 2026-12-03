@@ -29,6 +29,12 @@
   --color-background: #f6f6ee;      /* color/elementary/background 1 */
   --color-surface-muted: #dfdfd8;   /* color/elementary/bg 2: grey section bands */
 
+  /* Town colours on the locations map. Fixed, not brand colours: Frankfurt stays
+     green on the Offenbach and Rodgau sites too. */
+  --color-town-frankfurt: #2f6a57;
+  --color-town-offenbach: #fbba1d;
+  --color-town-rodgau: #1aa6e0;
+
   /* ---------- Colour: accents ---------- */
   --color-accent-pale: #eb9d9d;     /* color/accent/pale */
   --color-accent-blue: #102542;     /* color/accent/blue */
@@ -113,7 +119,9 @@
   /* ---------- Motion ---------- */
   --duration-fast: 150ms;
   --duration-base: 250ms;
+  --duration-slow: 400ms;       /* Figma Smart Animate on the locations map */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1); /* Figma "ease in and out" */
 }
 
 /* ---------- Typography: mobile scale (Figma "mobile typography") ----------
@@ -164,4 +172,5 @@
 :root[data-motion="off"] {
   --duration-fast: 0ms;
   --duration-base: 0ms;
+  --duration-slow: 0ms;
 }

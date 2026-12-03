@@ -6,23 +6,34 @@
   container-type: inline-size;
 }
 
+/* Figma: Smart Animate, ease in and out, 400ms */
 .region {
+  --map-motion: var(--duration-slow) var(--ease-in-out);
   position: absolute;
   display: block;
-  transition: transform var(--duration-base) var(--ease-standard);
+  pointer-events: none; /* only the painted shape takes the hover, see .path */
+  transition: transform var(--map-motion);
 }
 
-/* the SVGs include their white outline, which reaches slightly past the box */
+/* the outline (6px, page colour) reaches slightly past the area's box */
 .shape {
-  inset: var(--bleed) !important;
-  width: auto !important;
-  height: auto !important;
-  transition: opacity var(--duration-base) var(--ease-standard);
+  position: absolute;
+  inset: var(--bleed);
+  overflow: visible;
+  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0));
+  transition: filter var(--map-motion);
 }
 
-.shapeActive {
-  opacity: 0;
-  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.25));
+.path {
+  fill: var(--color-surface-muted);
+  stroke: var(--color-background);
+  stroke-width: 6px;
+  stroke-miterlimit: 10;
+  pointer-events: visiblePainted;
+  cursor: pointer;
+  transition:
+    fill var(--map-motion),
+    stroke-width var(--map-motion);
 }
 
 /* Figma: 20px bold white on a 536px map, scales with the map */
@@ -33,7 +44,7 @@
   line-height: 1;
   color: var(--color-white);
   white-space: nowrap;
-  transition: opacity var(--duration-base) var(--ease-standard);
+  transition: opacity var(--map-motion);
 }
 
 .logo {
@@ -43,19 +54,30 @@
   height: auto;
   transform: translate(calc(-50% + var(--shift-x)), -50%);
   opacity: 0;
-  transition: opacity var(--duration-base) var(--ease-standard);
+  transition: opacity var(--map-motion);
 }
 
-/* active state: coloured, larger (Figma variant is ~16% bigger), logo instead of name */
-@media (hover: hover) {
+/* ---------- active: town colour, logo instead of name ---------- */
+
+/* Figma hover variant: ~16% larger, "primary standard" shadow; the outline stays 6px */
+@media (hover: hover) and (min-width: 1200px) {
   .region:hover,
   .region:focus-visible {
     z-index: 1;
     transform: scale(1.16);
   }
 
-  .region:hover .shapeActive,
-  .region:focus-visible .shapeActive,
+  .region:hover .shape,
+  .region:focus-visible .shape {
+    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.25));
+  }
+
+  .region:hover .path,
+  .region:focus-visible .path {
+    fill: var(--town);
+    stroke-width: 5.17px; /* 6px / 1.16, so the outline looks 6px once scaled */
+  }
+
   .region:hover .logo,
   .region:focus-visible .logo {
     opacity: 1;
@@ -69,7 +91,10 @@
 
 /* Figma tablet and mobile frames show the coloured map; touch screens have no hover either */
 @media (hover: none), (max-width: 1199px) {
-  .shapeActive,
+  .path {
+    fill: var(--town);
+  }
+
   .logo {
     opacity: 1;
   }
@@ -83,6 +108,6 @@
   outline: none;
 }
 
-.region:focus-visible .shapeActive {
+.region:focus-visible .shape {
   filter: drop-shadow(0 0 0 var(--focus-ring)) drop-shadow(0 0 3px var(--focus-ring));
 }

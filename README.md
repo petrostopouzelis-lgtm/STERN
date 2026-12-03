@@ -44,7 +44,7 @@ styles/tokens.css      design tokens (colours, type, spacing, radius, shadows, m
 styles/base.css        reset, base typography, .container, utilities
 public/brand/          logos (Frankfurt, Offenbach, Rodgau)
 public/icons/          SVG icons exported from Figma
-public/images/         photos and map shapes, one folder per page
+public/images/         photos, one folder per page
 ```
 
 ## Languages and URLs
@@ -122,7 +122,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
 - **Spacing**: Figma's `spacing/l` and `spacing/xl` are both 40, but the pages use 56 between sections, so `--space-xl` is 56.
 - **Home page**
   - The Offenbach / Rodgau buttons and map areas should link to the partner sites. Their URLs are unknown, so they link to the Locations page until `partnerSites` in `config/brands.js` is filled in.
-  - Map (`components/LocationsMap`): grey areas with names; on hover or keyboard focus an area grows and shows its colour and logo (Figma variants). Below 1200px (and on touch screens) the coloured version is always shown, as on the Figma tablet and mobile frames.
+  - Map (`components/LocationsMap`): three grey areas with their names. On hover or keyboard focus an area animates to its town colour, grows about 16% and shows its logo instead of the name, as the Figma prototype does (Smart Animate, ease in and out, 400ms). The outlines are inline SVG (`shapes.js`) so the colour can animate, and only the painted shape reacts to the mouse. Town colours are fixed tokens (`--color-town-*`), not brand colours. Below 1200px (and on touch screens) the coloured version is always shown, as on the Figma tablet and mobile frames. "Animations off" and the OS reduce-motion setting skip the animation.
   - Service tiles: Figma breaks long German words mid-word ("Hauswirtscha-ftshilfe"). The labels in `content/home.js` carry soft hyphens (`\u00AD`) at syllable breaks; the browser uses the last one that fits and shows a hyphen only there.
   - Tablet call-to-action buttons: Figma pads them 24px, but browsers render "Book Consultation" about 5px wider than Figma does, so it would wrap at 834px. They use 16px padding to stay on one line.
   - Photos have empty `alt` (decorative). Add real descriptions if the photos carry meaning.
