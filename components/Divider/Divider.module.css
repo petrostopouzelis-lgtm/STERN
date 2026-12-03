@@ -27,6 +27,12 @@
   background: var(--color-gradient-end);
 }
 
+.solid,
+.solid::before,
+.solid::after {
+  background: var(--color-primary);
+}
+
 .withContent {
   display: flex;
   align-items: center;

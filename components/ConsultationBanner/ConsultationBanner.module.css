@@ -1,0 +1,64 @@
+/* Figma "Frame 67": 370px high at every width */
+.banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 370px;
+}
+
+.image {
+  z-index: -1;
+  object-fit: cover;
+}
+
+/* Figma: background blur 11.55px + rgba(0, 0, 0, 0.37) over the photo */
+.overlay {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl);
+  padding: 38px var(--space-2xl);
+  background: rgba(0, 0, 0, 0.37);
+  -webkit-backdrop-filter: blur(11.55px);
+  backdrop-filter: blur(11.55px);
+  text-align: center;
+}
+
+/* pc/header/main (28px Medium); mobile/header/main (24px SemiBold) below 1200px */
+.title {
+  width: 100%;
+  font-size: var(--type-header-main-size);
+  font-weight: var(--type-header-main-weight);
+  line-height: var(--line-height-heading);
+  color: var(--color-white);
+}
+
+/* pc/content/highlighted: 20px SemiBold, background colour */
+.text {
+  width: 100%;
+  font-size: var(--type-content-main-size);
+  font-weight: 600;
+  line-height: var(--line-height-content);
+  color: var(--color-background);
+}
+
+/* Figma: 56px side padding, pc/buttons/main */
+.button {
+  padding-inline: var(--space-xl);
+}
+
+/* Figma tablet and mobile frames: text in mobile/content/main (18px Regular) */
+@media (max-width: 1199px) {
+  .text {
+    font-weight: 400;
+  }
+}
+
+/* Figma mobile frame: the title and text run almost edge to edge (351px of 375px) */
+@media (max-width: 767px) {
+  .overlay {
+    padding-inline: 12px;
+  }
+}

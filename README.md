@@ -98,15 +98,16 @@ In components, always use the `--type-*-size` tokens for font sizes.
 | `Footer` | footer | |
 | `Button` | pc primary/secondary button | variants `primary`, `light`, `outline-light`, `emergency`; renders a link or a button |
 | `Icon` | icons | CSS mask, so the colour follows the brand |
-| `Logo` | STERN logo | `full` / `monogram`, `primary` / `white` |
-| `Divider` | divider | plain, or with logos in the middle |
+| `Logo` | STERN logo | `full` / `monogram`, `primary` / `white`; `alt=""` when decorative |
+| `Divider` | divider | gradient or `solid` (brand colour), plain or with logos in the middle |
 | `ServiceTile` | Treatment Care etc. | |
 | `CtaCard` | Consultation / News / Services | tones `primary`, `pale`, `blue` |
 | `PostCard` | blog post card | vertical / horizontal |
 | `Accordion` | Frame 131 / Read More | native `<details>`, large and small |
 | `ContactInfo` | contact info | |
 | `FormField`, `FileUpload` | text box, upload | label on top or left |
-| `Panel` | framed boxes | gradient border |
+| `Panel` | framed boxes | gradient border; padding measured like Figma's centred stroke |
+| `ConsultationBanner` | Frame 67 ("Let's talk through your options") | photo, blurred dark overlay, title, text, white button |
 | `BulletList` | pointer | |
 | `Toggle`, `Slider` | toggle, slider | used in the accessibility menu |
 
@@ -126,6 +127,14 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - Service tiles: Figma breaks long German words mid-word ("Hauswirtscha-ftshilfe"). The labels in `content/home.js` carry soft hyphens (`\u00AD`) at syllable breaks; the browser uses the last one that fits and shows a hyphen only there.
   - Tablet call-to-action buttons: Figma pads them 24px, but browsers render "Book Consultation" about 5px wider than Figma does, so it would wrap at 834px. They use 16px padding to stay on one line.
   - Photos have empty `alt` (decorative). Add real descriptions if the photos carry meaning.
+- **Mission page**
+  - The list "We offer you support for a self-determined life in old age" is a fixed-height box that scrolls, as in Figma (vertical overflow on "Frame 117": 327px desktop, 312px tablet, 342px mobile). It can be focused and scrolled with the keyboard and has the section title as its name. A scroll box inside a scrolling page is easy to miss and awkward on touch screens; showing the whole list is recommended.
+  - Figma has some item titles in that list on one line wider than the screen (tablet and mobile). They wrap instead.
+  - Section headings: Figma capitalises them (`text-transform`); shown as written, like the buttons.
+  - Figma mobile: the overview items are in a different order (General care, Care advice, Home care, Mobile nursing). Done with CSS `order`; screen readers keep the desktop order.
+  - Figma tablet/mobile: the overview item titles and the banner text are Regular, not SemiBold, and the item "Continuous training…" text is 16px instead of 18px. Built as designed; these look like slips.
+  - Figma mobile banner: the title and text run almost edge to edge (the title box is wider than the frame), so the banner uses 12px side padding on phones. The title wraps to two lines at 375px.
+  - Photos have empty `alt` (decorative).
 - **Header menu** keeps the Figma hover (bold, slightly larger) without shifting neighbouring items. At large text sizes the menu wraps to two lines instead of overflowing.
 
 ## Open design and content issues (from the Figma review)
@@ -138,7 +147,8 @@ Placeholder content still in Figma:
 - Contact email `info@medicare-frankfurt.de` and a Gmail address on the contact page: please confirm the real address.
 - Home (English): the divider between the two partner logos uses the Rodgau logo where the German page has the STERN logo. The STERN logo is used in both.
 - Home (German): "Zusätzliche Leistungenv" typo (fixed in the build).
-- "Wiesbaden" in one location text, "John Doe" as post author, © 2024 (English) vs © 2026 (German) in the footer.
+- Mission: the list title "We offer you support for a self-determined life in old age" is English on the German page (shown in English, marked `lang="en"`). The list names the "Medicare Group"; please confirm.
+- "Wiesbaden" in one location text (home) and on the Mission page, "John Doe" as post author, © 2024 (English) vs © 2026 (German) in the footer.
 - Red dashed borders around team photos (look like a designer's note).
 
 Missing designs:
@@ -150,6 +160,7 @@ Missing designs:
 - [x] Design tokens, brand config, DE/EN routing
 - [x] Core components and `/design-system` overview
 - [x] Home page (DE/EN, desktop / tablet / mobile)
-- [ ] Other pages (about, mission, services, care for myself / a loved one, locations, news, contact, careers, posts)
+- [x] Mission page (DE/EN, desktop / tablet / mobile)
+- [ ] Other pages (about, services, care for myself / a loved one, locations, news, contact, careers, posts)
 - [ ] Legal pages (need content)
 - [ ] Cookie banner, analytics (if any), forms backend, search

@@ -1,4 +1,6 @@
 .panel {
+  /* Figma centres the 3px stroke on the box edge, so half of it sits inside the padding */
+  --panel-inset: calc(var(--border-width-card) / 2);
   border: var(--border-width-card) solid transparent;
   border-radius: var(--radius-standard);
   background:
@@ -8,17 +10,17 @@
 }
 
 .large {
-  padding: var(--space-3xl) var(--space-l);
+  padding: calc(var(--space-3xl) - var(--panel-inset)) calc(var(--space-l) - var(--panel-inset));
 }
 
 .xl {
-  padding: var(--space-xl);
+  padding: calc(var(--space-xl) - var(--panel-inset));
 }
 
 .medium {
-  padding: var(--space-l);
+  padding: calc(var(--space-l) - var(--panel-inset));
 }
 
 .small {
-  padding: var(--space-m);
+  padding: calc(var(--space-m) - var(--panel-inset));
 }

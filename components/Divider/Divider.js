@@ -6,10 +6,11 @@ import styles from "./Divider.module.css";
  *
  *   <Divider />                       full-width line
  *   <Divider>{icons}</Divider>        two lines with content in the middle
+ *   <Divider solid />                 brand colour instead of the gradient (Mission page list)
  */
-export default function Divider({ children, className = "" }) {
+export default function Divider({ children, solid = false, className = "" }) {
   if (!children) {
-    return <div className={`${styles.line} ${className}`} role="presentation" />;
+    return <div className={`${styles.line} ${solid ? styles.solid : ""} ${className}`} role="presentation" />;
   }
   return (
     <div className={`${styles.withContent} ${className}`}>

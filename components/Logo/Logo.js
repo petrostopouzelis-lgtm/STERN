@@ -7,6 +7,7 @@ import { brands, defaultBrandId } from "@/config/brands";
  *   <Logo />                               full logo, brand colour, 213px wide (PC header)
  *   <Logo variant="monogram" width={45} /> mobile header
  *   <Logo color="white" width={142} />      footer
+ *   <Logo alt="" … />                       decorative (next to a heading that names the page)
  */
 export default function Logo({
   variant = "full",
@@ -15,6 +16,7 @@ export default function Logo({
   brand = brands[defaultBrandId],
   priority = false,
   className,
+  alt,
 }) {
   const key = `${variant}${color === "white" ? "White" : ""}`;
   const file = brand.logos[key] || brand.logos.full;
@@ -22,7 +24,7 @@ export default function Logo({
   return (
     <Image
       src={file.src}
-      alt={brand.companyName}
+      alt={alt ?? brand.companyName}
       width={width}
       height={height}
       priority={priority}
