@@ -49,10 +49,10 @@ const REGIONS = [
   },
 ];
 
-/** links: { frankfurt, offenbach, rodgau } -> href for each area */
-export default function LocationsMap({ links }) {
+/** links: { frankfurt, offenbach, rodgau } -> href for each area; className sets the size per page */
+export default function LocationsMap({ links, className }) {
   return (
-    <div className={styles.map}>
+    <div className={className ? `${styles.map} ${className}` : styles.map}>
       {REGIONS.map((region) => (
         <Link
           key={region.id}

@@ -168,6 +168,13 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - Care for a loved one: Figma uses the "Care for myself" accordion texts word for word (they address the person receiving care, not the family). Reused as they are; they may need rewriting for families.
   - Care for a loved one (German): the intro paragraph is in the Figma text box twice; shown once. English intro: missing full stop at the end added.
   - Photos have empty `alt` (decorative).
+- **Locations**
+  - Map: the same `LocationsMap` as the home page, drawn 595px wide on desktop and tablet (536px on home), as in Figma. The Figma tablet map instance is broken (8px wide); built from how Figma renders it (full map, centred under the text).
+  - Partner buttons and map areas: the Offenbach and Rodgau web addresses aren't known yet (`partnerSites` in `config/brands.js`), so they link to the Contact page until they're filled in. The Frankfurt map area also links to Contact (this is the Frankfurt site).
+  - Card titles use the partner colours from the Figma variables (`--color-partner-offenbach` #00B1CC, `--color-partner-rodgau` #169ED8), not the map colours.
+  - "i am in Rodgau" written as "I am in Rodgau" (EN). Mobile shows the Rodgau card first, as in Figma.
+  - Cards: the Figma background blur on the white cards has no visible effect and is left out; buttons are pushed to the bottom so they line up when the texts differ in length.
+  - Figma has a background blur on the intro text box with only the page colour behind it; left out (no visible effect).
 - **Header menu** keeps the Figma hover (bold, slightly larger) without shifting neighbouring items. At large text sizes the menu wraps to two lines instead of overflowing.
 
 ## Open design and content issues (from the Figma review)
@@ -175,6 +182,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
 Accessibility (WCAG 2.2 AA / BFSG):
 - About: the on-call number is red (#F02D3A) on the cream background, about 3.6:1. Fine for large text, too low for the 18–20px it uses (needs 4.5:1).
 - White text on the pale pink card (#EB9D9D) and on the light end of the gradient (#5CD0AB) fails contrast (about 2.1:1 and 1.9:1; AA needs 4.5:1). Darker shades or dark text are needed.
+- Locations: the Offenbach card title colour (#00B1CC) on white is about 2.6:1, below even the 3:1 needed for large text. The Rodgau colour (#169ED8) just passes for large text (about 3.0:1).
 - Justified body text (used in several Figma sections and the horizontal post card) creates uneven gaps, especially on phones and in German; left-aligned is recommended. Built as designed (justified).
 
 Placeholder content still in Figma:
@@ -199,6 +207,7 @@ Missing designs:
 - [x] Services page (DE/EN, desktop / tablet / mobile)
 - [x] Care for myself (DE/EN, desktop / tablet / mobile)
 - [x] Care for a loved one (DE/EN, desktop / tablet / mobile)
-- [ ] Other pages ( care for myself / a loved one, locations, news, contact, careers, posts)
+- [x] Locations (DE/EN, desktop / tablet / mobile)
+- [ ] Other pages (news, contact, careers, posts)
 - [ ] Legal pages (need content)
 - [ ] Cookie banner, analytics (if any), forms backend, search

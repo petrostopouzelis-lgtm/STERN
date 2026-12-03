@@ -34,6 +34,9 @@
   --color-town-frankfurt: #2f6a57;
   --color-town-offenbach: #fbba1d;
   --color-town-rodgau: #1aa6e0;
+  /* Partner brand colours (Figma color/primary offenbach|rodgau/full): card titles on Locations */
+  --color-partner-offenbach: #00b1cc;
+  --color-partner-rodgau: #169ed8;
 
   /* ---------- Colour: accents ---------- */
   --color-accent-pale: #eb9d9d;     /* color/accent/pale */

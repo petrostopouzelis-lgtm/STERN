@@ -1,0 +1,224 @@
+/* Locations page.
+   Desktop  >= 1200px: Figma 1280 frame
+   Tablet   768-1199px: Figma 834 frame (mobile type styles)
+   Mobile   < 768px:    Figma 375 frame */
+
+/* ---------- intro: text beside the map ---------- */
+
+/* Figma "Frame 5": 638px high, both columns centred vertically */
+.intro {
+  display: flex;
+  align-items: center;
+  min-height: 638px;
+}
+
+/* Figma "Frame 8": 56px top/bottom, 24px towards the map, 40px gap */
+.introText {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  padding: var(--space-xl) var(--space-m) var(--space-xl) var(--page-margin);
+}
+
+.eyebrow {
+  color: var(--color-primary);
+}
+
+.introBody {
+  font-size: var(--type-content-main-size);
+  line-height: var(--line-height-content);
+}
+
+/* Figma "Frame 10": 659px wide, 64px on the right; the 540px map sits centred
+   in the 638px band (it overlaps the frame's 56px top/bottom padding) */
+.introMap {
+  flex: 0 0 659px;
+  display: flex;
+  justify-content: center;
+  padding-right: var(--space-2xl);
+}
+
+/* Figma: the map is drawn 595px wide here (536px on the home page) */
+.map {
+  max-width: 595px;
+}
+
+/* ---------- partner cards ---------- */
+
+/* Figma "Frame 46": 64px all round, 24px between the cards */
+.partnersBand {
+  padding-block: var(--space-2xl);
+}
+
+.partners {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-m);
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Figma "Consultation": white, 3px brand border (inside), standard shadow, 40px padding */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-m);
+  padding: calc(var(--space-l) - var(--border-width-card));
+  border: var(--border-width-card) solid var(--color-primary);
+  border-radius: var(--radius-standard);
+  background: var(--color-white);
+  box-shadow: var(--shadow-standard);
+  text-align: center;
+}
+
+.cardLogo {
+  height: 48px;
+  width: auto;
+}
+
+/* Figma: 28px Bold in the partner's colour (mobile/header/main 24px SemiBold below 1200px) */
+.cardTitle {
+  font-size: var(--type-header-main-size);
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+}
+
+.offenbach .cardTitle {
+  color: var(--color-partner-offenbach);
+}
+
+.rodgau .cardTitle {
+  color: var(--color-partner-rodgau);
+}
+
+/* pc/content/highlighted (20px SemiBold) */
+.cardText {
+  font-size: var(--type-content-main-size);
+  font-weight: 600;
+  line-height: var(--line-height-content);
+}
+
+/* keeps both buttons on one line when the texts differ in length */
+.card .cardButton {
+  margin-top: auto;
+}
+
+/* ---------- tablet + mobile ---------- */
+
+@media (max-width: 1199px) {
+  .cardTitle {
+    font-weight: var(--type-header-main-weight);
+  }
+
+  /* mobile/content/main (18px Regular) */
+  .cardText {
+    font-weight: 400;
+  }
+
+  /* Figma: 40px button padding */
+  .banner {
+    --banner-button-padding: var(--space-l);
+  }
+}
+
+/* ---------- tablet (Figma 834 frame) ---------- */
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  /* Figma: text on top, the map below it (779px in all) */
+  .intro {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 779px;
+  }
+
+  .introText {
+    flex: none;
+    gap: var(--space-m);
+    padding: var(--space-xl) var(--page-margin);
+  }
+
+  /* Figma: the map (595 x 540) starts 60px above the end of the text box */
+  .introMap {
+    flex: none;
+    margin-top: -60px;
+    padding: 0;
+  }
+
+  /* Figma: 56px top/bottom */
+  .partnersBand {
+    padding-block: var(--space-xl);
+  }
+
+  .card {
+    padding: calc(32px - var(--border-width-card));
+  }
+}
+
+/* ---------- mobile (Figma 375 frame) ---------- */
+
+@media (max-width: 767px) {
+  /* Figma: 24px padding, 16px gaps, all text centred */
+  .intro {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-s);
+    min-height: 0;
+    padding: var(--space-m) var(--page-margin);
+  }
+
+  .introText {
+    flex: none;
+    gap: var(--space-s);
+    padding: 0;
+    text-align: center;
+  }
+
+  /* Figma: 312px box, the map drawn 333px wide (slightly past the margins) */
+  .introMap {
+    flex: none;
+    min-height: 312px;
+    align-items: flex-start;
+    padding: 8px 0 0;
+  }
+
+  .map {
+    width: calc(100% + 6px);
+    max-width: none;
+    margin-inline: -3px;
+  }
+
+  .partnersBand {
+    padding-block: var(--space-m);
+  }
+
+  /* Figma: one column, Rodgau first, 50px apart */
+  .partners {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .rodgau {
+    order: -1;
+  }
+
+  .card {
+    padding: calc(var(--space-m) - var(--border-width-card));
+  }
+
+  /* Figma: 16px Regular button text in these cards */
+  .card .cardButton {
+    font-size: var(--type-button-secondary-size);
+    font-weight: 400;
+  }
+
+  /* Figma: banner 515px high, the photo fills it */
+  .banner {
+    --banner-height: 515px;
+    --banner-photo-height: 100%;
+    --banner-button-padding: var(--space-xl);
+  }
+}
