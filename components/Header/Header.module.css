@@ -1,5 +1,7 @@
+/* Sticky: slides over the top bar and stays at the top of the window. */
 .header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 20;
   background: var(--color-background);
 }

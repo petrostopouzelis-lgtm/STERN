@@ -1,8 +1,16 @@
+/* The bar is a layer underneath the page: it stays at the top while the
+   sticky header and the page scroll over it, and scrolling back up uncovers it.
+   While one of its menus is open it comes forward so the menu isn't covered. */
 .bar {
-  position: relative;
-  z-index: 30;
+  position: sticky;
+  top: 0;
+  z-index: 0;
   background: var(--gradient-brand);
   color: var(--color-white);
+}
+
+.bar:has([aria-expanded="true"]) {
+  z-index: 30;
 }
 
 .inner {

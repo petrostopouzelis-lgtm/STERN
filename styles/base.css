@@ -9,6 +9,14 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* keeps in-page links (#anchors) from landing under the sticky header */
+  scroll-padding-top: 8rem;
+}
+
+@media (max-width: 1099px) {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
 }
 
 body {
@@ -26,8 +34,13 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* main and footer sit above the top bar so they cover it while scrolling
+   (see components/TopBar/TopBar.module.css). */
 main {
+  position: relative;
+  z-index: 1;
   flex: 1 0 auto;
+  background: var(--surface-page);
 }
 
 h1, h2, h3, h4, h5, h6, p, figure, blockquote, ul, ol {
