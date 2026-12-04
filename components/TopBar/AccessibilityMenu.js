@@ -66,7 +66,7 @@ export default function AccessibilityMenu({ labels, compact = false }) {
     const onScroll = () => setOpen(false);
     document.addEventListener("mousedown", onClick);
     document.addEventListener("keydown", onKey);
-    // the bar slides under the header on scroll, so the menu closes
+    // the bar scrolls away with the page, so the menu closes
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       document.removeEventListener("mousedown", onClick);

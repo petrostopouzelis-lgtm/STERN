@@ -103,7 +103,8 @@
 }
 
 /* Figma crops the photo into a full-width strip centred at 57.5% of the band's height
-   (66.5% tablet, 60.3% mobile) and stretches it to 1280 x 354 (834 x 202, 375 x 101) */
+   (66.5% tablet, 60.3% mobile), 1280 x 354 (834 x 202, 375 x 101). Figma stretches
+   the photo to fit; here it is cropped instead so the hands are not distorted. */
 .promisePhoto {
   position: absolute;
   z-index: -1;
@@ -206,8 +207,9 @@
   object-fit: cover;
 }
 
+/* the photo keeps its proportions: the strip crops the ends of the arms */
 .promiseImage {
-  object-fit: fill;
+  object-fit: cover;
 }
 
 /* Figma "Frame 65": 40px padding, background blur 13.3 */
