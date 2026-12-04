@@ -1,8 +1,10 @@
+import SmoothDetails from "@/components/SmoothDetails/SmoothDetails";
 import styles from "./Accordion.module.css";
 
 /**
  * Expandable panel built on native <details>/<summary>
- * (keyboard and screen-reader friendly, works without JavaScript).
+ * (keyboard and screen-reader friendly, works without JavaScript), opening and
+ * closing with a short animation (components/SmoothDetails).
  *
  * size
  *   "large"  Figma "Frame 131..138" (care pathway pages): 28px title
@@ -10,12 +12,12 @@ import styles from "./Accordion.module.css";
  */
 export default function Accordion({ title, children, size = "large", defaultOpen = false, className = "" }) {
   return (
-    <details className={`${styles.accordion} ${styles[size]} ${className}`} open={defaultOpen}>
+    <SmoothDetails className={`${styles.accordion} ${styles[size]} ${className}`} open={defaultOpen}>
       <summary className={styles.summary}>
         <span className={styles.title}>{title}</span>
         <span className={styles.arrow} aria-hidden="true" />
       </summary>
       <div className={styles.content}>{children}</div>
-    </details>
+    </SmoothDetails>
   );
 }

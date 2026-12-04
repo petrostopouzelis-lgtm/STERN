@@ -6,6 +6,7 @@ import { getSidebarContent, getSidebarGroups } from "@/content/sidebar";
 import { articleLd } from "@/lib/structured-data";
 import JsonLd from "@/components/JsonLd/JsonLd";
 import Accordion from "@/components/Accordion/Accordion";
+import SmoothDetails from "@/components/SmoothDetails/SmoothDetails";
 import ConsultationBanner from "@/components/ConsultationBanner/ConsultationBanner";
 import Icon from "@/components/Icon/Icon";
 import PostSidebar from "@/components/PostSidebar/PostSidebar";
@@ -54,7 +55,7 @@ export default async function RightsPost({ route, lang }) {
 
         {/* Figma "Component 1": closed by default, a grid of topic links when open */}
         <nav className={`container ${styles.toc}`} aria-label={t.navigate}>
-          <details className={styles.tocDetails}>
+          <SmoothDetails className={styles.tocDetails}>
             <summary className={styles.tocSummary}>
               <span>{t.navigate}</span>
               <span className={styles.tocArrow} aria-hidden="true" />
@@ -68,7 +69,7 @@ export default async function RightsPost({ route, lang }) {
                 </li>
               ))}
             </ul>
-          </details>
+          </SmoothDetails>
         </nav>
 
         <div className={`container ${styles.main}`}>

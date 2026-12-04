@@ -102,7 +102,7 @@
   transition: transform var(--duration-base) var(--ease-standard);
 }
 
-.tocDetails[open] .tocArrow {
+.tocDetails[open]:not([data-closing]) .tocArrow {
   transform: rotate(180deg);
 }
 

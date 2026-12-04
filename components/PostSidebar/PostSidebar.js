@@ -1,11 +1,13 @@
 import Link from "next/link";
 import Icon from "@/components/Icon/Icon";
+import SmoothDetails from "@/components/SmoothDetails/SmoothDetails";
 import styles from "./PostSidebar.module.css";
 
 /**
  * "Other Posts" box (Figma component "Frame 129"): link groups under a title
  * that opens and closes the box (Figma: Default = closed, Variant2 = open).
- * Built on <details> so it works without JavaScript.
+ * Built on <details> so it works without JavaScript; opens and closes with a
+ * short animation (components/SmoothDetails).
  *
  *   groups: [{ title?, links: [{ label, href }] }]
  *   open: starts open (news post) or closed (career post)
@@ -44,13 +46,13 @@ export default function PostSidebar({ title, groups, open = true, collapsible = 
 
   return (
     <nav className={`${styles.sidebar} ${className}`} aria-label={title}>
-      <details className={styles.details} open={open}>
+      <SmoothDetails className={styles.details} open={open}>
         <summary className={styles.summary}>
           <span>{title}</span>
           <span className={styles.arrow} aria-hidden="true" />
         </summary>
         {list}
-      </details>
+      </SmoothDetails>
     </nav>
   );
 }

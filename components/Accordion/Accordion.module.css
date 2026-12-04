@@ -38,7 +38,7 @@
   transition: transform var(--duration-base) var(--ease-standard);
 }
 
-.accordion[open] .arrow {
+.accordion[open]:not([data-closing]) .arrow {
   transform: rotate(180deg);
 }
 
