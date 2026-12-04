@@ -40,18 +40,21 @@ export default function Header({ items, homeHref, labels }) {
     keepShown.current = menuOpen || searchOpen;
   }, [menuOpen, searchOpen]);
 
-  // Scroll-linked header and top bar ("headroom"). Both are sticky; `shown` is
-  // how much of the two is on screen (0 .. bar + header height). Scrolling down
-  // moves them away with the page; any scroll up brings the header back first,
-  // then the green bar above it. At the top of the page both are in place.
+  // Scroll-linked header and top bar. Both are sticky and scroll away with the
+  // page. Scrolling up brings back only the header; the green bar follows after
+  // BAR_DELAY more pixels of scrolling up. At the top of the page both are in
+  // place (sticky never moves them above their spot in the page).
   useEffect(() => {
+    const BAR_DELAY = 200;
     const header = ref.current;
     const bar = document.querySelector("[data-top-bar]");
     if (!header || !bar) return;
 
     let barHeight = bar.offsetHeight;
     let headerHeight = header.offsetHeight;
-    let shown = barHeight + headerHeight;
+    let barShown = barHeight; // px of the bar on screen
+    let headerShown = headerHeight; // px of the header on screen
+    let delay = BAR_DELAY; // px scrolled up since the header was fully back
     let lastY = currentY();
 
     function currentY() {
@@ -60,33 +63,56 @@ export default function Header({ items, homeHref, labels }) {
     }
 
     function apply() {
-      const total = barHeight + headerHeight;
-      // never further up than their place in the page (no gap at the top)
-      shown = Math.min(total, Math.max(shown, total - lastY, keepShown.current ? headerHeight : 0, 0));
-      bar.style.top = `${shown - total}px`;
-      header.style.top = `${shown - headerHeight}px`;
+      // near the top of the page they show in their place anyway
+      barShown = Math.min(barHeight, Math.max(barShown, barHeight - lastY));
+      headerShown = Math.min(headerHeight, Math.max(headerShown, barHeight + headerHeight - lastY, keepShown.current ? headerHeight : 0));
+      if (barShown > 0) {
+        headerShown = headerHeight;
+        delay = BAR_DELAY;
+      }
+      bar.style.top = `${barShown - barHeight}px`;
+      header.style.top = `${barShown + headerShown - headerHeight}px`;
     }
 
     function update() {
       const y = currentY();
-      shown -= y - lastY;
+      let d = y - lastY;
       lastY = y;
+      if (d > 0) {
+        // down: the bar leaves first, then the header, both with the page
+        const fromBar = Math.min(barShown, d);
+        barShown -= fromBar;
+        headerShown = Math.max(0, headerShown - (d - fromBar));
+        if (barShown === 0) delay = 0;
+      } else if (d < 0) {
+        // up: the header comes back first, then (after BAR_DELAY) the bar
+        d = -d;
+        const toHeader = Math.min(headerHeight - headerShown, d);
+        headerShown += toHeader;
+        d -= toHeader;
+        const toDelay = Math.min(BAR_DELAY - delay, d);
+        delay += toDelay;
+        d -= toDelay;
+        barShown = Math.min(barHeight, barShown + d);
+      }
       apply();
     }
 
     // keyboard users tabbing into the header see it
     function reveal() {
-      shown = Math.max(shown, headerHeight);
+      headerShown = headerHeight;
       apply();
     }
 
     // heights change with the window width, the text-size setting and the
     // header's own search bar / menu panel
     const observer = new ResizeObserver(() => {
-      const atRest = shown === barHeight + headerHeight;
+      const barFull = barShown === barHeight;
+      const headerFull = headerShown === headerHeight;
       barHeight = bar.offsetHeight;
       headerHeight = header.offsetHeight;
-      if (atRest) shown = barHeight + headerHeight;
+      barShown = barFull ? barHeight : Math.min(barShown, barHeight);
+      headerShown = headerFull ? headerHeight : Math.min(headerShown, headerHeight);
       apply();
     });
     observer.observe(bar);

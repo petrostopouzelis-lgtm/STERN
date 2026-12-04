@@ -1,5 +1,5 @@
 /* Scrolls away with the page like the header; on a scroll up the header comes
-   back first and then the bar above it (components/Header/Header.js sets the
+   back first and the bar above it a little later (components/Header/Header.js sets the
    sticky `top` of both). While one of its menus is open it comes forward so
    the menu isn't covered. */
 .bar {
