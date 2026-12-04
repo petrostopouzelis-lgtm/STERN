@@ -102,18 +102,27 @@
 }
 
 /* The hands sit in the page flow between the two text blocks, so they stay in the
-   gap at every width: full bleed at the photo's own proportions (2000 x 486, the
-   strip is 24.3% of the window width tall). The overlaps are percentages of the
-   width too (-2.4% = 10% of the photo's height, -6% = 25%). Desktop: the right hand
-   rises a little beside the end of the list and the values heading tucks in under
-   the right arm. */
+   gap at every width, at the photo's own proportions (4062 x 661, 6.15 : 1).
+   Desktop: only as wide as needed for the whole band (list, hands, values) to fit
+   the window with some room above and below: about 780px of the band is text,
+   padding and that room; the hands add 55% of their height (the right hand rises
+   20% beside the end of the list, the values heading tucks 25% in under the right
+   arm), so their height is (100svh - 780px) / 0.55: width = height x 6.146, at
+   least 1000px, at most the full width. Narrower than the window, the arms fade
+   out at their ends. */
 .promisePhoto {
+  --hands-width: min(100%, max(1000px, (100svh - 780px) * 11.175));
+  --hands-height: calc(var(--hands-width) / 6.146);
   position: relative;
   z-index: -1;
-  aspect-ratio: 2000 / 486;
-  margin-block: -2.4% -6%;
+  align-self: center;
+  width: var(--hands-width);
+  aspect-ratio: 4062 / 661;
+  margin-block: calc(var(--hands-height) * -0.2) calc(var(--hands-height) * -0.25);
   mix-blend-mode: multiply;
   opacity: 0.98;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
 }
 
 .promiseImage {
@@ -431,9 +440,12 @@
     font-weight: 400;
   }
 
-  /* text runs the full width here: the hands start below the list */
+  /* text runs the full width here: the hands start below the list, full width */
   .promisePhoto {
-    margin-block: var(--space-m) -6%;
+    --hands-width: 100%;
+    margin-block: var(--space-m) calc(var(--hands-height) * -0.25);
+    -webkit-mask: none;
+    mask: none;
   }
 
   /* Figma tablet: photo fitted inside the whole panel, not mirrored */
