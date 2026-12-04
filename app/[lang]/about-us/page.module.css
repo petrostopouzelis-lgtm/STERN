@@ -102,16 +102,16 @@
 }
 
 /* The hands sit in the page flow between the two text blocks, so they stay in the
-   gap at every width: full bleed at the photo's own proportions (4062 x 661, the
-   strip is 16.3% of the window width tall; the long arms keep it low). The
-   overlaps are percentages of the width too (-3.25% = 20% of the photo's height,
-   -4.07% = 25%). Desktop: the right hand rises beside the end of the list and
-   the values heading tucks in under the right arm. */
+   gap at every width: full bleed at the photo's own proportions (2000 x 486, the
+   strip is 24.3% of the window width tall). The overlaps are percentages of the
+   width too (-2.4% = 10% of the photo's height, -6% = 25%). Desktop: the right hand
+   rises a little beside the end of the list and the values heading tucks in under
+   the right arm. */
 .promisePhoto {
   position: relative;
   z-index: -1;
-  aspect-ratio: 4062 / 661;
-  margin-block: -3.25% -4.07%;
+  aspect-ratio: 2000 / 486;
+  margin-block: -2.4% -6%;
   mix-blend-mode: multiply;
   opacity: 0.98;
 }
@@ -433,7 +433,7 @@
 
   /* text runs the full width here: the hands start below the list */
   .promisePhoto {
-    margin-block: var(--space-m) -4.07%;
+    margin-block: var(--space-m) -6%;
   }
 
   /* Figma tablet: photo fitted inside the whole panel, not mirrored */
