@@ -84,7 +84,7 @@ export default function NotFoundContent() {
         <a href={emergency.href} className={styles.phone}>
           <span>{t.emergency}:</span>
           <span className={styles.number}>
-            <Icon name="phone" size={24} />
+            <Icon name="phone" size={24} color="current" />
             {emergency.label}
           </span>
         </a>

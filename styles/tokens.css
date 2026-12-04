@@ -42,6 +42,7 @@
   --color-accent-pale: #eb9d9d;     /* color/accent/pale */
   --color-accent-blue: #102542;     /* color/accent/blue */
   --color-accent-red: #f02d3a;      /* color/accent/red (emergency only) */
+  --color-accent-red-dark: #c81f2b; /* emergency button hover; red text on light backgrounds (5.3:1, the accent red is 3.8:1) */
 
   /* ---------- Semantic aliases ---------- */
   --text-default: var(--color-black);

@@ -78,7 +78,7 @@
 }
 
 .emergency:hover {
-  background-color: #c81f2b;
+  background-color: var(--color-accent-red-dark);
 }
 
 .emergency:focus-visible {

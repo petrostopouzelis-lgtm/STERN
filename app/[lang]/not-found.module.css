@@ -79,7 +79,7 @@
   align-items: center;
   gap: var(--space-xs);
   font-weight: 500;
-  color: var(--color-primary);
+  color: var(--color-accent-red-dark); /* emergency red, dark enough for text on the page background */
   text-decoration: none;
 }
 
