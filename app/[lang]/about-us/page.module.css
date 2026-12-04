@@ -103,8 +103,8 @@
 }
 
 /* Figma crops the photo into a full-width strip centred at 57.5% of the band's height
-   (66.5% tablet, 60.3% mobile), 1280 x 354 (834 x 202, 375 x 101). Figma stretches
-   the photo to fit; here it is cropped instead so the hands are not distorted. */
+   (66.5% tablet, 60.3% mobile), 1280 x 354 (834 x 202, 375 x 101). The photo in Figma
+   is squashed; hands.webp is the undistorted original, cropped to the strip. */
 .promisePhoto {
   position: absolute;
   z-index: -1;

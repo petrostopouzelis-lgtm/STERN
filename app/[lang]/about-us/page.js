@@ -73,7 +73,7 @@ export default async function AboutPage({ params }) {
       {/* Mission & promise, values (hands photo in the background) */}
       <section className={styles.promise}>
         <div className={styles.promisePhoto} aria-hidden="true">
-          <Image src="/images/about/hands.png" alt="" fill sizes="100vw" className={styles.promiseImage} />
+          <Image src="/images/about/hands.webp" alt="" fill sizes="100vw" className={styles.promiseImage} />
         </div>
         <div className={`container ${styles.promiseBlock}`}>
           <h2 className="title-secondary">{t.promise.title}</h2>
