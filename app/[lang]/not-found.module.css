@@ -22,17 +22,14 @@
   max-width: 47.5rem;
 }
 
-/* the big number: DM Serif in the brand gradient (solid green in high contrast) */
+/* the big number: DM Serif in the brand green */
 .code {
   margin: 0 0 calc(-1 * var(--space-s));
   font-family: var(--font-serif);
-  font-size: clamp(7.5rem, 4rem + 14vw, 13.75rem);
+  font-size: clamp(6rem, 3.25rem + 11vw, 11rem);
   line-height: 1;
   letter-spacing: -0.02em;
-  background: var(--gradient-brand-horizontal);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-primary);
   /* the same soft shadow as the cards and tiles */
   filter: drop-shadow(0 5px 3.5px rgba(0, 0, 0, 0.2));
   user-select: none;
