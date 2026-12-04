@@ -102,31 +102,23 @@
 }
 
 /* The hands sit in the page flow between the two text blocks, so they stay in the
-   gap at every width. The strip's height sets the size of the hands (never
-   distorted); hands-long.webp has lengthened forearms, so the arms reach both
-   edges of the window. The meeting point of the fingertips (51.2% of the image)
-   is placed at --hands-x (a length resolved against the strip width). Desktop: the right hand rises beside the end of the list
-   and the values heading tucks in under the right arm. */
+   gap at every width: full bleed at the photo's own proportions (2000 x 486, the
+   strip is 24.3% of the window width tall). The overlaps are percentages of the
+   width too (-2.4% = 10% of the photo's height, -6% = 25%). Desktop: the right hand
+   rises a little beside the end of the list and the values heading tucks in under
+   the right arm. */
 .promisePhoto {
-  --hands-h: clamp(150px, calc(10vw + 130px), 420px);
-  /* just right of the end of the list (container left edge + 774px list + 30px) */
-  --hands-x: calc((100% - min(100% - 2 * var(--page-margin), var(--container-max))) / 2 + 804px);
   position: relative;
   z-index: -1;
-  height: var(--hands-h);
-  margin-block: calc(var(--hands-h) * -0.25) calc(var(--hands-h) * -0.28);
-  overflow: hidden;
+  aspect-ratio: 2000 / 486;
+  margin-block: -2.4% -6%;
   mix-blend-mode: multiply;
   opacity: 0.98;
 }
 
 .promiseImage {
-  position: absolute;
-  top: 0;
-  /* 4200 x 486 image: width = height * 8.642, meeting point at 51.2% of that */
-  left: min(0px, calc(var(--hands-x) - var(--hands-h) * 4.4247));
-  width: auto;
-  max-width: none;
+  display: block;
+  width: 100%;
   height: 100%;
 }
 
@@ -441,8 +433,7 @@
 
   /* text runs the full width here: the hands start below the list */
   .promisePhoto {
-    --hands-x: 55%;
-    margin-block: var(--space-m) calc(var(--hands-h) * -0.3);
+    margin-block: var(--space-m) -6%;
   }
 
   /* Figma tablet: photo fitted inside the whole panel, not mirrored */
@@ -525,9 +516,7 @@
   }
 
   .promisePhoto {
-    --hands-x: 50%;
-    /* the hands fill the width here, so the heading stays below them */
-    margin-block: var(--space-s) calc(var(--hands-h) * -0.08);
+    margin-block: var(--space-s) 0;
   }
 
   /* Figma mobile: photo fills the panel */

@@ -83,7 +83,7 @@ export default async function AboutPage({ params }) {
           </ul>
         </div>
         <div className={styles.promisePhoto} aria-hidden="true">
-          <Image src="/images/about/hands-long.webp" alt="" width={4200} height={486} sizes="(max-width: 767px) 1500px, 3200px" className={styles.promiseImage} />
+          <Image src="/images/about/hands.webp" alt="" width={2000} height={486} sizes="100vw" className={styles.promiseImage} />
         </div>
         <div className={`container ${styles.valuesBlock}`}>
           <h2 className="title-secondary">{t.values.title}</h2>
