@@ -1,0 +1,123 @@
+/* 404 page. Figma has no design for it: built from the site's parts (monogram
+   divider, title styles, the home page's service tiles, the emergency contact). */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+  padding-block: var(--space-2xl) var(--space-3xl);
+  text-align: center;
+}
+
+.divider {
+  width: min(100%, 37.5rem);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+  max-width: 47.5rem;
+}
+
+/* the big number: DM Serif in the brand gradient (solid green in high contrast) */
+.code {
+  margin: 0 0 calc(-1 * var(--space-s));
+  font-family: var(--font-serif);
+  font-size: clamp(7.5rem, 4rem + 14vw, 13.75rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: var(--gradient-brand-horizontal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* the same soft shadow as the cards and tiles */
+  filter: drop-shadow(0 5px 3.5px rgba(0, 0, 0, 0.2));
+  user-select: none;
+}
+
+.title {
+  text-wrap: balance;
+}
+
+.text {
+  max-width: 40rem;
+  text-wrap: pretty;
+}
+
+/* four 160px tiles, 16px apart, as on the home page */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 10rem);
+  justify-content: center;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  width: 100%;
+  height: 100%;
+}
+
+.urgent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs) var(--space-s);
+  margin: 0;
+  font-size: var(--type-content-main-size);
+  line-height: var(--line-height-content);
+}
+
+.phone {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-weight: 500;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.phone:hover {
+  text-decoration: underline;
+}
+
+.phone:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.number {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  white-space: nowrap;
+}
+
+/* phones: two tiles per row, as on the home page */
+@media (max-width: 767px) {
+  .page {
+    gap: var(--space-l);
+  }
+
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 10rem));
+    gap: var(--space-xs);
+  }
+
+  /* label, then the phone icon and number on their own line */
+  .urgent,
+  .phone {
+    flex-direction: column;
+  }
+
+  .phone {
+    gap: 0;
+  }
+}

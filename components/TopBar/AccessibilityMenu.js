@@ -29,22 +29,36 @@ function apply(settings) {
   else root.style.setProperty("--text-scale", settings.textSize / 100);
 }
 
+/* the saved settings, checked, or null */
+function readSaved() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(A11Y_STORAGE_KEY) || "null");
+    if (!saved) return null;
+    const textSize = Math.min(Math.max(Number(saved.textSize) || 100, TEXT_SIZE.min), TEXT_SIZE.max);
+    return { ...DEFAULTS, ...saved, textSize };
+  } catch {
+    return null;
+  }
+}
+
 export default function AccessibilityMenu({ labels, compact = false }) {
   const [open, setOpen] = useState(false);
   const [settings, setSettings] = useState(DEFAULTS);
   const ref = useRef(null);
 
-  // The saved settings are already applied to <html> by the boot script;
-  // the menu reads them when it opens, so its controls show the right state.
+  // The saved settings are normally applied to <html> by the boot script. Pages
+  // the browser draws itself (the 404 page) never run it, so they are applied
+  // here once as well (the same values: no change on other pages).
+  useEffect(() => {
+    const saved = readSaved();
+    if (saved) apply(saved);
+  }, []);
+
+  // the menu reads them when it opens, so its controls show the right state
   function toggleOpen() {
     if (!open) {
-      try {
-        const saved = JSON.parse(localStorage.getItem(A11Y_STORAGE_KEY) || "null");
-        if (saved) {
-          const textSize = Math.min(Math.max(Number(saved.textSize) || 100, TEXT_SIZE.min), TEXT_SIZE.max);
-          setSettings({ ...DEFAULTS, ...saved, textSize });
-        }
-      } catch {}
+      const saved = readSaved();
+      if (saved) setSettings(saved);
     }
     setOpen(!open);
   }
