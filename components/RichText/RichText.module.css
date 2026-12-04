@@ -37,3 +37,20 @@
   mask: url(/icons/bullet.svg) center / 24px 30px no-repeat;
   background: var(--gradient-brand-horizontal);
 }
+
+/* variant "job" (Figma job post): pc/content/highlighted in the brand colour */
+.jobHeading {
+  font-family: var(--font-sans);
+  font-size: var(--type-content-main-size);
+  font-weight: 600;
+  line-height: var(--line-height-content);
+  color: var(--color-primary);
+  text-align: left;
+}
+
+/* Figma job post: round bullets, the text indented 22px */
+.jobList {
+  margin: 0;
+  padding-left: 22px;
+  list-style: disc;
+}

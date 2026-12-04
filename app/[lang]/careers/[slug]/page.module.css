@@ -91,20 +91,10 @@
   hyphens: auto;
 }
 
-/* pc/content/highlighted in brand colour */
-.sectionTitle {
-  font-family: var(--font-sans);
-  font-size: var(--type-content-main-size);
-  font-weight: 600;
-  line-height: var(--line-height-content);
-  color: var(--color-primary);
-}
-
-/* Figma: round bullets, the text indented 22px */
-.list {
-  margin: 0;
-  padding-left: 22px;
-  list-style: disc;
+/* Figma: a list sits right under its heading ("Ihr Profil", "Ihre Aufgaben");
+   heading and list styles: RichText variant "job" */
+.body h2 + ul {
+  margin-top: calc(-1 * var(--blank-line));
 }
 
 .contact {

@@ -2,6 +2,7 @@
 
 import { startTransition, useActionState, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { jobBodyText } from "@/lib/rich-text";
 import { slugify } from "@/lib/slug";
 import { createJob, createNews, updateJob, updateNews } from "../actions";
 import { fill } from "../_lib/dictionary";
@@ -12,7 +13,8 @@ import Preview from "./Preview";
 import RichTextField from "./RichTextField";
 
 /* Words that appear on the site itself, so they follow the content language
-   (the language tab), not the admin's language. */
+   (the language tab), not the admin's language. s1 / s2: the two headings a new
+   job's text starts with (Figma job post). */
 const SITE_WORDS = {
   de: { cardButton: "Mehr erfahren", s1: "Ihr Profil", s2: "Ihre Aufgaben" },
   en: { cardButton: "Learn More", s1: "Your profile", s2: "Your tasks" },
@@ -45,16 +47,7 @@ function initialValues(kind, today, entry) {
     const text = entry?.[l] || {};
     Object.assign(values, { [`${l}_title`]: text.title || "", [`${l}_excerpt`]: text.excerpt || "" });
     if (kind === "news") Object.assign(values, { [`${l}_lead`]: text.lead || "", [`${l}_body`]: text.body || "" });
-    else {
-      const [s1, s2] = text.body?.sections || [];
-      Object.assign(values, {
-        [`${l}_intro`]: (text.body?.intro || []).join("\n\n"),
-        [`${l}_s1_title`]: s1?.title || SITE_WORDS[l].s1,
-        [`${l}_s1_items`]: (s1?.items || []).join("\n"),
-        [`${l}_s2_title`]: s2?.title || SITE_WORDS[l].s2,
-        [`${l}_s2_items`]: (s2?.items || []).join("\n"),
-      });
-    }
+    else values[`${l}_body`] = entry ? jobBodyText(text.body) : `## ${SITE_WORDS[l].s1}\n\n## ${SITE_WORDS[l].s2}`;
   }
   if (kind === "jobs")
     Object.assign(values, {
@@ -326,18 +319,7 @@ export default function EntryForm({ kind, today, t, siteUrl, siteName, entry }) 
                   {richField(`${l}_body`, { label: tf.body, hint: tf.bodyHint, optional: true })}
                 </>
               ) : (
-                <>
-                  {richField(`${l}_intro`, { label: tf.intro, hint: tf.introHint, rows: 5, optional: true })}
-                  <div className="ad-grid-2">
-                    {[1, 2].map((n) => (
-                      <fieldset key={n} className="ad-subsection">
-                        <legend>{n === 1 ? tf.section1 : tf.section2}</legend>
-                        {field(`${l}_s${n}_title`, { label: tf.sectionTitle })}
-                        {field(`${l}_s${n}_items`, { type: "textarea", label: tf.sectionItems, hint: tf.sectionItemsHint, rows: 6, optional: true })}
-                      </fieldset>
-                    ))}
-                  </div>
-                </>
+                richField(`${l}_body`, { label: tf.body, hint: tf.jobBodyHint, optional: true })
               )}
             </div>
           ))}

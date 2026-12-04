@@ -33,16 +33,7 @@ export async function generateMetadata({ params }) {
 }
 
 /* Job text as simple HTML for the JobPosting data (escaped) */
-const escapeHtml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-function jobDescriptionHtml(job) {
-  if (!job.body) return `<p>${escapeHtml(job.excerpt)}</p>`;
-  const intro = job.body.intro.map((block) => richTextHtml(block)).join("");
-  const sections = job.body.sections
-    .map((s) => `<h2>${escapeHtml(s.title)}</h2><ul>${s.items.map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ul>`)
-    .join("");
-  return intro + sections;
-}
+const jobDescriptionHtml = (job) => richTextHtml(job.body || job.excerpt);
 
 export default async function CareerPostPage({ params }) {
   const { lang, slug } = await params;
@@ -92,17 +83,7 @@ export default async function CareerPostPage({ params }) {
         <div className={styles.content}>
           {job.body && (
             <div className={styles.body}>
-              <RichText blocks={job.body.intro} />
-              {job.body.sections.map((section) => (
-                <section key={section.title} className={styles.section}>
-                  <h2 className={styles.sectionTitle}>{section.title}</h2>
-                  <ul className={styles.list}>
-                    {section.items.map((item) => (
-                      <li key={item.slice(0, 40)}>{item}</li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
+              <RichText text={job.body} variant="job" />
               {c && (
                 <address className={styles.contact}>
                   {t.post.contactTitle}

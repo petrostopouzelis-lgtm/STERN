@@ -98,7 +98,6 @@ export async function deleteMockups(formData) {
 /* ---------- reading the form ---------- */
 
 const text = (formData, name) => String(formData.get(name) ?? "").trim();
-const lines = (value) => value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
 
 /* The image file, if one was chosen; error code if it is missing (required) or wrong. */
 function readImage(formData, required) {
@@ -148,22 +147,15 @@ function postLanguage(formData, l) {
   };
 }
 
-/* the job fields: text per language (intro blocks and the two lists) and the
-   contact person (name, phone and email from the form, address from the brand) */
+/* the job fields: text per language (title, summary, the text with headings and
+   lists, lib/rich-text.js) and the contact person (name, phone and email from the form, address from the brand) */
 function readJob(formData, errors) {
   const email = text(formData, "contact_email");
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.contact_email = "email";
 
   const language = (l) => {
-    const intro = normalizeRichText(text(formData, `${l}_intro`)).split("\n\n").filter(Boolean);
-    const sections = [1, 2]
-      .map((n) => ({ title: text(formData, `${l}_s${n}_title`), items: lines(text(formData, `${l}_s${n}_items`)) }))
-      .filter((section) => section.items.length);
-    return {
-      title: text(formData, `${l}_title`),
-      excerpt: text(formData, `${l}_excerpt`),
-      ...(intro.length || sections.length ? { body: { intro, sections } } : {}),
-    };
+    const body = normalizeRichText(text(formData, `${l}_body`));
+    return { title: text(formData, `${l}_title`), excerpt: text(formData, `${l}_excerpt`), ...(body ? { body } : {}) };
   };
 
   const brand = brands[defaultBrandId];
