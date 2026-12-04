@@ -10,6 +10,8 @@ import { getSidebarContent, getSidebarGroups } from "@/content/sidebar";
 import Button from "@/components/Button/Button";
 import Icon from "@/components/Icon/Icon";
 import PostSidebar from "@/components/PostSidebar/PostSidebar";
+import RichText from "@/components/RichText/RichText";
+import { richTextHtml } from "@/lib/rich-text";
 import styles from "./page.module.css";
 
 /* Job post (Figma "STERN career post"). Text: content/careers.js */
@@ -35,7 +37,7 @@ const escapeHtml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").r
 
 function jobDescriptionHtml(job) {
   if (!job.body) return `<p>${escapeHtml(job.excerpt)}</p>`;
-  const intro = job.body.intro.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+  const intro = job.body.intro.map((block) => richTextHtml(block)).join("");
   const sections = job.body.sections
     .map((s) => `<h2>${escapeHtml(s.title)}</h2><ul>${s.items.map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ul>`)
     .join("");
@@ -90,9 +92,7 @@ export default async function CareerPostPage({ params }) {
         <div className={styles.content}>
           {job.body && (
             <div className={styles.body}>
-              {job.body.intro.map((paragraph) => (
-                <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-              ))}
+              <RichText blocks={job.body.intro} />
               {job.body.sections.map((section) => (
                 <section key={section.title} className={styles.section}>
                   <h2 className={styles.sectionTitle}>{section.title}</h2>

@@ -8,6 +8,7 @@ import Field from "./Field";
 import Icon from "./Icon";
 import ImageDrop, { checkImage } from "./ImageDrop";
 import Preview from "./Preview";
+import RichTextField from "./RichTextField";
 
 const LANGS = ["de", "en"];
 const REQUIRED = { de: ["de_title", "de_excerpt"], en: ["en_title", "en_excerpt"] };
@@ -204,7 +205,7 @@ export default function CareForm({ entry, t, siteUrl, siteName }) {
               {field(`${l}_title`, { label: tf.title })}
               {field(`${l}_excerpt`, { type: "textarea", label: tf.excerpt, hint: tc.excerptHint, rows: 3, counter: true })}
               {field(`${l}_lead`, { type: "textarea", label: tf.lead, hint: tc.leadHint, rows: 3, optional: true })}
-              {field(`${l}_body`, { type: "textarea", label: tf.body, hint: tf.bodyHint, rows: 12, optional: true })}
+              <RichTextField name={`${l}_body`} value={values[`${l}_body`]} onChange={set(`${l}_body`)} label={tf.body} hint={tf.bodyHint} optional t={t} />
             </div>
           ))}
         </section>

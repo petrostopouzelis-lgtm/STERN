@@ -225,10 +225,13 @@ export function getCareersContent(lang) {
   return pages[lang] || pages.de;
 }
 
+/* jobs hidden in /admin are left out everywhere on the site */
+const visible = (items) => items.filter((item) => !item.hidden);
+
 /** Jobs in one language: { slug, image, author, date, title, excerpt, body?, contact? } */
 export async function getJobs(lang) {
   const l = lang === "en" ? "en" : "de";
-  const jobs = await getCollection("jobs");
+  const jobs = visible(await getCollection("jobs"));
   return jobs.map(({ de, en, contact, ...job }) => ({
     ...job,
     ...(l === "en" ? en : de),
@@ -247,7 +250,7 @@ export async function getJob(slug, lang) {
   return (await getJobs(lang)).find((job) => job.slug === slug) || null;
 }
 
-/** Slugs of all jobs (for generateStaticParams and the sitemap). */
+/** Slugs of all visible jobs (for generateStaticParams and the sitemap). */
 export async function getJobSlugs() {
-  return (await getCollection("jobs")).map((job) => ({ slug: job.slug, date: job.date }));
+  return visible(await getCollection("jobs")).map((job) => ({ slug: job.slug, date: job.date }));
 }

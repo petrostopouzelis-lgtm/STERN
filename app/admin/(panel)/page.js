@@ -38,7 +38,7 @@ export default async function AdminOverview({ searchParams }) {
       ? fill(t.overview.findingMocks, { n: mocks.length })
       : mocks.length === 1
         ? t.overview.findingMock
-        : fill(t.overview.findingReady, { news: news.length, jobs: jobs.length });
+        : fill(t.overview.findingReady, { news: news.filter((item) => !item.hidden).length, jobs: jobs.filter((item) => !item.hidden).length });
 
   return (
     <>

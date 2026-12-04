@@ -1,16 +1,18 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { deleteItem } from "../actions";
+import Link from "next/link";
+import { deleteItem, setHidden } from "../actions";
 import { fill } from "../_lib/dictionary";
 import ConfirmDialog from "./ConfirmDialog";
 import Icon from "./Icon";
 
 /**
- * News posts or jobs as a table: thumbnail, German title with the English one
- * under it, author, date, status, and the two actions. Figma mockups carry the
- * amber "delete before launch" mark.
- *   rows: [{ slug, image, title, titleEn, author, date, dateIso, mock, hrefDe, hrefEn }]
+ * News posts or jobs as a table: thumbnail, German title (opens the edit form)
+ * with the English one under it, author, date, status, and the actions: view
+ * in German / English, edit, hide or show, delete. Figma mockups carry the
+ * amber "delete before launch" mark; hidden posts are greyed out.
+ *   rows: [{ slug, image, title, titleEn, author, date, dateIso, mock, hidden, hrefDe, hrefEn, editHref }]
  *   full: tabs (all / own / mockups) and a search; otherwise a compact list
  */
 export default function ItemTable({ rows, collection, back, t, full = false, empty }) {
@@ -73,15 +75,15 @@ export default function ItemTable({ rows, collection, back, t, full = false, emp
         </thead>
         <tbody>
           {visible.map((row) => (
-            <tr key={row.slug} className={row.mock ? "is-mock" : undefined}>
+            <tr key={row.slug} className={[row.mock && "is-mock", row.hidden && "is-hidden"].filter(Boolean).join(" ") || undefined}>
               <td className="ad-cell-first">
                 <div className="ad-cell-main">
                 {/* eslint-disable-next-line @next/next/no-img-element -- small admin thumbnail */}
                 <img src={row.image} alt="" className="ad-thumb" loading="lazy" />
                 <span className="ad-cell-text">
-                  <a href={row.hrefDe} target="_blank" rel="noreferrer" className="ad-cell-title">
+                  <Link href={row.editHref} className="ad-cell-title">
                     {row.title}
-                  </a>
+                  </Link>
                   <span className="ad-cell-sub" lang="en">
                     {row.titleEn}
                   </span>
@@ -97,7 +99,12 @@ export default function ItemTable({ rows, collection, back, t, full = false, emp
                 <time dateTime={row.dateIso}>{row.date}</time>
               </td>
               <td>
-                {row.mock ? (
+                {row.hidden ? (
+                  <span className="ad-pill ad-pill--quiet" title={tl.statusHiddenHint}>
+                    <Icon name="eyeOff" size={14} />
+                    {tl.statusHidden}
+                  </span>
+                ) : row.mock ? (
                   <span className="ad-pill ad-pill--warn" title={tl.statusMock}>
                     <Icon name="alert" size={14} />
                     {full ? tl.statusMock : tl.statusMockShort}
@@ -110,18 +117,40 @@ export default function ItemTable({ rows, collection, back, t, full = false, emp
                 )}
               </td>
               <td className="ad-cell-actions">
-                <a href={row.hrefDe} target="_blank" rel="noreferrer" className="ad-iconbutton" title={`${tl.view} (${tl.viewDe})`}>
-                  <span className="ad-lang-tag">DE</span>
+                {!row.hidden && (
+                  <>
+                    <a href={row.hrefDe} target="_blank" rel="noreferrer" className="ad-iconbutton" title={`${tl.view} (${tl.viewDe})`}>
+                      <span className="ad-lang-tag">DE</span>
+                      <span className="ad-sr">
+                        {tl.view} ({tl.viewDe})
+                      </span>
+                    </a>
+                    <a href={row.hrefEn} target="_blank" rel="noreferrer" className="ad-iconbutton" title={`${tl.view} (${tl.viewEn})`}>
+                      <span className="ad-lang-tag">EN</span>
+                      <span className="ad-sr">
+                        {tl.view} ({tl.viewEn})
+                      </span>
+                    </a>
+                  </>
+                )}
+                <Link href={row.editHref} className="ad-iconbutton" title={`${tl.edit}: ${row.title}`}>
+                  <Icon name="edit" size={16} />
                   <span className="ad-sr">
-                    {tl.view} ({tl.viewDe})
+                    {tl.edit}: {row.title}
                   </span>
-                </a>
-                <a href={row.hrefEn} target="_blank" rel="noreferrer" className="ad-iconbutton" title={`${tl.view} (${tl.viewEn})`}>
-                  <span className="ad-lang-tag">EN</span>
-                  <span className="ad-sr">
-                    {tl.view} ({tl.viewEn})
-                  </span>
-                </a>
+                </Link>
+                <form action={setHidden} className="ad-inline-form">
+                  <input type="hidden" name="collection" value={collection} />
+                  <input type="hidden" name="slug" value={row.slug} />
+                  <input type="hidden" name="hidden" value={row.hidden ? "0" : "1"} />
+                  <input type="hidden" name="back" value={back} />
+                  <button type="submit" className="ad-iconbutton" title={`${row.hidden ? tl.show : tl.hide}: ${row.title}`}>
+                    <Icon name={row.hidden ? "eye" : "eyeOff"} size={16} />
+                    <span className="ad-sr">
+                      {row.hidden ? tl.show : tl.hide}: {row.title}
+                    </span>
+                  </button>
+                </form>
                 <ConfirmDialog
                   trigger={{ label: `${tl.delete}: ${row.title}`, icon: "trash", className: "ad-iconbutton ad-iconbutton--danger", iconOnly: true }}
                   title={t.dialog.deleteTitle}

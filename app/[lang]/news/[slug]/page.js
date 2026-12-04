@@ -9,6 +9,7 @@ import { getSidebarContent, getSidebarGroups } from "@/content/sidebar";
 import Icon from "@/components/Icon/Icon";
 import PostCard from "@/components/PostCard/PostCard";
 import PostSidebar from "@/components/PostSidebar/PostSidebar";
+import RichText from "@/components/RichText/RichText";
 import ConsultationBanner from "@/components/ConsultationBanner/ConsultationBanner";
 import styles from "./page.module.css";
 
@@ -81,7 +82,7 @@ export default async function NewsPostPage({ params }) {
 
         <div className={`container ${styles.main}`}>
           <div className={styles.body}>
-            {post.body?.split("\n\n").map((paragraph) => <p key={paragraph.slice(0, 40)}>{paragraph}</p>)}
+            <RichText text={post.body} />
           </div>
           <PostSidebar title={s.title} groups={await getSidebarGroups(lang)} className={styles.sidebar} />
         </div>

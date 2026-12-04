@@ -2,27 +2,33 @@ import { fill } from "../_lib/dictionary";
 import Icon from "./Icon";
 import Notice from "./Notice";
 
-/* The notices after a save, a delete or the mockup clean-up (?saved= …).
-   savedText: the save message, if not the one for a new post. */
-export default function ListNotices({ params, items, route, path, t, hrefFor, savedText = t.notice.saved }) {
-  const { saved, deleted, deletedMocks } = params;
-  const savedItem = saved ? items.find((item) => item.slug === saved) : null;
+/* The notices after an action, from the address the action redirected to:
+   ?saved= (new post, slug), ?updated= (edited, slug), ?hid= / ?shown= (title),
+   ?deleted= (title), ?deletedMocks= (count). */
+export default function ListNotices({ params, items, route, path, t, hrefFor }) {
+  const { saved, updated, hid, shown, deleted, deletedMocks } = params;
+  const slug = saved || updated;
+  const item = slug ? items.find((entry) => entry.slug === slug) : null;
   const common = { dismissHref: path, dismissLabel: t.notice.dismiss };
   return (
     <>
-      {savedItem && (
+      {item && (
         <Notice
           {...common}
           action={
-            <a href={hrefFor(route, "de", savedItem.slug)} target="_blank" rel="noreferrer" className="ad-notice-link">
-              {t.notice.view}
-              <Icon name="external" size={14} />
-            </a>
+            item.hidden ? null : (
+              <a href={hrefFor(route, "de", item.slug)} target="_blank" rel="noreferrer" className="ad-notice-link">
+                {t.notice.view}
+                <Icon name="external" size={14} />
+              </a>
+            )
           }
         >
-          {fill(savedText, { title: savedItem.de.title })}
+          {fill(saved ? t.notice.saved : t.notice.updated, { title: item.de.title })}
         </Notice>
       )}
+      {hid && <Notice {...common}>{fill(t.notice.hid, { title: hid })}</Notice>}
+      {shown && <Notice {...common}>{fill(t.notice.shown, { title: shown })}</Notice>}
       {deleted && <Notice {...common}>{fill(t.notice.deleted, { title: deleted })}</Notice>}
       {deletedMocks && <Notice {...common}>{fill(t.notice.deletedMocks, { n: Number(deletedMocks) || 0 })}</Notice>}
     </>

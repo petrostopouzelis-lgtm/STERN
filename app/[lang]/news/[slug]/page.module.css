@@ -78,7 +78,8 @@
 }
 
 /* Figma: one empty line between paragraphs */
-.body p + p {
+/* paragraphs, headings and lists from the admin editor (RichText) */
+.body > * + * {
   margin-top: calc(1em * 1.4);
 }
 

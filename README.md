@@ -33,7 +33,7 @@ app/[lang]/            all pages; [lang] is "de" or "en"
   page.js              home page (+ page.module.css)
   design-system/       component overview for design review
   services/[slug]/     care service posts (/leistungen/<slug>), one per service card
-app/admin/             /admin: login, overview, lists, add and delete news posts and jobs, edit care posts
+app/admin/             /admin: login, overview, lists, add / edit / hide / delete news posts and jobs, edit care posts
   (panel)/             pages behind the login (sidebar layout)
   _components/         admin UI (form, live preview, tables, launch check)
   _lib/                admin UI text (DE/EN dictionary), language cookie
@@ -53,6 +53,7 @@ lib/structured-data.js schema.org data (business, articles, jobs, breadcrumbs)
 lib/store.js           news posts, jobs, care posts (JSON files in data/, cached, seeded from content/)
 lib/admin-auth.js      /admin login (signed cookie)
 lib/slug.js            post addresses from titles (shared by the admin form and the server)
+lib/rich-text.js       post text format (headings, lists, highlights) shared by the admin editor and the site
 proxy.js               German URL rewriting (Next 16 "Proxy" = former Middleware)
 styles/tokens.css      design tokens (colours, type, spacing, radius, shadows, motion)
 styles/base.css        reset, base typography, .container, utilities
@@ -89,7 +90,7 @@ To switch by domain later: fill in `offenbach` / `rodgau` in `brands.js`, map ho
 
 ## Admin (news, jobs, care services)
 
-**<http://localhost:3000/admin>** (on the live site: `/admin`). An overview with the newest posts and jobs and a launch check, a list page each for news and jobs (search, and tabs for all / own / mockups), and a form for adding. News posts and jobs can't be edited: to change one, delete it and add it again. The care services are the other way round (see **Care services** below): edit only.
+**<http://localhost:3000/admin>** (on the live site: `/admin`). An overview with the newest posts and jobs and a launch check, a list page each for news and jobs (search, and tabs for all / own / mockups), and a form for adding and editing. The care services can only be edited (see **Care services** below); the care rights pages can't be edited at all (see **Custom pages**).
 
 - **Language:** the admin itself is in German or English (switch at the bottom of the sidebar or on the login page; remembered in a cookie). Posts are always written in both languages.
 - **Launch check:** on the overview, the steps left before going live: delete the Figma mockups (one button deletes all of them, after a confirmation), add your own posts, give the care services their own text, change the login, set the site address (`NEXT_PUBLIC_SITE_URL`).
@@ -98,6 +99,10 @@ To switch by domain later: fill in `offenbach` / `rodgau` in `brands.js`, map ho
 - **Adding:** image (JPG, PNG, WebP or AVIF, max 8 MB, landscape), date (older dates are fine, the lists are sorted by date), author, and per language title, summary (card and search engines) and text. The URL is made from the English title unless you type one. News: optional intro under the title (otherwise the summary), text with an empty line between paragraphs. Jobs: intro text, two lists ("Ihr Profil" / "Ihre Aufgaben", one point per line) and a contact person (name, phone, email; company and address come from the brand). German and English title and summary are required. The form checks the fields before sending, shows how many are missing per language, keeps everything you typed if something is wrong, and warns before leaving with unsaved changes. A live preview shows the post's card as it will look on the site and its Google result, in the language being edited. The contact box heading on job posts is "Ihre Ansprechpartnerin" (feminine, from Figma): change it in `content/careers.js` if the contact is a man.
 - **Publishing:** saving or deleting updates the lists, the "Other Posts" boxes, the post pages and the sitemap straight away, no new build needed. One known gap: a deleted post that was already there at build time (e.g. a mockup) can still open once more at its own address; the next visit shows the 404 page. Nothing links to it anymore.
 - **Storage:** `data/news.json`, `data/jobs.json`, `data/care.json` and `data/uploads/` (set `DATA_DIR` to keep them elsewhere). They are filled from `content/news.js`, `content/careers.js` and `content/care-posts.js` until the first change in the admin. This needs a host with a normal, lasting disk (a VPS or a Node server, e.g. with a mounted volume) and **one** server instance; the folder must survive deploys and should be backed up. Serverless hosting (e.g. Vercel) does not keep files, so there the store would have to move to a database and the images to file storage (only `lib/store.js` and `app/media` change).
+- **Editing:** click a title (or the pencil) in a list. Same form as for adding, filled in; the address stays the same, so links keep working, and the image stays unless you choose a new one. Saving a Figma mockup makes it your own post (it is no longer marked or deleted with the mockups).
+- **Text formatting:** the post text (news and care services) and the job intro have a small editor: select text and press **Heading** (a green subheading, the rights pages' topic title style), **Bullets** (a list with the site's round gradient bullet) or **Highlight** (green, semibold: pc/content/highlighted; also Ctrl/Cmd+B). Press again to undo. Pasted text loses its formatting. Stored as plain text in `data/*.json` (`## heading`, `- item`, `==highlight==`, blocks separated by a blank line; `lib/rich-text.js`) and drawn by `components/RichText`.
+- **Hiding:** the eye button in a list hides a news post or job from the website (lists, "Other Posts" boxes, sitemap; its page shows the 404 page) without deleting it. It stays in the admin, greyed out and marked "Hidden", and the same button shows it again. Hidden posts can still be edited.
+- **Custom pages:** `/admin/pages` lists the two care rights pages (with their accordions). They are custom built and marked "Code only": their text lives in `content/rights.js` and is changed by the developers.
 - **Care services:** `/admin/care` lists the six services of the Services page (Behandlungspflege, Grundpflege, Häusliche Betreuung, Hauswirtschaftshilfe, Verhinderungspflege, Zusätzliche Leistungen). The set is fixed (`CARE_POSTS` in `content/care-posts.js`): no adding, no deleting, the address stays (`/leistungen/<slug>`, `/en/services/<slug>`). Each one opens a form with the current image (replace it, or keep it) and per language title, summary, intro and text. The summary is the card text on the Services page; the title is used on the card, the home page tile and in the "Other Posts" box. Until a service has been saved once it shows the card text and a placeholder photo and is marked "Placeholder" (amber) in the list and the launch check. A replaced uploaded image is deleted.
 - Uploads are served from `/media/<file>` (files added to `public/` after the build are not served by Next.js).
 
@@ -299,6 +304,6 @@ Missing designs:
 - [x] Careers and job post (DE/EN, desktop / tablet / mobile; form not connected)
 - [x] Care rights posts (DE/EN, desktop / tablet / mobile)
 - [x] SEO basics (metadata, hreflang, sitemap, robots, structured data; domain to be set)
-- [x] `/admin` for news posts and jobs (add, delete) and the six care service posts (edit); login to be changed; needs a host with a lasting disk
+- [x] `/admin` for news posts and jobs (add, edit, hide, delete, text formatting) and the six care service posts (edit); login to be changed; needs a host with a lasting disk
 - [ ] Legal pages (need content)
 - [ ] Cookie banner, analytics (if any), forms backend, search

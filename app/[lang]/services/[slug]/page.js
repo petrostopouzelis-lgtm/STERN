@@ -9,6 +9,7 @@ import { getServicesContent } from "@/content/services";
 import { getSidebarContent, getSidebarGroups } from "@/content/sidebar";
 import PostCard from "@/components/PostCard/PostCard";
 import PostSidebar from "@/components/PostSidebar/PostSidebar";
+import RichText from "@/components/RichText/RichText";
 import ConsultationBanner from "@/components/ConsultationBanner/ConsultationBanner";
 // same layout as a news post (no Figma design of its own): the news post styles
 import styles from "../../news/[slug]/page.module.css";
@@ -68,7 +69,7 @@ export default async function CarePostPage({ params }) {
 
         <div className={`container ${styles.main}`}>
           <div className={styles.body}>
-            {post.body?.split("\n\n").map((paragraph) => <p key={paragraph.slice(0, 40)}>{paragraph}</p>)}
+            <RichText text={post.body} />
           </div>
           <PostSidebar title={s.title} groups={await getSidebarGroups(lang)} className={styles.sidebar} />
         </div>

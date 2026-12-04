@@ -25,7 +25,7 @@ export default async function CareListPage({ searchParams }) {
   return (
     <>
       <PageHead title={tc.title} sub={fill(tc.sub, { n: entries.length })} />
-      <ListNotices params={params} items={entries} route="services" path="/admin/care" t={t} hrefFor={href} savedText={t.notice.savedCare} />
+      <ListNotices params={params} items={entries} route="services" path="/admin/care" t={t} hrefFor={href} />
 
       <div className="ad-table-wrap">
         <table className="ad-table">

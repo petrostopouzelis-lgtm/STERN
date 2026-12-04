@@ -168,10 +168,13 @@ export function getNewsContent(lang) {
   return pages[lang] || pages.de;
 }
 
+/* posts hidden in /admin are left out everywhere on the site */
+const visible = (items) => items.filter((item) => !item.hidden);
+
 /** Posts in one language, newest first: { slug, image, author, date, title, excerpt, lead, body } */
 export async function getPosts(lang) {
   const l = pages[lang] ? lang : "de";
-  const posts = await getCollection("news");
+  const posts = visible(await getCollection("news"));
   return posts.map(({ de, en, ...meta }) => ({ ...meta, ...(l === "en" ? en : de) }));
 }
 
@@ -179,9 +182,9 @@ export async function getPost(slug, lang) {
   return (await getPosts(lang)).find((post) => post.slug === slug) || null;
 }
 
-/** Slugs of all posts (for generateStaticParams and the sitemap). */
+/** Slugs of all visible posts (for generateStaticParams and the sitemap). */
 export async function getPostSlugs() {
-  return (await getCollection("news")).map((post) => ({ slug: post.slug, date: post.date }));
+  return visible(await getCollection("news")).map((post) => ({ slug: post.slug, date: post.date }));
 }
 
 /** "2025-09-22" -> "September 22, 2025" / "22. September 2025" */

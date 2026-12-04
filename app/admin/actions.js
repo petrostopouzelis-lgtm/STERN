@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath, updateTag } from "next/cache";
 import { brands, defaultBrandId } from "@/config/brands";
 import { checkLogin, endSession, requireAdmin, startSession } from "@/lib/admin-auth";
+import { normalizeRichText } from "@/lib/rich-text";
 import { slugify } from "@/lib/slug";
 import { addItem, getItem, hasItem, removeItem, removeMockups, replaceItem, saveUpload } from "@/lib/store";
 import { CARE_POSTS, seedCarePosts } from "@/content/care-posts";
@@ -26,10 +27,11 @@ function publish(collection) {
 
 const MAX_IMAGE = 8 * 1024 * 1024; // 8 MB (next.config.mjs allows 10 MB per request)
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"];
-const LISTS = { news: "/admin/news", jobs: "/admin/careers" };
+const LISTS = { news: "/admin/news", jobs: "/admin/careers", care: "/admin/care" };
 
 /* only admin pages as targets after an action */
 const adminPath = (value, fallback) => (typeof value === "string" && /^\/admin(\/[a-z-]+)*$/.test(value) ? value : fallback);
+const titleParam = (value) => encodeURIComponent(String(value ?? "").slice(0, 120));
 
 export async function login(previous, formData) {
   const ok = checkLogin(String(formData.get("username") ?? ""), String(formData.get("password") ?? ""));
@@ -56,11 +58,32 @@ export async function setAdminLang(formData) {
 export async function deleteItem(formData) {
   await requireAdmin();
   const collection = String(formData.get("collection"));
-  if (!LISTS[collection]) return;
+  if (collection !== "news" && collection !== "jobs") return;
   await removeItem(collection, String(formData.get("slug")));
   publish(collection);
   const back = adminPath(formData.get("back"), LISTS[collection]);
-  redirect(`${back}?deleted=${encodeURIComponent(String(formData.get("title") ?? "").slice(0, 120))}`);
+  redirect(`${back}?deleted=${titleParam(formData.get("title"))}`);
+}
+
+/**
+ * Hides a news post or job from the website, or shows it again. A hidden post
+ * stays in the admin (and keeps its address) but is left out of every list,
+ * box and the sitemap, and its page shows the 404 page.
+ * Form: collection, slug, hidden ("1" hide, "0" show), title, back
+ */
+export async function setHidden(formData) {
+  await requireAdmin();
+  const collection = String(formData.get("collection"));
+  if (collection !== "news" && collection !== "jobs") return;
+  const slug = String(formData.get("slug"));
+  const current = await getItem(collection, slug);
+  const back = adminPath(formData.get("back"), LISTS[collection]);
+  if (!current) redirect(back);
+  const hide = formData.get("hidden") === "1";
+  const { hidden, ...rest } = current; // "hidden" is dropped when shown again
+  await replaceItem(collection, slug, hide ? { ...rest, hidden: true } : rest);
+  publish(collection);
+  redirect(`${back}?${hide ? "hid" : "shown"}=${titleParam(current.de.title)}`);
 }
 
 /** Every Figma mockup, news and jobs (the six care posts are fixed: edited, never deleted). */
@@ -76,29 +99,47 @@ export async function deleteMockups(formData) {
 
 const text = (formData, name) => String(formData.get(name) ?? "").trim();
 const lines = (value) => value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
-const paragraphs = (value) => value.split(/\r?\n\s*\r?\n/).map((p) => p.replace(/\s*\r?\n\s*/g, " ").trim()).filter(Boolean);
 
-/** Fields both forms share: slug, date, author, image. Returns { values, errors }. */
-function readCommon(formData) {
+/* The image file, if one was chosen; error code if it is missing (required) or wrong. */
+function readImage(formData, required) {
+  const image = formData.get("image");
+  if (!image || typeof image === "string" || image.size === 0) return { image: null, error: required ? "imageMissing" : null };
+  if (image.size > MAX_IMAGE) return { image: null, error: "imageSize" };
+  if (!IMAGE_TYPES.includes(image.type)) return { image: null, error: "imageType" };
+  return { image, error: null };
+}
+
+/**
+ * Fields news posts and jobs share: slug, date, author, image. A new item gets
+ * its slug from the form (or the title) and needs an image; an existing one
+ * keeps its slug and, without a new image, its current one.
+ * Returns { values, errors }.
+ */
+function readCommon(formData, existing) {
   const errors = {};
   const date = text(formData, "date");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) errors.date = "date";
 
-  const slug = slugify(text(formData, "slug") || text(formData, "en_title") || text(formData, "de_title"));
+  const slug = existing ? existing.slug : slugify(text(formData, "slug") || text(formData, "en_title") || text(formData, "de_title"));
   if (!slug) errors.slug = "slug";
 
-  const image = formData.get("image");
-  if (!image || typeof image === "string" || image.size === 0) errors.image = "imageMissing";
-  else if (image.size > MAX_IMAGE) errors.image = "imageSize";
-  else if (!IMAGE_TYPES.includes(image.type)) errors.image = "imageType";
+  const { image, error } = readImage(formData, !existing);
+  if (error) errors.image = error;
 
   return { values: { slug, date, author: text(formData, "author"), image }, errors };
 }
 
-/* one language of a news or care post: title, excerpt, optional lead and body */
+function required(formData, names, errors) {
+  for (const name of names) if (!text(formData, name)) errors[name] = "required";
+}
+
+const TEXT_REQUIRED = ["de_title", "de_excerpt", "en_title", "en_excerpt"];
+
+/* one language of a news or care post: title, excerpt, optional lead and body
+   (the body with headings, lists and highlights, lib/rich-text.js) */
 function postLanguage(formData, l) {
   const lead = text(formData, `${l}_lead`);
-  const body = paragraphs(text(formData, `${l}_body`)).join("\n\n");
+  const body = normalizeRichText(text(formData, `${l}_body`));
   return {
     title: text(formData, `${l}_title`),
     excerpt: text(formData, `${l}_excerpt`),
@@ -107,51 +148,14 @@ function postLanguage(formData, l) {
   };
 }
 
-function required(formData, names, errors) {
-  for (const name of names) if (!text(formData, name)) errors[name] = "required";
-}
-
-/* Saves the item; returns form errors for the page, or redirects to the list. */
-async function save(collection, slug, image, build) {
-  const taken = { errors: { slug: "slugTaken" } };
-  if (await hasItem(collection, slug)) return taken;
-  try {
-    const url = await saveUpload(image, slug);
-    await addItem(collection, build(url));
-  } catch (error) {
-    if (error.message === "slug-taken") return taken;
-    throw error;
-  }
-  publish(collection);
-  redirect(`${LISTS[collection]}?saved=${encodeURIComponent(slug)}`);
-}
-
-export async function createNews(previous, formData) {
-  await requireAdmin();
-  const { values, errors } = readCommon(formData);
-  required(formData, ["de_title", "de_excerpt", "en_title", "en_excerpt"], errors);
-  if (Object.keys(errors).length) return { errors };
-
-  return save("news", values.slug, values.image, (image) => ({
-    slug: values.slug,
-    image,
-    author: values.author,
-    date: values.date,
-    de: postLanguage(formData, "de"),
-    en: postLanguage(formData, "en"),
-  }));
-}
-
-export async function createJob(previous, formData) {
-  await requireAdmin();
-  const { values, errors } = readCommon(formData);
-  required(formData, ["de_title", "de_excerpt", "en_title", "en_excerpt"], errors);
+/* the job fields: text per language (intro blocks and the two lists) and the
+   contact person (name, phone and email from the form, address from the brand) */
+function readJob(formData, errors) {
   const email = text(formData, "contact_email");
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.contact_email = "email";
-  if (Object.keys(errors).length) return { errors };
 
   const language = (l) => {
-    const intro = paragraphs(text(formData, `${l}_intro`));
+    const intro = normalizeRichText(text(formData, `${l}_intro`)).split("\n\n").filter(Boolean);
     const sections = [1, 2]
       .map((n) => ({ title: text(formData, `${l}_s${n}_title`), items: lines(text(formData, `${l}_s${n}_items`)) }))
       .filter((section) => section.items.length);
@@ -162,7 +166,6 @@ export async function createJob(previous, formData) {
     };
   };
 
-  // contact person: name, phone and email from the form, address from the brand
   const brand = brands[defaultBrandId];
   const name = text(formData, "contact_name");
   const phone = text(formData, "contact_phone");
@@ -179,14 +182,102 @@ export async function createJob(previous, formData) {
         }
       : undefined;
 
-  return save("jobs", values.slug, values.image, (image) => ({
+  return { ...(contact ? { contact } : {}), de: language("de"), en: language("en") };
+}
+
+/* ---------- saving ---------- */
+
+/* Adds a new item; returns form errors for the page, or redirects to the list. */
+async function save(collection, slug, image, build) {
+  const taken = { errors: { slug: "slugTaken" } };
+  if (await hasItem(collection, slug)) return taken;
+  try {
+    const url = await saveUpload(image, slug);
+    await addItem(collection, build(url));
+  } catch (error) {
+    if (error.message === "slug-taken") return taken;
+    throw error;
+  }
+  publish(collection);
+  redirect(`${LISTS[collection]}?saved=${encodeURIComponent(slug)}`);
+}
+
+/* Saves an existing item in its place: same slug, the new image or the current
+   one, still hidden if it was. Saving a Figma mockup makes it an own post. */
+async function update(collection, current, upload, build) {
+  const image = upload ? await saveUpload(upload, current.slug) : current.image;
+  await replaceItem(collection, current.slug, { ...build(image), ...(current.hidden ? { hidden: true } : {}) });
+  publish(collection);
+  redirect(`${LISTS[collection]}?updated=${encodeURIComponent(current.slug)}`);
+}
+
+export async function createNews(previous, formData) {
+  await requireAdmin();
+  const { values, errors } = readCommon(formData);
+  required(formData, TEXT_REQUIRED, errors);
+  if (Object.keys(errors).length) return { errors };
+
+  return save("news", values.slug, values.image, (image) => ({
     slug: values.slug,
     image,
     author: values.author,
     date: values.date,
+    de: postLanguage(formData, "de"),
+    en: postLanguage(formData, "en"),
+  }));
+}
+
+/** An existing news post. Form as createNews; the slug names the post and stays. */
+export async function updateNews(previous, formData) {
+  await requireAdmin();
+  const current = await getItem("news", text(formData, "slug"));
+  if (!current) redirect(LISTS.news);
+  const { values, errors } = readCommon(formData, current);
+  required(formData, TEXT_REQUIRED, errors);
+  if (Object.keys(errors).length) return { errors };
+
+  return update("news", current, values.image, (image) => ({
+    slug: current.slug,
+    image,
+    author: values.author,
+    date: values.date,
+    de: postLanguage(formData, "de"),
+    en: postLanguage(formData, "en"),
+  }));
+}
+
+export async function createJob(previous, formData) {
+  await requireAdmin();
+  const { values, errors } = readCommon(formData);
+  required(formData, TEXT_REQUIRED, errors);
+  const fields = readJob(formData, errors);
+  if (Object.keys(errors).length) return { errors };
+
+  return save("jobs", values.slug, values.image, (image) => ({ slug: values.slug, image, author: values.author, date: values.date, ...fields }));
+}
+
+/** An existing job. Form as createJob; the slug names the job and stays. */
+export async function updateJob(previous, formData) {
+  await requireAdmin();
+  const current = await getItem("jobs", text(formData, "slug"));
+  if (!current) redirect(LISTS.jobs);
+  const { values, errors } = readCommon(formData, current);
+  required(formData, TEXT_REQUIRED, errors);
+  const fields = readJob(formData, errors);
+  if (Object.keys(errors).length) return { errors };
+
+  // the job's own company, address and (when the name is unchanged) English name stay
+  const old = current.contact;
+  const contact = fields.contact && old
+    ? { ...fields.contact, company: old.company, street: old.street, city: old.city, ...(fields.contact.name.de === old.name?.de ? { name: old.name } : {}) }
+    : fields.contact;
+  return update("jobs", current, values.image, (image) => ({
+    slug: current.slug,
+    image,
+    author: values.author,
+    date: values.date,
+    ...fields,
     ...(contact ? { contact } : {}),
-    de: language("de"),
-    en: language("en"),
   }));
 }
 
@@ -198,19 +289,14 @@ export async function createJob(previous, formData) {
 export async function updateCare(previous, formData) {
   await requireAdmin();
   const slug = text(formData, "slug");
-  if (!CARE_POSTS.some((post) => post.slug === slug)) redirect("/admin/care");
+  if (!CARE_POSTS.some((post) => post.slug === slug)) redirect(LISTS.care);
 
   const errors = {};
-  required(formData, ["de_title", "de_excerpt", "en_title", "en_excerpt"], errors);
-  const upload = formData.get("image");
-  const hasUpload = upload && typeof upload !== "string" && upload.size > 0;
-  if (hasUpload && upload.size > MAX_IMAGE) errors.image = "imageSize";
-  else if (hasUpload && !IMAGE_TYPES.includes(upload.type)) errors.image = "imageType";
+  required(formData, TEXT_REQUIRED, errors);
+  const { image, error } = readImage(formData, false);
+  if (error) errors.image = error;
   if (Object.keys(errors).length) return { errors };
 
   const current = (await getItem("care", slug)) || seedCarePosts.find((post) => post.slug === slug);
-  const image = hasUpload ? await saveUpload(upload, slug) : current.image;
-  await replaceItem("care", slug, { slug, image, de: postLanguage(formData, "de"), en: postLanguage(formData, "en") });
-  publish("care");
-  redirect(`/admin/care?saved=${encodeURIComponent(slug)}`);
+  return update("care", current, image, (url) => ({ slug, image: url, de: postLanguage(formData, "de"), en: postLanguage(formData, "en") }));
 }

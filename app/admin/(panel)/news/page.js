@@ -22,7 +22,7 @@ export default async function ListPage({ searchParams }) {
     <>
       <PageHead
         title={t.list.newsTitle}
-        sub={fill(t.list.newsSub, { n: items.length })}
+        sub={fill(t.list.newsSub, { n: items.filter((item) => !item.hidden).length })}
         actions={
           <Link href="/admin/news/new" className="ad-button">
             <Icon name="plus" size={16} />
