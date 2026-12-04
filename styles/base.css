@@ -115,8 +115,11 @@ button {
 }
 
 /* ---------- Typography (Figma text styles) ---------- */
+/* :where() gives these shared classes no specificity, so a component's own
+   class on the same element (a white title on a green banner) always wins,
+   whatever order the stylesheets load in. */
 
-.title-main {
+:where(.title-main) {
   font-family: var(--font-serif);
   font-weight: 400;
   font-size: var(--type-title-main-size);
@@ -124,7 +127,7 @@ button {
   color: var(--text-heading);
 }
 
-.title-secondary {
+:where(.title-secondary) {
   font-family: var(--font-serif);
   font-weight: 400;
   font-size: var(--type-title-secondary-size);
@@ -132,7 +135,7 @@ button {
   color: var(--text-heading);
 }
 
-.header-main {
+:where(.header-main) {
   font-family: var(--font-sans);
   font-weight: var(--type-header-main-weight);
   font-size: var(--type-header-main-size);
@@ -140,7 +143,7 @@ button {
   color: var(--text-heading);
 }
 
-.header-secondary {
+:where(.header-secondary) {
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: var(--type-header-secondary-size);
@@ -148,17 +151,17 @@ button {
   color: var(--text-heading);
 }
 
-.content-main {
+:where(.content-main) {
   font-size: var(--type-content-main-size);
   line-height: var(--line-height-content);
 }
 
-.content-secondary {
+:where(.content-secondary) {
   font-size: var(--type-content-secondary-size);
   line-height: var(--line-height-content);
 }
 
-.eyebrow {
+:where(.eyebrow) {
   font-size: var(--type-content-main-size);
   line-height: var(--line-height-content);
   color: var(--text-heading);
