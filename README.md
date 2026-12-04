@@ -6,7 +6,7 @@ Website for **Ambulante Alten- und Krankenpflege Stern GmbH** (Frankfurt), built
 This repo is the handover build: design system and pages, ready for implementation and hosting.
 
 - Next.js 16 (App Router), plain JavaScript, plain CSS (CSS Modules + custom properties). No TypeScript, no Tailwind.
-- No CMS. UI text lives in `dictionaries/`, page text in `content/` (one file per page, `de` and `en`). News posts and jobs are managed in a small `/admin` (see below).
+- No CMS. UI text lives in `dictionaries/`, page text in `content/` (one file per page, `de` and `en`). News posts, jobs and the six care service posts are managed in a small `/admin` (see below).
 - German is the main language at `/`, English at `/en`.
 - One codebase for three domains (Frankfurt, Offenbach, Rodgau). Only Frankfurt is built; the others differ only in logo and colours.
 
@@ -32,7 +32,8 @@ app/[lang]/            all pages; [lang] is "de" or "en"
   layout.js            <html>, fonts, top bar, header, footer
   page.js              home page (+ page.module.css)
   design-system/       component overview for design review
-app/admin/             /admin: login, overview, lists, add and delete news posts and jobs
+  services/[slug]/     care service posts (/leistungen/<slug>), one per service card
+app/admin/             /admin: login, overview, lists, add and delete news posts and jobs, edit care posts
   (panel)/             pages behind the login (sidebar layout)
   _components/         admin UI (form, live preview, tables, launch check)
   _lib/                admin UI text (DE/EN dictionary), language cookie
@@ -42,13 +43,14 @@ app/robots.js          /robots.txt
 components/            one folder per component: Component.js + Component.module.css
 config/brands.js       per-domain brand: company name, contact details, colours, logos, partner sites
 content/               page text, one file per page (home.js …), German and English
+content/care-posts.js  the six fixed care service posts (slugs, seed text and photos)
 dictionaries/          UI text (de.js, en.js): menu, footer, labels
 lib/routes.js          every page's English and German URL
 lib/i18n.js            locales
 lib/a11y.js            accessibility settings (storage key + boot script)
 lib/seo.js             site address, page metadata (canonical, hreflang, previews)
 lib/structured-data.js schema.org data (business, articles, jobs, breadcrumbs)
-lib/store.js           news posts and jobs (JSON files in data/, cached, seeded from content/)
+lib/store.js           news posts, jobs, care posts (JSON files in data/, cached, seeded from content/)
 lib/admin-auth.js      /admin login (signed cookie)
 lib/slug.js            post addresses from titles (shared by the admin form and the server)
 proxy.js               German URL rewriting (Next 16 "Proxy" = former Middleware)
@@ -57,7 +59,7 @@ styles/base.css        reset, base typography, .container, utilities
 public/brand/          logos (Frankfurt, Offenbach, Rodgau)
 public/icons/          SVG icons exported from Figma
 public/images/         photos, one folder per page
-data/                  created at run time, not in git: news.json, jobs.json, uploads/
+data/                  created at run time, not in git: news.json, jobs.json, care.json, uploads/
 ```
 
 ## Languages and URLs
@@ -85,17 +87,18 @@ To switch by domain later: fill in `offenbach` / `rodgau` in `brands.js`, map ho
 `app/[lang]/layout.js` replace `brands[defaultBrandId]` with `getBrandForHost(host)` (read the host from
 `headers()`, or pass it from `proxy.js`). The Offenbach and Rodgau logos are already in `public/brand/`.
 
-## Admin (news and jobs)
+## Admin (news, jobs, care services)
 
-**<http://localhost:3000/admin>** (on the live site: `/admin`). An overview with the newest posts and jobs and a launch check, a list page each for news and jobs (search, and tabs for all / own / mockups), and a form for adding. There is no editing: to change a post, delete it and add it again.
+**<http://localhost:3000/admin>** (on the live site: `/admin`). An overview with the newest posts and jobs and a launch check, a list page each for news and jobs (search, and tabs for all / own / mockups), and a form for adding. News posts and jobs can't be edited: to change one, delete it and add it again. The care services are the other way round (see **Care services** below): edit only.
 
 - **Language:** the admin itself is in German or English (switch at the bottom of the sidebar or on the login page; remembered in a cookie). Posts are always written in both languages.
-- **Launch check:** on the overview, the steps left before going live: delete the Figma mockups (one button deletes all of them, after a confirmation), add your own posts, change the login, set the site address (`NEXT_PUBLIC_SITE_URL`).
+- **Launch check:** on the overview, the steps left before going live: delete the Figma mockups (one button deletes all of them, after a confirmation), add your own posts, give the care services their own text, change the login, set the site address (`NEXT_PUBLIC_SITE_URL`).
 - **Login:** username `123`, password `123` for now. **Change it before launch** with the environment variables `ADMIN_USERNAME` and `ADMIN_PASSWORD` (see `.env.example`); the admin shows a warning in the sidebar and the launch check while the default is in use. Optional `ADMIN_SESSION_SECRET` signs the login cookie (by default it is derived from the login, so changing the password logs everyone out). A login lasts 8 hours. `/admin` is `noindex` and blocked in `robots.txt`.
 - **Figma mockups:** the 6 news posts and 2 jobs from Figma are marked as mockups: amber rows with a "Mockup" label, counted at the top of the overview and in the launch check. Delete them (one by one or all at once) before the site goes live.
 - **Adding:** image (JPG, PNG, WebP or AVIF, max 8 MB, landscape), date (older dates are fine, the lists are sorted by date), author, and per language title, summary (card and search engines) and text. The URL is made from the English title unless you type one. News: optional intro under the title (otherwise the summary), text with an empty line between paragraphs. Jobs: intro text, two lists ("Ihr Profil" / "Ihre Aufgaben", one point per line) and a contact person (name, phone, email; company and address come from the brand). German and English title and summary are required. The form checks the fields before sending, shows how many are missing per language, keeps everything you typed if something is wrong, and warns before leaving with unsaved changes. A live preview shows the post's card as it will look on the site and its Google result, in the language being edited. The contact box heading on job posts is "Ihre Ansprechpartnerin" (feminine, from Figma): change it in `content/careers.js` if the contact is a man.
 - **Publishing:** saving or deleting updates the lists, the "Other Posts" boxes, the post pages and the sitemap straight away, no new build needed. One known gap: a deleted post that was already there at build time (e.g. a mockup) can still open once more at its own address; the next visit shows the 404 page. Nothing links to it anymore.
-- **Storage:** `data/news.json`, `data/jobs.json` and `data/uploads/` (set `DATA_DIR` to keep them elsewhere). On first start they are filled from `content/news.js` and `content/careers.js`. This needs a host with a normal, lasting disk (a VPS or a Node server, e.g. with a mounted volume) and **one** server instance; the folder must survive deploys and should be backed up. Serverless hosting (e.g. Vercel) does not keep files, so there the store would have to move to a database and the images to file storage (only `lib/store.js` and `app/media` change).
+- **Storage:** `data/news.json`, `data/jobs.json`, `data/care.json` and `data/uploads/` (set `DATA_DIR` to keep them elsewhere). They are filled from `content/news.js`, `content/careers.js` and `content/care-posts.js` until the first change in the admin. This needs a host with a normal, lasting disk (a VPS or a Node server, e.g. with a mounted volume) and **one** server instance; the folder must survive deploys and should be backed up. Serverless hosting (e.g. Vercel) does not keep files, so there the store would have to move to a database and the images to file storage (only `lib/store.js` and `app/media` change).
+- **Care services:** `/admin/care` lists the six services of the Services page (Behandlungspflege, Grundpflege, Häusliche Betreuung, Hauswirtschaftshilfe, Verhinderungspflege, Zusätzliche Leistungen). The set is fixed (`CARE_POSTS` in `content/care-posts.js`): no adding, no deleting, the address stays (`/leistungen/<slug>`, `/en/services/<slug>`). Each one opens a form with the current image (replace it, or keep it) and per language title, summary, intro and text. The summary is the card text on the Services page; the title is used on the card, the home page tile and in the "Other Posts" box. Until a service has been saved once it shows the card text and a placeholder photo and is marked "Placeholder" (amber) in the list and the launch check. A replaced uploaded image is deleted.
 - Uploads are served from `/media/<file>` (files added to `public/` after the build are not served by Next.js).
 
 ## SEO
@@ -193,7 +196,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - Photos have empty `alt` (decorative).
 - **Services page**
   - The six services are in a fixed-height box that scrolls, as in Figma ("Frame 155": 460px desktop, 484px tablet, 396px mobile; only the first one or two cards show). Same concern as on the Mission page: showing all six is recommended.
-  - "Read More" on each service: Figma has no service detail pages, so the buttons link to Contact for now. Screen readers hear the service name with each button.
+  - "Read More" on each service opens its care post (`/leistungen/<slug>`, edited in `/admin/care`). Figma has no design for these pages, so they use the news post layout (photo, title, intro, text, "Other Posts" box, two more services, the services banner) without author and date. Screen readers hear the service name with each button. The home page service tiles link to the same posts.
   - "Discover your care rights" links to `/care-taker-rights` and `/care-receiver-rights` (German `/rechte-pflegepersonen`, `/rechte-pflegebeduerftige`), the Figma "care taker post" / "care receiver post" pages.
   - Figma tablet frame: the "I am a Care Receiver" card has no button and a tiny icon (looks collapsed by accident). Built like the "Care Taker" card beside it, so that section is 64px taller than the frame.
   - Figma tablet and mobile: only the first two service cards use the mobile type sizes (20px titles, 18px text); the other four (hidden in the scroll box) still have desktop sizes. The mobile sizes are used for all six.
@@ -222,7 +225,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - Author ("John Doe") and date (22 September 2025) are Figma placeholders. Dates are stored as `2025-09-22` and written per language ("September 22, 2025" / "22. September 2025"); Figma shows the English format on the German page too.
   - Fixes to Figma text: leading space in " Caregiver Support Initiative Introduced" removed; missing full stop added to the "Support for Family Caregivers" summary; German post text: "eines Wochenend-Tagespflegeprogramm" fixed to "…programms".
   - Post page "Read More" shows the two newest other posts (Figma shows the first two posts, including the one being read).
-  - "Other Posts" box: the 4 newest posts, the two rights pages and the six services (linked to their card on the Services page). The German service labels are the box's own from Figma ("Häusliche Pflege", "Vorsorgepflege" …), which differ from the Services page titles; one of the two should change.
+  - "Other Posts" box: the 4 newest posts, the two rights pages and the six care service posts, under their titles from `/admin/care` (Figma's box had its own German labels, "Häusliche Pflege", "Vorsorgepflege" …, that differed from the Services page).
   - The Figma tablet and mobile post frames have no consultation banner (desktop has one), so it's hidden below 1200px. Remove the `.banner { display: none }` rule in the post page CSS to show it everywhere.
   - Vertical post cards: the title box is a fixed two-line height in Figma, kept (`min-height`) so cards side by side line up; the fixed four-line summary box isn't (longer summaries would be cut off).
   - The post page opts out of the dev-only instant-navigation check (`export const instant = false`): every post is prerendered, so there is nothing to stream.
@@ -296,6 +299,6 @@ Missing designs:
 - [x] Careers and job post (DE/EN, desktop / tablet / mobile; form not connected)
 - [x] Care rights posts (DE/EN, desktop / tablet / mobile)
 - [x] SEO basics (metadata, hreflang, sitemap, robots, structured data; domain to be set)
-- [x] `/admin` for news posts and jobs (add, delete; login to be changed; needs a host with a lasting disk)
+- [x] `/admin` for news posts and jobs (add, delete) and the six care service posts (edit); login to be changed; needs a host with a lasting disk
 - [ ] Legal pages (need content)
 - [ ] Cookie banner, analytics (if any), forms backend, search

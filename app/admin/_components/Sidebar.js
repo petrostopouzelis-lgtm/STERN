@@ -6,7 +6,7 @@ import Icon from "./Icon";
 import LangSwitch from "./LangSwitch";
 import NavLinks from "./NavLinks";
 
-/* The tinted frame's left side: product mark and scope, the three areas, the
+/* The tinted frame's left side: product mark and scope, the four areas, the
    website, and at the foot the language, the account and log out. */
 export default function Sidebar({ lang, t }) {
   return (
@@ -25,6 +25,7 @@ export default function Sidebar({ lang, t }) {
             { href: "/admin", label: t.nav.overview, icon: "overview", exact: true },
             { href: "/admin/news", label: t.nav.news, icon: "news" },
             { href: "/admin/careers", label: t.nav.jobs, icon: "jobs" },
+            { href: "/admin/care", label: t.nav.care, icon: "care" },
           ]}
         />
         <a href="/" target="_blank" rel="noreferrer" className="ad-nav-link ad-nav-link--quiet">

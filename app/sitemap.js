@@ -2,6 +2,7 @@ import { href } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/seo";
 import { getPostSlugs } from "@/content/news";
 import { getJobSlugs } from "@/content/careers";
+import { CARE_POSTS } from "@/content/care-posts";
 
 /*
  * /sitemap.xml: every public page in German and English, each with its other
@@ -39,5 +40,6 @@ export default async function sitemap() {
     ...PAGES.flatMap((route) => entry(route, "", { priority: route === "home" ? 1 : 0.8 })),
     ...posts.flatMap((post) => entry("news", post.slug, { lastModified: post.date, priority: 0.6 })),
     ...jobs.flatMap((job) => entry("careers", job.slug, { lastModified: job.date, priority: 0.6 })),
+    ...CARE_POSTS.flatMap((post) => entry("services", post.slug, { priority: 0.7 })),
   ];
 }

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { getServicesContent } from "@/content/services";
+import { getCarePosts } from "@/content/care-posts";
 import Hero from "@/components/Hero/Hero";
 import Logo from "@/components/Logo/Logo";
 import Panel from "@/components/Panel/Panel";
@@ -12,16 +13,6 @@ import styles from "./page.module.css";
 
 /* Services page (Figma "STERN Services Page - Standard PC"). Text: content/services.js */
 
-/* Figma order; the icon side alternates (left, right, left …) */
-const SERVICES = [
-  { key: "treatmentCare", icon: "treatment-care" },
-  { key: "basicCare", icon: "basic-care" },
-  { key: "homeCare", icon: "home-care" },
-  { key: "domesticHelp", icon: "domestic-help" },
-  { key: "preventativeCare", icon: "preventative-care" },
-  { key: "additionalServices", icon: "additional-services" },
-];
-
 export async function generateMetadata({ params }) {
   const { lang } = await params;
   const t = getServicesContent(lang);
@@ -31,14 +22,16 @@ export async function generateMetadata({ params }) {
 export default async function ServicesPage({ params }) {
   const { lang } = await params;
   const t = getServicesContent(lang);
-  /* No service detail pages in Figma yet: "Read More" goes to Contact (see README) */
-  const readMore = href("contact", lang);
+  /* the six care service posts (edited in /admin), in Figma order */
+  const posts = await getCarePosts(lang);
 
   return (
     <>
       <Hero variant="page" image="/images/services/hero.png" title={[t.hero.title]} text={t.hero.text} className={styles.hero} />
 
-      {/* How we care: the six services in a fixed-height scroll box, as in Figma */}
+      {/* How we care: the six services in a fixed-height scroll box, as in Figma.
+          Each card shows its post's title and summary and links to the post;
+          the icon side alternates (left, right, left …). */}
       <section className={`container ${styles.howWeCare}`} aria-labelledby="services-how">
         <div className={styles.head}>
           <Logo variant="monogram" width={54} alt="" />
@@ -50,15 +43,15 @@ export default async function ServicesPage({ params }) {
         {/* Scrollable, so it must be reachable with the keyboard (tabIndex) and named (region) */}
         <div className={styles.scrollBox} tabIndex={0} role="region" aria-labelledby="services-how">
           <ul className={styles.cards}>
-            {SERVICES.map((service, i) => (
-              <li key={service.key}>
+            {posts.map((post, i) => (
+              <li key={post.slug}>
                 <ServiceCard
-                  id={`service-${service.icon}`}
-                  icon={service.icon}
-                  title={t.howWeCare.items[service.key].title}
-                  text={t.howWeCare.items[service.key].text}
+                  id={`service-${post.icon}`}
+                  icon={post.icon}
+                  title={post.title}
+                  text={post.excerpt}
                   buttonLabel={t.howWeCare.button}
-                  href={readMore}
+                  href={href("services", lang, post.slug)}
                   iconSide={i % 2 ? "end" : "start"}
                 />
               </li>

@@ -6,9 +6,11 @@ import Icon from "./Icon";
 
 /**
  * What still stands between the site and its launch, worked out from the real
- * state: mockups left, the default login, the site address, own content.
+ * state: mockups left, own content, the care services still showing the
+ * design text, the default login, the site address.
+ *   care: { open, total } care service posts still placeholders, and all
  */
-export default function LaunchCheck({ t, mocks, defaultLogin, siteUrl, ownPosts }) {
+export default function LaunchCheck({ t, mocks, defaultLogin, siteUrl, ownPosts, care }) {
   const tl = t.launch;
   const steps = [
     {
@@ -41,6 +43,18 @@ export default function LaunchCheck({ t, mocks, defaultLogin, siteUrl, ownPosts 
           {tl.contentAction}
         </Link>
       ),
+    },
+    {
+      id: "care",
+      done: care.open === 0,
+      title: tl.careTitle,
+      text: care.open ? fill(tl.careOpen, { n: care.open, total: care.total }) : fill(tl.careDone, care),
+      action: care.open ? (
+        <Link href="/admin/care" className="ad-button ad-button--secondary ad-button--small">
+          <Icon name="edit" size={16} />
+          {tl.careAction}
+        </Link>
+      ) : null,
     },
     { id: "login", done: !defaultLogin, title: tl.loginTitle, text: defaultLogin ? tl.loginOpen : tl.loginDone },
     { id: "domain", done: Boolean(siteUrl), title: tl.domainTitle, text: siteUrl ? fill(tl.domainDone, { url: siteUrl }) : tl.domainOpen },

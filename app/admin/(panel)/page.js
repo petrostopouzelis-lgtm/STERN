@@ -2,6 +2,7 @@ import Link from "next/link";
 import { usingDefaultLogin } from "@/lib/admin-auth";
 import { href } from "@/lib/routes";
 import { getCollection } from "@/lib/store";
+import { getCareEntries } from "@/content/care-posts";
 import { fill } from "../_lib/dictionary";
 import { getAdminText } from "../_lib/lang";
 import { toRows } from "../_lib/rows";
@@ -21,9 +22,16 @@ export async function generateMetadata() {
 const OVERVIEW_ROWS = 5;
 
 /* /admin. Question: is the site ready to launch, and what is on it?
-   Main column: the newest news posts and the jobs; rail: the launch check. */
+   Main column: the newest news posts and the jobs; rail: the launch check
+   (which also counts the care service posts still showing the design text). */
 export default async function AdminOverview({ searchParams }) {
-  const [{ lang, t }, params, news, jobs] = await Promise.all([getAdminText(), searchParams, getCollection("news"), getCollection("jobs")]);
+  const [{ lang, t }, params, news, jobs, care] = await Promise.all([
+    getAdminText(),
+    searchParams,
+    getCollection("news"),
+    getCollection("jobs"),
+    getCareEntries(),
+  ]);
   const mocks = [...news, ...jobs].filter((item) => item.mock);
   const sub =
     mocks.length > 1
@@ -85,6 +93,7 @@ export default async function AdminOverview({ searchParams }) {
           defaultLogin={usingDefaultLogin}
           siteUrl={process.env.NEXT_PUBLIC_SITE_URL || ""}
           ownPosts={news.filter((item) => !item.mock).length}
+          care={{ open: care.filter((item) => item.mock).length, total: care.length }}
         />
       </div>
     </>

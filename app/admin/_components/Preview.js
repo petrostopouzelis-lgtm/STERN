@@ -8,6 +8,7 @@ import Icon from "./Icon";
 const PATHS = {
   news: { de: "aktuelles", en: "en/news" },
   jobs: { de: "karriere", en: "en/careers" },
+  care: { de: "leistungen", en: "en/services" },
 };
 
 const longDate = (iso, lang) => {

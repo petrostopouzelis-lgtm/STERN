@@ -6,7 +6,8 @@ import { revalidatePath, updateTag } from "next/cache";
 import { brands, defaultBrandId } from "@/config/brands";
 import { checkLogin, endSession, requireAdmin, startSession } from "@/lib/admin-auth";
 import { slugify } from "@/lib/slug";
-import { addItem, hasItem, removeItem, removeMockups, saveUpload } from "@/lib/store";
+import { addItem, getItem, hasItem, removeItem, removeMockups, replaceItem, saveUpload } from "@/lib/store";
+import { CARE_POSTS, seedCarePosts } from "@/content/care-posts";
 import { ADMIN_LANGS } from "./_lib/dictionary";
 
 /* Server Actions for /admin. Every action except login and the language switch
@@ -62,7 +63,7 @@ export async function deleteItem(formData) {
   redirect(`${back}?deleted=${encodeURIComponent(String(formData.get("title") ?? "").slice(0, 120))}`);
 }
 
-/** Every Figma mockup, news and jobs. */
+/** Every Figma mockup, news and jobs (the six care posts are fixed: edited, never deleted). */
 export async function deleteMockups(formData) {
   await requireAdmin();
   const removed = (await removeMockups("news")) + (await removeMockups("jobs"));
@@ -94,6 +95,18 @@ function readCommon(formData) {
   return { values: { slug, date, author: text(formData, "author"), image }, errors };
 }
 
+/* one language of a news or care post: title, excerpt, optional lead and body */
+function postLanguage(formData, l) {
+  const lead = text(formData, `${l}_lead`);
+  const body = paragraphs(text(formData, `${l}_body`)).join("\n\n");
+  return {
+    title: text(formData, `${l}_title`),
+    excerpt: text(formData, `${l}_excerpt`),
+    ...(lead ? { lead } : {}),
+    ...(body ? { body } : {}),
+  };
+}
+
 function required(formData, names, errors) {
   for (const name of names) if (!text(formData, name)) errors[name] = "required";
 }
@@ -119,24 +132,13 @@ export async function createNews(previous, formData) {
   required(formData, ["de_title", "de_excerpt", "en_title", "en_excerpt"], errors);
   if (Object.keys(errors).length) return { errors };
 
-  const language = (l) => {
-    const lead = text(formData, `${l}_lead`);
-    const body = paragraphs(text(formData, `${l}_body`)).join("\n\n");
-    return {
-      title: text(formData, `${l}_title`),
-      excerpt: text(formData, `${l}_excerpt`),
-      ...(lead ? { lead } : {}),
-      ...(body ? { body } : {}),
-    };
-  };
-
   return save("news", values.slug, values.image, (image) => ({
     slug: values.slug,
     image,
     author: values.author,
     date: values.date,
-    de: language("de"),
-    en: language("en"),
+    de: postLanguage(formData, "de"),
+    en: postLanguage(formData, "en"),
   }));
 }
 
@@ -186,4 +188,29 @@ export async function createJob(previous, formData) {
     de: language("de"),
     en: language("en"),
   }));
+}
+
+/**
+ * Saves one of the six care service posts. They are fixed (CARE_POSTS): the
+ * address stays, only the image and the text change. Without a new image the
+ * current one stays. Form: slug, image (optional), de_/en_ title, excerpt, lead, body
+ */
+export async function updateCare(previous, formData) {
+  await requireAdmin();
+  const slug = text(formData, "slug");
+  if (!CARE_POSTS.some((post) => post.slug === slug)) redirect("/admin/care");
+
+  const errors = {};
+  required(formData, ["de_title", "de_excerpt", "en_title", "en_excerpt"], errors);
+  const upload = formData.get("image");
+  const hasUpload = upload && typeof upload !== "string" && upload.size > 0;
+  if (hasUpload && upload.size > MAX_IMAGE) errors.image = "imageSize";
+  else if (hasUpload && !IMAGE_TYPES.includes(upload.type)) errors.image = "imageType";
+  if (Object.keys(errors).length) return { errors };
+
+  const current = (await getItem("care", slug)) || seedCarePosts.find((post) => post.slug === slug);
+  const image = hasUpload ? await saveUpload(upload, slug) : current.image;
+  await replaceItem("care", slug, { slug, image, de: postLanguage(formData, "de"), en: postLanguage(formData, "en") });
+  publish("care");
+  redirect(`/admin/care?saved=${encodeURIComponent(slug)}`);
 }

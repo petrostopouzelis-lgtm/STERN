@@ -18,6 +18,7 @@ import styles from "./page.module.css";
 
 /* Home page (Figma "STERN Landing Page - Standard PC"). Text: content/home.js */
 
+/* icon = the slug of the service's post (content/care-posts.js) */
 const SERVICE_TILES = [
   { key: "treatmentCare", icon: "treatment-care" },
   { key: "basicCare", icon: "basic-care" },
@@ -138,7 +139,7 @@ export default async function HomePage({ params }) {
             {SERVICE_TILES.map((tile) => (
               <li key={tile.key}>
                 <ServiceTile
-                  href={href("services", lang)}
+                  href={href("services", lang, tile.icon)}
                   icon={tile.icon}
                   label={t.services.tiles[tile.key]}
                   className={styles.tile}

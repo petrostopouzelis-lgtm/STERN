@@ -20,8 +20,11 @@ const size = (bytes) => (bytes > 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(
  * Drop zone for the post image: drag a file in or choose one; then the photo
  * in the 3:2 frame of the site's cards, its name and size, replace or remove.
  * The real <input type="file"> stays in the form, so the file is sent with it.
+ *   current: { url, label } the image already online (care posts). Shown until
+ *            a new file is chosen; removing the new file brings it back.
+ *   rules:   the hint under the field, if not the default one
  */
-export default function ImageDrop({ inputRef, image, onChange, error, t }) {
+export default function ImageDrop({ inputRef, image, onChange, error, t, current, rules }) {
   const [over, setOver] = useState(false);
 
   const take = (files) => {
@@ -45,7 +48,7 @@ export default function ImageDrop({ inputRef, image, onChange, error, t }) {
         <label htmlFor="image">{t.form.image}</label>
       </div>
       <div
-        className={`ad-drop ${over ? "is-over" : ""} ${image ? "has-image" : ""} ${error ? "is-invalid" : ""}`}
+        className={`ad-drop ${over ? "is-over" : ""} ${image || current ? "has-image" : ""} ${error ? "is-invalid" : ""}`}
         onDragOver={(event) => {
           event.preventDefault();
           setOver(true);
@@ -88,6 +91,21 @@ export default function ImageDrop({ inputRef, image, onChange, error, t }) {
               </span>
             </div>
           </>
+        ) : current ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element -- the image already online, in the admin's frame */}
+            <img src={current.url} alt="" className="ad-drop-photo" />
+            <div className="ad-drop-bar">
+              <span className="ad-drop-file">
+                <span className="ad-drop-name">{current.label}</span>
+              </span>
+              <span className="ad-drop-actions">
+                <button type="button" className="ad-button ad-button--secondary ad-button--small" onClick={() => inputRef.current?.click()}>
+                  {t.form.imageReplace}
+                </button>
+              </span>
+            </div>
+          </>
         ) : (
           <label htmlFor="image" className="ad-drop-empty">
             <span className="ad-drop-icon" aria-hidden="true">
@@ -98,7 +116,7 @@ export default function ImageDrop({ inputRef, image, onChange, error, t }) {
         )}
       </div>
       <p id="image-rules" className="ad-hint">
-        {t.form.imageRules}
+        {rules || t.form.imageRules}
       </p>
       {error && (
         <p id="image-error" className="ad-error">
