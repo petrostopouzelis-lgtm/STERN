@@ -29,17 +29,9 @@
   line-height: var(--line-height-heading);
 }
 
-/* Figma "Frame 155": fixed-height box that scrolls vertically */
+/* Figma "Frame 155": fixed-height box that scrolls vertically (components/ScrollArea) */
 .scrollBox {
   height: 460px;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-.scrollBox:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 4px;
 }
 
 .cards {

@@ -6,6 +6,7 @@ import Divider from "@/components/Divider/Divider";
 import Icon from "@/components/Icon/Icon";
 import Logo from "@/components/Logo/Logo";
 import Panel from "@/components/Panel/Panel";
+import ScrollArea from "@/components/ScrollArea/ScrollArea";
 import ConsultationBanner from "@/components/ConsultationBanner/ConsultationBanner";
 import styles from "./page.module.css";
 
@@ -111,8 +112,7 @@ export default async function MissionPage({ params }) {
         <h2 id="mission-support" lang={t.support.titleLang || undefined} className={`title-secondary ${styles.centered}`}>
           {t.support.title}
         </h2>
-        {/* Scrollable, so it must be reachable with the keyboard (tabIndex) and named (region) */}
-        <div className={styles.scrollBox} tabIndex={0} role="region" aria-labelledby="mission-support">
+        <ScrollArea className={styles.scrollBox} labelledBy="mission-support">
           <ul className={styles.values}>
             {t.support.items.map((item, i) => {
               const last = i === t.support.items.length - 1;
@@ -134,7 +134,7 @@ export default async function MissionPage({ params }) {
           <div className={styles.finalRule}>
             <Divider solid />
           </div>
-        </div>
+        </ScrollArea>
       </section>
 
       {/* Overview of the care services */}

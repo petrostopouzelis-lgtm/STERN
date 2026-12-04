@@ -1,0 +1,71 @@
+/* Registered so the fades can transition in and out smoothly */
+@property --scroll-fade-before {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-fade-after {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* The focus ring sits on the frame: the box's mask would cut it off */
+.frame {
+  border-radius: 2px;
+}
+
+.frame:has(> .box:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.box {
+  --scroll-fade: 56px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  outline: none;
+  scrollbar-width: none; /* Firefox */
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0,
+    #000 var(--scroll-fade-before),
+    #000 calc(100% - var(--scroll-fade-after)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(180deg, transparent 0, #000 var(--scroll-fade-before), #000 calc(100% - var(--scroll-fade-after)), transparent 100%);
+  transition:
+    --scroll-fade-before var(--duration-slow) var(--ease-standard),
+    --scroll-fade-after var(--duration-slow) var(--ease-standard);
+}
+
+.box::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
+
+.box[data-before] {
+  --scroll-fade-before: var(--scroll-fade);
+}
+
+.box[data-after] {
+  --scroll-fade-after: var(--scroll-fade);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* keyboard scrolling (arrows, Page Down) glides too */
+  .box {
+    scroll-behavior: smooth;
+  }
+}
+
+/* accessibility menu "Animations" off */
+:global(:root[data-motion="off"]) .box {
+  scroll-behavior: auto;
+}
+
+@media (max-width: 767px) {
+  .box {
+    --scroll-fade: 40px;
+  }
+}

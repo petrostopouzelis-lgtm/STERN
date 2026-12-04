@@ -6,6 +6,7 @@ import { getCarePosts } from "@/content/care-posts";
 import Hero from "@/components/Hero/Hero";
 import Logo from "@/components/Logo/Logo";
 import Panel from "@/components/Panel/Panel";
+import ScrollArea from "@/components/ScrollArea/ScrollArea";
 import ServiceCard from "@/components/ServiceCard/ServiceCard";
 import CareRightsCard from "@/components/CareRightsCard/CareRightsCard";
 import ConsultationBanner from "@/components/ConsultationBanner/ConsultationBanner";
@@ -40,8 +41,7 @@ export default async function ServicesPage({ params }) {
           </h2>
           <p className={styles.lead}>{t.howWeCare.lead}</p>
         </div>
-        {/* Scrollable, so it must be reachable with the keyboard (tabIndex) and named (region) */}
-        <div className={styles.scrollBox} tabIndex={0} role="region" aria-labelledby="services-how">
+        <ScrollArea className={styles.scrollBox} labelledBy="services-how">
           <ul className={styles.cards}>
             {posts.map((post, i) => (
               <li key={post.slug}>
@@ -57,7 +57,7 @@ export default async function ServicesPage({ params }) {
               </li>
             ))}
           </ul>
-        </div>
+        </ScrollArea>
       </section>
 
       {/* Consultation and care rights */}

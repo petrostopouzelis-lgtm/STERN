@@ -184,17 +184,9 @@
   padding-block: var(--space-2xl);
 }
 
-/* Figma "Frame 117": fixed-height box that scrolls vertically */
+/* Figma "Frame 117": fixed-height box that scrolls vertically (components/ScrollArea) */
 .scrollBox {
   height: 327px;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-.scrollBox:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 4px;
 }
 
 .values {
