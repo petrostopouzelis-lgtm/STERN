@@ -70,11 +70,8 @@ export default async function AboutPage({ params }) {
         </div>
       </section>
 
-      {/* Mission & promise, values (hands photo in the background) */}
+      {/* Mission & promise, hands photo, values */}
       <section className={styles.promise}>
-        <div className={styles.promisePhoto} aria-hidden="true">
-          <Image src="/images/about/hands.webp" alt="" fill sizes="100vw" className={styles.promiseImage} />
-        </div>
         <div className={`container ${styles.promiseBlock}`}>
           <h2 className="title-secondary">{t.promise.title}</h2>
           <ul className={styles.pointerList}>
@@ -84,6 +81,9 @@ export default async function AboutPage({ params }) {
               </li>
             ))}
           </ul>
+        </div>
+        <div className={styles.promisePhoto} aria-hidden="true">
+          <Image src="/images/about/hands-long.webp" alt="" width={4200} height={486} sizes="(max-width: 767px) 1500px, 3200px" className={styles.promiseImage} />
         </div>
         <div className={`container ${styles.valuesBlock}`}>
           <h2 className="title-secondary">{t.values.title}</h2>

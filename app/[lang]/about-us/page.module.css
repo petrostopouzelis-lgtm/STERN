@@ -91,30 +91,43 @@
 
 /* ---------- mission & promise, values ---------- */
 
-/* Figma "Frame 11": grey band, hands photo multiplied on top, anchored at the bottom */
+/* Figma "Frame 11": grey band, the two hands multiplied between the mission and the values */
 .promise {
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  gap: 131px;
   padding-block: var(--space-xl);
   background: var(--color-surface-muted);
 }
 
-/* Figma crops the photo into a full-width strip centred at 57.5% of the band's height
-   (66.5% tablet, 60.3% mobile), 1280 x 354 (834 x 202, 375 x 101). The photo in Figma
-   is squashed; hands.webp is the undistorted original, cropped to the strip. */
+/* The hands sit in the page flow between the two text blocks, so they stay in the
+   gap at every width. The strip's height sets the size of the hands (never
+   distorted); hands-long.webp has lengthened forearms, so the arms reach both
+   edges of the window. The meeting point of the fingertips (51.2% of the image)
+   is placed at --hands-x (a length resolved against the strip width). Desktop: the right hand rises beside the end of the list
+   and the values heading tucks in under the right arm. */
 .promisePhoto {
-  position: absolute;
+  --hands-h: clamp(150px, calc(10vw + 130px), 420px);
+  /* just right of the end of the list (container left edge + 774px list + 30px) */
+  --hands-x: calc((100% - min(100% - 2 * var(--page-margin), var(--container-max))) / 2 + 804px);
+  position: relative;
   z-index: -1;
-  left: 0;
-  right: 0;
-  top: 57.5%;
-  aspect-ratio: 1280 / 354;
-  transform: translateY(-50%);
+  height: var(--hands-h);
+  margin-block: calc(var(--hands-h) * -0.25) calc(var(--hands-h) * -0.28);
+  overflow: hidden;
   mix-blend-mode: multiply;
   opacity: 0.98;
+}
+
+.promiseImage {
+  position: absolute;
+  top: 0;
+  /* 4200 x 486 image: width = height * 8.642, meeting point at 51.2% of that */
+  left: min(0px, calc(var(--hands-x) - var(--hands-h) * 4.4247));
+  width: auto;
+  max-width: none;
+  height: 100%;
 }
 
 .promiseBlock {
@@ -204,11 +217,6 @@
 }
 
 .howImage {
-  object-fit: cover;
-}
-
-/* the photo keeps its proportions: the strip crops the ends of the arms */
-.promiseImage {
   object-fit: cover;
 }
 
@@ -431,13 +439,10 @@
     font-weight: 400;
   }
 
-  .promise {
-    gap: 155px;
-  }
-
+  /* text runs the full width here: the hands start below the list */
   .promisePhoto {
-    top: 66.5%;
-    aspect-ratio: 834 / 202;
+    --hands-x: 55%;
+    margin-block: var(--space-m) calc(var(--hands-h) * -0.3);
   }
 
   /* Figma tablet: photo fitted inside the whole panel, not mirrored */
@@ -516,13 +521,13 @@
   }
 
   .promise {
-    gap: 66px;
     padding-block: var(--space-l);
   }
 
   .promisePhoto {
-    top: 60.3%;
-    aspect-ratio: 375 / 101;
+    --hands-x: 50%;
+    /* the hands fill the width here, so the heading stays below them */
+    margin-block: var(--space-s) calc(var(--hands-h) * -0.08);
   }
 
   /* Figma mobile: photo fills the panel */
