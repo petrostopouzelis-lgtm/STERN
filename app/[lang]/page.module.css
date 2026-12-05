@@ -151,6 +151,9 @@
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 10rem));
   justify-content: space-between;
+  /* every row as tall as the tallest tile: a label that needs an extra line
+     (Behandlungspflege on a phone) doesn't make its card bigger than the rest */
+  grid-auto-rows: 1fr;
   gap: var(--space-s);
   margin: 0;
   padding: 0;
