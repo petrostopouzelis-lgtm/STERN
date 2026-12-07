@@ -20,9 +20,10 @@
   flex: none;
 }
 
-/* sized by Logo (each company's logo fitted into Frankfurt's 213px slot) */
+/* Sized by Logo: each company's logo fitted into Frankfurt's 213px slot (Figma).
+   The width comes from the img's width attribute; width: auto would draw the
+   image at the size of the downloaded file (256px) instead. */
 .logoFull {
-  width: auto;
   height: auto;
 }
 
