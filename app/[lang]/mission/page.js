@@ -109,7 +109,7 @@ export default async function MissionPage({ params }) {
 
       {/* Support for a self-determined life: list in a scroll box, as in Figma */}
       <section className={`container ${styles.support}`} aria-labelledby="mission-support">
-        <h2 id="mission-support" lang={t.support.titleLang || undefined} className={`title-secondary ${styles.centered}`}>
+        <h2 id="mission-support" className={`title-secondary ${styles.centered}`}>
           {t.support.title}
         </h2>
         <ScrollArea className={styles.scrollBox} labelledBy="mission-support">

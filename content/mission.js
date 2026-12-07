@@ -37,9 +37,8 @@ const mission = {
       ],
     },
     support: {
-      // Figma: this title is English on the German page too (no translation yet)
-      title: "We offer you support for a self-determined life in old age",
-      titleLang: "en",
+      // Figma has this title in English on the German page too: translated here
+      title: "Wir bieten Ihnen Unterstützung für ein selbstbestimmtes Leben im Alter",
       items: [
         { title: "Unser Leitbild", text: "„Jeder neue Tag ist ein Versprechen, dass alles möglich ist“ WK Hetkamp" },
         { title: "Ihr Wohlbefinden liegt uns sehr am Herzen", text: "Unser gesamtes Team verfolgt einen hohen Pflegestandard, denn neben Fürsorge und Herzlichkeit ist uns die professionelle Durchführung aller notwendigen Pflegemaßnahmen ein besonderes Anliegen." },
@@ -107,7 +106,6 @@ const mission = {
     },
     support: {
       title: "We offer you support for a self-determined life in old age",
-      titleLang: null,
       items: [
         { title: "Our mission statement", text: "“Every new day is a promise that everything is possible” WK Hetkamp" },
         { title: "Your well-being is very important to us", text: "Our entire team pursues a high standard of care, because in addition to caring and cordiality, the professional execution of all necessary care measures is particularly important to us." },

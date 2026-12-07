@@ -282,7 +282,7 @@ Placeholder content still in Figma:
 - Contact email `info@medicare-frankfurt.de` and a Gmail address on the contact page: please confirm the real address.
 - Home (English): the divider between the two partner logos uses the Rodgau logo where the German page has the STERN logo. The STERN logo is used in both.
 - Home (German): "Zusätzliche Leistungenv" typo (fixed in the build).
-- Mission: the list title "We offer you support for a self-determined life in old age" is English on the German page (shown in English, marked `lang="en"`). The list names the "Medicare Group"; please confirm.
+- Mission: the list title "We offer you support for a self-determined life in old age" is English on the German page in Figma; the site shows our translation "Wir bieten Ihnen Unterstützung für ein selbstbestimmtes Leben im Alter" (please confirm). The list names the "Medicare Group"; please confirm.
 - "Wiesbaden" in one location text (home) and on the Mission page, "John Doe" as post author, © 2024 (English) vs © 2026 (German) in the footer.
 - Red dashed borders around team photos (look like a designer's note).
 
