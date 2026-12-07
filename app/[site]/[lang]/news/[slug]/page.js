@@ -1,3 +1,5 @@
+import { brandText } from "@/config/brands";
+import { getBrand } from "@/lib/brand";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { href } from "@/lib/routes";
@@ -39,7 +41,7 @@ export default async function NewsPostPage({ params }) {
   const post = await getPost(slug, lang);
   if (!post) notFound();
 
-  const t = getNewsContent(lang);
+  const t = brandText(getNewsContent(lang), await getBrand());
   const s = getSidebarContent(lang);
   const all = await getPosts(lang);
   const others = all.filter((p) => p.slug !== slug);

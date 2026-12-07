@@ -37,6 +37,7 @@ export const brands = {
     id: "frankfurt",
     town: "Frankfurt am Main",
     shortName: "STERN", // browser tab: "Kontakt | STERN"
+    nameInText: "STERN", // page text: "Updates von STERN" (content/*.js, {company})
     companyName: "Ambulante Alten- und Krankenpflege Stern GmbH",
     companyNameEn: "Outpatient geriatric and nursing care Stern GmbH", // footer of the English pages, as in Figma
     siteUrl: siteUrl(process.env.NEXT_PUBLIC_SITE_URL),
@@ -63,6 +64,7 @@ export const brands = {
     id: "offenbach",
     town: "Offenbach am Main",
     shortName: "Offenbach", // browser tab; the town until the company has a short name
+    nameInText: "Ambulante Kranken- und Altenpflege am Main GmbH", // page text ({company}); TODO a shorter name
     companyName: "Ambulante Kranken- und Altenpflege am Main GmbH", // as written in the logo; TODO confirm
     siteUrl: siteUrl(process.env.NEXT_PUBLIC_SITE_URL_OFFENBACH),
     contact: frankfurtContact, // TODO: Offenbach's own address, phone, email and emergency number
@@ -91,6 +93,7 @@ export const brands = {
     id: "rodgau",
     town: "Rodgau",
     shortName: "Rodgau", // browser tab; the town until the company has a short name
+    nameInText: "Ambulanter Pflegedienst Rodgau", // page text ({company}); TODO the real name
     companyName: "Ambulanter Pflegedienst Rodgau", // TODO: the company's real name (not in Figma)
     siteUrl: siteUrl(process.env.NEXT_PUBLIC_SITE_URL_RODGAU),
     contact: frankfurtContact, // TODO: Rodgau's own address, phone, email and emergency number
@@ -136,6 +139,32 @@ export function hasBrand(id) {
 /** The other two companies, for the links between the sites. */
 export function partnersOf(brand) {
   return brandIds.filter((id) => id !== brand.id).map((id) => brands[id]);
+}
+
+/* "Frankfurt am Main" -> "Frankfurt", as the page text names the towns */
+const townName = (brand) => brand.town.replace(/ am Main$/, "");
+
+/**
+ * Fills the company placeholders in page text (content/*.js) for one brand:
+ * {company} -> "STERN" / the company's name, {town} -> its town, {partner1} and
+ * {partner2} -> the other two towns. Takes a string, or an object or array of
+ * them (a page's whole text), and returns a copy.
+ */
+export function brandText(value, brand) {
+  if (typeof value === "string") {
+    if (!value.includes("{")) return value;
+    const [p1, p2] = partnersOf(brand);
+    return value
+      .replaceAll("{company}", brand.nameInText)
+      .replaceAll("{town}", townName(brand))
+      .replaceAll("{partner1}", townName(p1))
+      .replaceAll("{partner2}", townName(p2));
+  }
+  if (Array.isArray(value)) return value.map((v) => brandText(v, brand));
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, brandText(v, brand)]));
+  }
+  return value;
 }
 
 /** CSS custom properties for a brand, written onto <html>. */

@@ -1,3 +1,5 @@
+import { brandText } from "@/config/brands";
+import { getBrand } from "@/lib/brand";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { href } from "@/lib/routes";
@@ -40,10 +42,17 @@ export default async function CareerPostPage({ params }) {
   const job = await getJob(slug, lang);
   if (!job) notFound();
 
-  const t = getCareersContent(lang);
+  const brand = await getBrand();
+  const t = brandText(getCareersContent(lang), brand);
   const s = getSidebarContent(lang);
   const jobLinks = (await getJobs(lang)).map((j) => ({ label: j.title, href: href("careers", lang, j.slug) }));
-  const c = job.contact;
+  // the contact person is the job's; company and address are this site's company
+  const c = job.contact && {
+    ...job.contact,
+    company: (lang === "en" && brand.companyNameEn) || brand.companyName,
+    street: brand.contact.street,
+    city: brand.contact.city,
+  };
 
   const url = href("careers", lang, slug);
 

@@ -1,3 +1,5 @@
+import { brandText } from "@/config/brands";
+import { getBrand } from "@/lib/brand";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { getNewsContent, getPosts, formatDate } from "@/content/news";
@@ -9,13 +11,13 @@ import styles from "./page.module.css";
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  const t = getNewsContent(lang);
+  const t = brandText(getNewsContent(lang), await getBrand());
   return pageMetadata({ route: "news", lang, title: t.metaTitle, description: t.intro });
 }
 
 export default async function NewsPage({ params }) {
   const { lang } = await params;
-  const t = getNewsContent(lang);
+  const t = brandText(getNewsContent(lang), await getBrand());
   const posts = await getPosts(lang);
 
   return (

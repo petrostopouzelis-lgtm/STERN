@@ -1,3 +1,5 @@
+import { brandText } from "@/config/brands";
+import { getBrand } from "@/lib/brand";
 import { getCareContent } from "@/content/care";
 import { pageMetadata } from "@/lib/seo";
 import CareGuide from "@/components/CareGuide/CareGuide";
@@ -12,7 +14,7 @@ const IMAGES = {
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  const t = getCareContent("myself", lang);
+  const t = brandText(getCareContent("myself", lang), await getBrand());
   return pageMetadata({ route: "careForMyself", lang, title: t.metaTitle, description: t.intro.text, image: "/images/care/myself-intro.jpg" });
 }
 
@@ -20,7 +22,7 @@ export default async function CareForMyselfPage({ params }) {
   const { lang } = await params;
   return (
     <CareGuide
-      t={getCareContent("myself", lang)}
+      t={brandText(getCareContent("myself", lang), await getBrand())}
       lang={lang}
       id="myself"
       images={IMAGES}

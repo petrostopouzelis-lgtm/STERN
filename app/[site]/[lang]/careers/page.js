@@ -1,3 +1,5 @@
+import { brandText } from "@/config/brands";
+import { getBrand } from "@/lib/brand";
 import Image from "next/image";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
@@ -13,13 +15,13 @@ import styles from "./page.module.css";
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  const t = getCareersContent(lang);
+  const t = brandText(getCareersContent(lang), await getBrand());
   return pageMetadata({ route: "careers", lang, title: t.metaTitle, description: t.intro.text, image: "/images/careers/team.jpg" });
 }
 
 export default async function CareersPage({ params }) {
   const { lang } = await params;
-  const t = getCareersContent(lang);
+  const t = brandText(getCareersContent(lang), await getBrand());
   const jobs = await getJobs(lang);
 
   return (

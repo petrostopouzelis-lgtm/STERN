@@ -18,7 +18,7 @@ const pages = {
       eyebrow: "Karriere",
       // Figma (German page): the title repeats the eyebrow (English: "Grow with us"), see README
       title: "Karriere",
-      text: "Für andere Menschen zu sorgen ist eine der sinnvollsten Aufgaben überhaupt. Wir bei STERN glauben daran, dass Pflege würdevoll, persönlich und von Respekt geprägt sein sollte. Deshalb suchen wir Menschen, die nicht nur fachliches Können, sondern auch echte Empathie mitbringen.",
+      text: "Für andere Menschen zu sorgen ist eine der sinnvollsten Aufgaben überhaupt. Wir bei {company} glauben daran, dass Pflege würdevoll, persönlich und von Respekt geprägt sein sollte. Deshalb suchen wir Menschen, die nicht nur fachliches Können, sondern auch echte Empathie mitbringen.",
       button: "Unser Team kennenlernen",
     },
     openings: {
@@ -74,7 +74,7 @@ const pages = {
     intro: {
       eyebrow: "Careers",
       title: "Grow with us",
-      text: "Caring for others is one of the most meaningful things we can do. At STERN, we believe that care should be dignified, personal, and guided by respect. That’s why we look for people who bring not only skill but also empathy.",
+      text: "Caring for others is one of the most meaningful things we can do. At {company}, we believe that care should be dignified, personal, and guided by respect. That’s why we look for people who bring not only skill but also empathy.",
       button: "Meet our team",
     },
     openings: {

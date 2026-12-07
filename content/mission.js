@@ -13,7 +13,7 @@ const mission = {
     intro: {
       eyebrow: "Unsere Mission",
       title: "Pflege mit Würde, Vertrauen und Mitgefühl.",
-      text: "Bei STERN ist es unsere Mission, Menschen in jeder Phase der Pflege mit Respekt und Zuverlässigkeit zu unterstützen. Wir verbinden fachliche Kompetenz mit menschlicher Wärme – denn bei guter Pflege geht es nicht nur um medizinische Leistungen, sondern darum, Sicherheit, Vertrauen und Lebensqualität zu schaffen.",
+      text: "Bei {company} ist es unsere Mission, Menschen in jeder Phase der Pflege mit Respekt und Zuverlässigkeit zu unterstützen. Wir verbinden fachliche Kompetenz mit menschlicher Wärme – denn bei guter Pflege geht es nicht nur um medizinische Leistungen, sondern darum, Sicherheit, Vertrauen und Lebensqualität zu schaffen.",
       highlight: "Wir stehen Familien und Einzelpersonen mit Beratung, Verständnis und verlässlicher Pflege zur Seite – immer abgestimmt auf die persönlichen Bedürfnisse.",
     },
     reliable: {
@@ -81,7 +81,7 @@ const mission = {
     intro: {
       eyebrow: "Our Mission",
       title: "Care with dignity, trust, and compassion.",
-      text: "At STERN, our mission is to support people in every stage of care with respect and reliability. We combine professional expertise with human warmth—because good care is not only about medical services, but about creating safety, confidence, and quality of life.",
+      text: "At {company}, our mission is to support people in every stage of care with respect and reliability. We combine professional expertise with human warmth—because good care is not only about medical services, but about creating safety, confidence, and quality of life.",
       highlight: "We stand by families and individuals with guidance, understanding, and dependable care—always tailored to personal needs.",
     },
     reliable: {

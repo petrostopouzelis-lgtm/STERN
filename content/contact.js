@@ -33,13 +33,13 @@ const contact = {
     },
     cards: {
       careers: {
-        title: "Karriere bei STERN",
+        title: "Karriere bei {company}",
         text: "Werden Sie Teil eines herzlichen, gut koordinierten Teams, in dem Ihre Arbeit den Alltag von Menschen spürbar erleichtert.",
         button: "Stellenangebote ansehen",
       },
       locations: {
         title: "Unsere Standorte und Partner",
-        text: "STERN ist in Frankfurt aktiv, mit zuverlässigen Partnern in Offenbach und Rodgau. Erfahren Sie mehr über unser Einzugsgebiet und die Organisationen, mit denen wir zusammenarbeiten.",
+        text: "{company} ist in {town} aktiv, mit zuverlässigen Partnern in {partner1} und {partner2}. Erfahren Sie mehr über unser Einzugsgebiet und die Organisationen, mit denen wir zusammenarbeiten.",
         button: "Standorte und Partner ansehen",
         // No German mobile frame: the full label is used on phones too (see README)
         buttonShort: null,
@@ -73,13 +73,13 @@ const contact = {
     },
     cards: {
       careers: {
-        title: "Careers at STERN",
+        title: "Careers at {company}",
         text: "Join a kind, coordinated team where your work makes daily life easier for real people.",
         button: "View Careers",
       },
       locations: {
         title: "Our Locations and Partners",
-        text: "STERN operates in Frankfurt, with trusted partners in Offenbach and Rodgau. Explore where we operate and meet the organizations we collaborate with.",
+        text: "{company} operates in {town}, with trusted partners in {partner1} and {partner2}. Explore where we operate and meet the organizations we collaborate with.",
         button: "View Locations and Partners",
         // Figma mobile frame: shorter label on phones
         buttonShort: "View Locations",

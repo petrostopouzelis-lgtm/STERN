@@ -16,7 +16,7 @@ const care = {
         eyebrow: "Ressourcen",
         title: "Ich suche Pflege für mich selbst",
         // Figma: "das Heft des Handlens" (typo, fixed)
-        text: "Zu Hause zu leben sollte sich natürlich anfühlen – und nicht so, als würden Papierkram und neue Routinen Ihr Leben bestimmen. Die Rolle von STERN ist einfach: Ihnen genau die richtige Unterstützung zu bieten – präzise dort, wo sie einen Unterschied macht, während Sie selbst das Heft des Handelns in der Hand behalten. Wir konzentrieren uns auf die alltäglichen Momente, die einen Tag zu Ihrem Tag machen: Sicher aufstehen, sich frisch und wohl fühlen, gut essen, den Haushalt im Griff haben, Medikamente pünktlich einnehmen und jemanden an der Tür zu wissen, den Sie kennen und dem Sie vertrauen, wenn es an der Zeit ist.",
+        text: "Zu Hause zu leben sollte sich natürlich anfühlen – und nicht so, als würden Papierkram und neue Routinen Ihr Leben bestimmen. Die Rolle von {company} ist einfach: Ihnen genau die richtige Unterstützung zu bieten – präzise dort, wo sie einen Unterschied macht, während Sie selbst das Heft des Handelns in der Hand behalten. Wir konzentrieren uns auf die alltäglichen Momente, die einen Tag zu Ihrem Tag machen: Sicher aufstehen, sich frisch und wohl fühlen, gut essen, den Haushalt im Griff haben, Medikamente pünktlich einnehmen und jemanden an der Tür zu wissen, den Sie kennen und dem Sie vertrauen, wenn es an der Zeit ist.",
       },
       begin: {
         title: "Wie wir beginnen: Ruhig und gründlich",
@@ -86,7 +86,7 @@ const care = {
       intro: {
         eyebrow: "Resources",
         title: "I’m Looking for Care for Myself",
-        text: "Staying at home should feel natural, not like paperwork and new routines taking over your life. STERN’s role is simple: give you just the right help, exactly where it makes a difference, and keep you in the driver’s seat. We focus on the ordinary moments that make a day feel like your day. Getting up safely, feeling fresh and comfortable, eating well, keeping the house steady, taking medicine on time, and having someone you know and trust at the door when it’s time.",
+        text: "Staying at home should feel natural, not like paperwork and new routines taking over your life. {company}’s role is simple: give you just the right help, exactly where it makes a difference, and keep you in the driver’s seat. We focus on the ordinary moments that make a day feel like your day. Getting up safely, feeling fresh and comfortable, eating well, keeping the house steady, taking medicine on time, and having someone you know and trust at the door when it’s time.",
       },
       begin: {
         title: "How we begin: quietly and thoroughly",
@@ -160,7 +160,7 @@ care.lovedOne = {
       eyebrow: "Ressourcen",
       title: "Ich suche Pflege für einen Angehörigen",
       // Figma repeats this paragraph twice in one text box (shown once)
-      text: "Einen geliebten Menschen zu pflegen, ist eine sinnvolle Aufgabe – aber sie kann auch sehr belastend sein. Unsere Rolle bei STERN ist es, den Alltag zu entlasten, damit Ihre Beziehung wieder aufatmen kann. Wir kommen zu Ihrem Angehörigen nach Hause, helfen dort, wo es schwierig wird, und legen den Fokus auf das, was ihm oder ihr weiterhin Freude bereitet. Sie erhalten einen zuverlässigen Partner an Ihrer Seite; Ihr Angehöriger erfährt eine beständige, respektvolle Unterstützung. Niemand sollte diesen Weg alleine gehen müssen.",
+      text: "Einen geliebten Menschen zu pflegen, ist eine sinnvolle Aufgabe – aber sie kann auch sehr belastend sein. Unsere Rolle bei {company} ist es, den Alltag zu entlasten, damit Ihre Beziehung wieder aufatmen kann. Wir kommen zu Ihrem Angehörigen nach Hause, helfen dort, wo es schwierig wird, und legen den Fokus auf das, was ihm oder ihr weiterhin Freude bereitet. Sie erhalten einen zuverlässigen Partner an Ihrer Seite; Ihr Angehöriger erfährt eine beständige, respektvolle Unterstützung. Niemand sollte diesen Weg alleine gehen müssen.",
     },
     begin: {
       title: "Wie wir beginnen: Wir hören Ihnen beiden zu",
@@ -190,7 +190,7 @@ care.lovedOne = {
       eyebrow: "Resources",
       title: "I’m Looking for Care for a Loved One",
       // Figma: last sentence without a full stop (added)
-      text: "Caring for someone you love is meaningful—and it can be a lot. Our role at STERN is to steady the day so your relationship can breathe again. We come to your loved one’s home, help with what’s becoming difficult, and keep the focus on what still brings them joy. You get a reliable partner; they get consistent, respectful support. Nobody should have to navigate this alone.",
+      text: "Caring for someone you love is meaningful—and it can be a lot. Our role at {company} is to steady the day so your relationship can breathe again. We come to your loved one’s home, help with what’s becoming difficult, and keep the focus on what still brings them joy. You get a reliable partner; they get consistent, respectful support. Nobody should have to navigate this alone.",
     },
     begin: {
       title: "How we begin: listening to both of you",

@@ -1,3 +1,4 @@
+import { brandText } from "@/config/brands";
 import Image from "next/image";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
@@ -18,7 +19,7 @@ import styles from "./page.module.css";
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  const t = getContactContent(lang);
+  const t = brandText(getContactContent(lang), await getBrand());
   return pageMetadata({ route: "contact", lang, title: t.metaTitle, description: t.intro.text, image: "/images/contact/hero.png" });
 }
 
@@ -50,7 +51,7 @@ function LinkCard({ id, image, imageFit, title, text, button, buttonShort, butto
 
 export default async function ContactPage({ params }) {
   const { lang } = await params;
-  const t = getContactContent(lang);
+  const t = brandText(getContactContent(lang), await getBrand());
   const c = (await getBrand()).contact;
 
   return (

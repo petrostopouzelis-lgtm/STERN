@@ -1,3 +1,5 @@
+import { brandText } from "@/config/brands";
+import { getBrand } from "@/lib/brand";
 import Image from "next/image";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
@@ -22,13 +24,13 @@ const OVERVIEW = [
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  const t = getMissionContent(lang);
+  const t = brandText(getMissionContent(lang), await getBrand());
   return pageMetadata({ route: "mission", lang, title: t.metaTitle, description: t.intro.text, image: "/images/mission/hands.png" });
 }
 
 export default async function MissionPage({ params }) {
   const { lang } = await params;
-  const t = getMissionContent(lang);
+  const t = brandText(getMissionContent(lang), await getBrand());
 
   return (
     <>

@@ -17,7 +17,7 @@ const pages = {
     metaTitle: "Aktuelles",
     eyebrow: "Aktuelles",
     title: "Updates und Einblicke aus der Welt der Pflege",
-    intro: "Bleiben Sie mit den neuesten Nachrichten, Geschichten und Updates von STERN auf dem Laufenden. Von Veränderungen im Gesundheitswesen und der Pflege bis hin zu lokalen Gemeinschaftsveranstaltungen – unsere Nachrichtenseite hält Sie informiert und unterstützt Sie.",
+    intro: "Bleiben Sie mit den neuesten Nachrichten, Geschichten und Updates von {company} auf dem Laufenden. Von Veränderungen im Gesundheitswesen und der Pflege bis hin zu lokalen Gemeinschaftsveranstaltungen – unsere Nachrichtenseite hält Sie informiert und unterstützt Sie.",
     button: "Mehr erfahren",
     by: "Von",
     // shown while no post is published (not in Figma)
@@ -37,7 +37,7 @@ const pages = {
     metaTitle: "News",
     eyebrow: "News",
     title: "Updates and Insights from the World of Care",
-    intro: "Stay connected with the latest news, stories, and updates from STERN. From changes in healthcare and caregiving to local community events, our news page keeps you informed and supported.",
+    intro: "Stay connected with the latest news, stories, and updates from {company}. From changes in healthcare and caregiving to local community events, our news page keeps you informed and supported.",
     button: "Learn More",
     by: "By",
     empty: {

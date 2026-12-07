@@ -96,6 +96,11 @@ a darker primary for high contrast mode, and the logo files.
   on Offenbach, where it is the darker `color/primary offenbach/text` (#007080, 5.3:1 on the page background; the
   turquoise #00B1CC is 2.4:1). Fills, buttons and gradients keep the turquoise. The accents (red, blue, pale pink) and backgrounds are shared. Icons are CSS masks, so they follow the
   brand colour.
+- **Company name in page text:** texts in `content/*.js` write `{company}` where Figma has "STERN"; `brandText()` in
+  `config/brands.js` fills it with `nameInText` ("STERN" on Frankfurt, the company name on the other two), and
+  `{town}`, `{partner1}`, `{partner2}` with the towns (the Contact page's Locations card). Job posts take the company
+  and address in the contact box from the current site. News posts and care service texts come from the admin and
+  are shared by all three sites, so their "Stern" stays as written.
 - **Trying it locally:** <http://localhost:3000> is Frankfurt, <http://offenbach.localhost:3000> and
   <http://rodgau.localhost:3000> the other two (`*.localhost` works in every browser without setup).
 - **Going live:** add the real hostnames (with and without `www`) to `domains` and set `NEXT_PUBLIC_SITE_URL`,
