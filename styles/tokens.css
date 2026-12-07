@@ -14,8 +14,9 @@
   /* ---------- Colour: brand (fallbacks = Frankfurt) ---------- */
   --color-primary: var(--brand-primary, #2f6a57);            /* color/primary frankfurt/full */
   --color-primary-light: var(--brand-primary-light, #97f4d6); /* color/primary frankfurt/light */
-  /* Brand colour for text. Same as --color-primary except on Offenbach, whose
-     turquoise is too light for text (color/primary offenbach/text, #007080). */
+  /* Brand colour for text. Same as --color-primary except on Offenbach and Rodgau,
+     whose colours are too light for text (color/primary offenbach/text #007080,
+     color/primary rodgau/text #0b6fa0). */
   --color-primary-text: var(--brand-primary-text, var(--color-primary));
   --color-gradient-start: var(--brand-gradient-start, #2f6a57);
   --color-gradient-end: var(--brand-gradient-end, #5cd0ab);   /* gradient end used across Figma (not a named variable) */
@@ -41,7 +42,7 @@
      the domain: card titles on Locations */
   --color-partner-frankfurt: #2f6a57;
   --color-partner-offenbach: #007080; /* color/primary offenbach/text: the card title is text */
-  --color-partner-rodgau: #169ed8;
+  --color-partner-rodgau: #0b6fa0; /* color/primary rodgau/text: the card title is text */
 
   /* ---------- Colour: accents ---------- */
   --color-accent-pale: #eb9d9d;     /* color/accent/pale */

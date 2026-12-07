@@ -93,8 +93,9 @@ a darker primary for high contrast mode, and the logo files.
 - **Colours:** the layout writes the brand onto `<html>` as `--brand-primary`, `--brand-primary-light`,
   `--brand-gradient-start`, `--brand-gradient-end`, `--brand-primary-text` and `--brand-primary-contrast`; `styles/tokens.css`
   maps them onto the tokens. Text in the brand colour uses `--color-primary-text`: the same as `--color-primary`, except
-  on Offenbach, where it is the darker `color/primary offenbach/text` (#007080, 5.3:1 on the page background; the
-  turquoise #00B1CC is 2.4:1). Fills, buttons and gradients keep the turquoise. The accents (red, blue, pale pink) and backgrounds are shared. Icons are CSS masks, so they follow the
+  on Offenbach and Rodgau, where it is the darker `color/primary offenbach/text` (#007080, 5.3:1 on the page
+  background; the turquoise #00B1CC is 2.4:1) and `color/primary rodgau/text` (#0B6FA0, 5.1:1; the blue #169ED8 is
+  2.9:1). Fills, buttons and gradients keep the brand colours. The accents (red, blue, pale pink) and backgrounds are shared. Icons are CSS masks, so they follow the
   brand colour.
 - **Company name in page text:** texts in `content/*.js` write `{company}` where Figma has "STERN"; `brandText()` in
   `config/brands.js` fills it with `nameInText` ("STERN" on Frankfurt, the company name on the other two), and
@@ -246,7 +247,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
 - **Locations**
   - Map: the same `LocationsMap` as the home page, drawn 595px wide on desktop and tablet (536px on home), as in Figma. The Figma tablet map instance is broken (8px wide); built from how Figma renders it (full map, centred under the text).
   - Partner cards, buttons and map areas show the other two companies and link to their home pages (`siteUrl` in `config/brands.js`; the `*.localhost` sites until the addresses are set). The current company's map area links to Contact. On Offenbach and Rodgau a Frankfurt card appears ("Ich bin in Frankfurt", not in Figma, `content/locations.js`).
-  - Card titles use the partner colours from the Figma variables (`--color-partner-offenbach` #00B1CC, `--color-partner-rodgau` #169ED8), not the map colours.
+  - Card titles use the partner colours, not the map colours: Frankfurt `--color-partner-frankfurt` #2F6A57, and the darker text shades for Offenbach (`--color-partner-offenbach` #007080) and Rodgau (`--color-partner-rodgau` #0B6FA0), as the brand turquoise and blue are too light for text.
   - "i am in Rodgau" written as "I am in Rodgau" (EN). Mobile shows the Rodgau card first, as in Figma.
   - Cards: the Figma background blur on the white cards has no visible effect and is left out; buttons are pushed to the bottom so they line up when the texts differ in length.
   - Figma has a background blur on the intro text box with only the page colour behind it; left out (no visible effect).

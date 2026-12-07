@@ -103,7 +103,10 @@ export const brands = {
       primaryLight: "#bde3fa", // color/primary rodgau/light
       gradientStart: "#1aa4e0", // color/primary rodgau/gradient
       gradientEnd: "#bde3fa",
-      primaryContrast: "#0b6fa0", // not in Figma: darker blue for high contrast mode
+      // color/primary rodgau/text: the brand blue is too light for text (2.9:1 on
+      // the page background), so text uses this darker shade (5.1:1).
+      primaryText: "#0b6fa0",
+      primaryContrast: "#0b6fa0", // high contrast mode: the same darker shade for fills too
     },
     // Figma has only the monogram for Rodgau, so it stands in for the full logo.
     logos: {
