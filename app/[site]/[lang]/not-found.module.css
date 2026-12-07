@@ -29,7 +29,7 @@
   font-size: clamp(6rem, 3.25rem + 11vw, 11rem);
   line-height: 1;
   letter-spacing: -0.02em;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   /* the same soft shadow as the cards and tiles */
   filter: drop-shadow(0 5px 3.5px rgba(0, 0, 0, 0.2));
   user-select: none;

@@ -26,7 +26,7 @@
   font-size: var(--type-header-secondary-size);
   font-weight: 500;
   line-height: var(--line-height-heading);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   cursor: pointer;
   list-style: none;
 }
@@ -70,7 +70,7 @@
   font-size: var(--type-content-main-size);
   font-weight: 600;
   line-height: var(--line-height-content);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .links {
@@ -102,7 +102,7 @@
 }
 
 .link:hover .linkLabel {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* Career post "Our Job Openings": no open/close, pc/content/highlighted title, 8px to the links */
@@ -117,7 +117,7 @@
   font-size: var(--type-content-main-size);
   font-weight: 600;
   line-height: var(--line-height-content);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* Figma: 16px between the job links */

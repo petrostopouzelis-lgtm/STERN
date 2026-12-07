@@ -29,6 +29,7 @@ export const metadata = {
 const brandColors = (b) => [
   { token: "--color-primary", figma: `color/primary ${b.id}/full`, hex: b.colors.primary.toUpperCase() },
   { token: "--color-primary-light", figma: `color/primary ${b.id}/light`, hex: b.colors.primaryLight.toUpperCase() },
+  ...(b.colors.primaryText ? [{ token: "--color-primary-text", figma: `color/primary ${b.id}/text`, hex: b.colors.primaryText.toUpperCase() }] : []),
   {
     token: "--gradient-brand",
     figma: `color/primary ${b.id}/gradient`,

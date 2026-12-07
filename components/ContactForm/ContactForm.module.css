@@ -35,7 +35,7 @@
   font-size: var(--type-content-main-size);
   font-weight: 600;
   line-height: var(--line-height-content);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* Figma: the two name fields share the width, 16px apart */
@@ -88,7 +88,7 @@
 
 .privacyLink {
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   text-decoration: none;
 }
 

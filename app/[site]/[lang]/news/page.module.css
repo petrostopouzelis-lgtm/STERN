@@ -12,7 +12,7 @@
 }
 
 .eyebrow {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* Figma "Frame 9": 56px top/bottom, 40px between the cards */

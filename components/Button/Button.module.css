@@ -42,7 +42,7 @@
 /* ---------- variants ---------- */
 
 .primary {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-text);
   color: var(--color-white);
 }
 
@@ -62,7 +62,7 @@
 
 .outline-light {
   background-color: var(--color-white);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .outline-light:hover {

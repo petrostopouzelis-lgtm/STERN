@@ -43,7 +43,7 @@
 }
 
 .eyebrow {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* Figma: 590px wide on desktop */
@@ -213,7 +213,7 @@
   font-weight: 400;
   font-size: var(--type-title-secondary-size);
   line-height: var(--line-height-heading);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   text-align: center;
 }
 

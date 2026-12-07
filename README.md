@@ -91,8 +91,10 @@ a darker primary for high contrast mode, and the logo files.
   components call `useBrand()` (`components/BrandProvider`). `<Logo />` picks the current brand's file, or another
   brand's with `brand={…}` (the partner logos in the dividers).
 - **Colours:** the layout writes the brand onto `<html>` as `--brand-primary`, `--brand-primary-light`,
-  `--brand-gradient-start`, `--brand-gradient-end` and `--brand-primary-contrast`; `styles/tokens.css` maps them onto
-  the tokens. The accents (red, blue, pale pink) and backgrounds are shared. Icons are CSS masks, so they follow the
+  `--brand-gradient-start`, `--brand-gradient-end`, `--brand-primary-text` and `--brand-primary-contrast`; `styles/tokens.css`
+  maps them onto the tokens. Text in the brand colour uses `--color-primary-text`: the same as `--color-primary`, except
+  on Offenbach, where it is the darker `color/primary offenbach/text` (#007080, 5.3:1 on the page background; the
+  turquoise #00B1CC is 2.4:1). Fills, buttons and gradients keep the turquoise. The accents (red, blue, pale pink) and backgrounds are shared. Icons are CSS masks, so they follow the
   brand colour.
 - **Trying it locally:** <http://localhost:3000> is Frankfurt, <http://offenbach.localhost:3000> and
   <http://rodgau.localhost:3000> the other two (`*.localhost` works in every browser without setup).

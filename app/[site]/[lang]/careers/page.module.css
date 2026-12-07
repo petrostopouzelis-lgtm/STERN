@@ -51,7 +51,7 @@
 
 .eyebrow,
 .title {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .introBody,
@@ -126,7 +126,7 @@
 }
 
 .how h3 {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* a blank line between the two paragraphs, as in Figma */

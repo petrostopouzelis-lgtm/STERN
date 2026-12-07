@@ -41,7 +41,7 @@
 }
 
 .eyebrow {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .lead,
@@ -60,7 +60,7 @@
   gap: var(--space-s);
   font-size: var(--type-content-small-size);
   line-height: var(--line-height-content);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* ---------- "Navigate To" (tablet + mobile only) ---------- */
@@ -77,7 +77,7 @@
   font-size: var(--type-header-secondary-size);
   font-weight: 500;
   line-height: var(--line-height-heading);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   cursor: pointer;
   list-style: none;
 }
@@ -178,7 +178,7 @@
 }
 
 .topicTitle {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* Figma: round bullets, brand colour, highlighted weight, the text indented 30px,
@@ -195,7 +195,7 @@
   line-height: var(--line-height-content);
   text-align: justify;
   hyphens: auto;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .main .sidebar {

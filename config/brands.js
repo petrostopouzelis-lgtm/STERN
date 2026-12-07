@@ -70,9 +70,11 @@ export const brands = {
       primaryLight: "#6eecff", // color/primary offenbach/light
       gradientStart: "#00b1cc", // color/primary offenbach/gradient
       gradientEnd: "#fab91c",
-      // Not in Figma: a darker turquoise for high contrast mode, because the
-      // brand turquoise is too light for text (2.4:1 on the page background).
-      primaryContrast: "#00788a",
+      // color/primary offenbach/text: the brand turquoise is too light for text
+      // (2.4:1 on the page background), so text uses this darker shade (5.3:1).
+      primaryText: "#007080",
+      // High contrast mode: the same darker shade for fills too.
+      primaryContrast: "#007080",
     },
     // Figma has no white full logo for Offenbach: the footer uses the white monogram.
     logos: {
@@ -138,6 +140,7 @@ export function brandStyleVars(brand) {
   return {
     "--brand-primary": brand.colors.primary,
     "--brand-primary-light": brand.colors.primaryLight,
+    "--brand-primary-text": brand.colors.primaryText || brand.colors.primary,
     "--brand-gradient-start": brand.colors.gradientStart,
     "--brand-gradient-end": brand.colors.gradientEnd,
     "--brand-primary-contrast": brand.colors.primaryContrast,

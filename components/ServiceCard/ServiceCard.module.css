@@ -42,7 +42,7 @@
   font-size: var(--type-header-secondary-size);
   font-weight: 500;
   line-height: var(--line-height-heading);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* pc/content/main, justified as in Figma */

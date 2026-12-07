@@ -67,7 +67,7 @@
   font-size: var(--type-header-secondary-size);
   font-weight: 500;
   line-height: var(--line-height-heading);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* Figma: in the vertical card the title box is a fixed 59px (two lines), so
@@ -84,7 +84,7 @@
   align-items: center;
   gap: var(--space-s);
   font-size: var(--type-content-secondary-size);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .excerpt {

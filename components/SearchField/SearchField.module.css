@@ -9,12 +9,12 @@
   border-radius: var(--radius-standard);
   background: var(--color-white);
   box-shadow: var(--shadow-standard);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-size: var(--type-content-main-size);
   line-height: var(--line-height-content);
 }
 
 .input::placeholder {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   opacity: 1;
 }

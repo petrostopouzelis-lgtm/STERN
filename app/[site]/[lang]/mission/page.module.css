@@ -15,7 +15,7 @@
 /* pc/content/highlighted: SemiBold, brand colour */
 .highlight {
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* pc/header/secondary in black (24px Medium; 20px below 1200px) */

@@ -16,7 +16,7 @@
   font-size: var(--type-content-main-size);
   font-weight: 600;
   line-height: var(--line-height-content);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .left .label {
@@ -77,7 +77,7 @@ textarea.control {
   padding: var(--space-xs);
   border: 4px dashed var(--color-gradient-end);
   border-radius: var(--radius-standard);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-size: var(--type-content-main-size);
   font-weight: 600;
   line-height: var(--line-height-content);
@@ -87,7 +87,7 @@ textarea.control {
 
 .upload:hover .uploadInner,
 .upload:focus-within .uploadInner {
-  border-color: var(--color-primary);
+  border-color: var(--color-primary-text);
 }
 
 .upload:focus-within {

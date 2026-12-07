@@ -80,7 +80,7 @@
 
 .navLink:hover,
 .navLink[aria-current="page"] {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-weight: 700;
   font-size: calc(var(--type-content-main-size) * 1.1);
 }
@@ -96,7 +96,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .menuButton {
@@ -186,7 +186,7 @@
 
 .mobileLink:hover,
 .mobileLink[aria-current="page"] {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-weight: 700;
 }
 

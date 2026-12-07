@@ -51,7 +51,7 @@
 }
 
 .eyebrow {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .urgent {
@@ -170,7 +170,7 @@
   font-size: var(--type-header-secondary-size);
   font-weight: 500;
   line-height: var(--line-height-heading);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* Figma "Frame 86": the button sits on its own grey strip, right-aligned */
@@ -257,7 +257,7 @@
   font-size: var(--type-content-main-size);
   font-weight: 700;
   line-height: var(--line-height-content);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .stepTitle::before {
@@ -297,7 +297,7 @@
   font-size: var(--type-content-main-size);
   font-weight: 700;
   line-height: var(--line-height-content);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .qualityItemText {

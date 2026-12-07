@@ -24,7 +24,7 @@
 .title {
   font-weight: 500;
   line-height: var(--line-height-heading);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* Gradient triangle (Figma "Frame 140"), points down when closed */

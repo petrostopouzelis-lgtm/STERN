@@ -93,7 +93,7 @@
 }
 
 .light .title {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .light .text {

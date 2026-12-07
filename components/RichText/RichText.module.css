@@ -1,6 +1,6 @@
 /* header-secondary in the brand colour, as the rights pages' topic titles */
 .heading {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   text-align: left;
   hyphens: manual;
 }
@@ -8,7 +8,7 @@
 /* pc/content/highlighted in the brand colour */
 .mark {
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* BulletList: the round gradient bullet (Figma "pointer") */
@@ -44,7 +44,7 @@
   font-size: var(--type-content-main-size);
   font-weight: 600;
   line-height: var(--line-height-content);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   text-align: left;
 }
 

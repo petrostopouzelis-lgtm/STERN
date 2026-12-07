@@ -41,7 +41,7 @@
 }
 
 .eyebrow {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .lead {
@@ -59,7 +59,7 @@
   gap: var(--space-s);
   font-size: var(--type-content-small-size);
   line-height: var(--line-height-content);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* text and button beside the two 360px boxes, 56px apart */
