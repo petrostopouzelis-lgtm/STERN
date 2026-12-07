@@ -29,7 +29,7 @@ const frankfurtContact = {
 
 /* Public address of each site, without a trailing slash. Set the variables when
    the domains are known (see .env.example). Until then canonical links point to
-   localhost and the links between the sites go to the Locations page. */
+   localhost: http://<company>.localhost:3000 (Frankfurt: http://localhost:3000). */
 const siteUrl = (value) => (value ? value.replace(/\/+$/, "") : null);
 
 export const brands = {

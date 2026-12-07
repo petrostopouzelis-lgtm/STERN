@@ -9,6 +9,7 @@ import { getDictionary } from "@/dictionaries";
 import { getHomeContent } from "@/content/home";
 import { siteUrlFor, describe } from "@/lib/seo";
 import BrandProvider from "@/components/BrandProvider/BrandProvider";
+import LocalSiteLinks from "@/components/LocalSiteLinks/LocalSiteLinks";
 import TopBar from "@/components/TopBar/TopBar";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
@@ -85,6 +86,7 @@ export default async function RootLayout({ children, params }) {
       </head>
       <body>
         <BrandProvider brandId={brand.id}>
+          <LocalSiteLinks />
           <a href="#main" className="skip-link">
             {dict.skipToContent}
           </a>

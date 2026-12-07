@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { href } from "@/lib/routes";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, homeUrlFor } from "@/lib/seo";
 import { organizationLd } from "@/lib/structured-data";
 import JsonLd from "@/components/JsonLd/JsonLd";
 import { partnersOf } from "@/config/brands";
@@ -39,11 +39,11 @@ export default async function HomePage({ params }) {
   const t = getHomeContent(lang);
   const brand = await getBrand();
 
-  /* The other two companies' sites (until their addresses are known, the
-     Locations page): logos, buttons and map areas */
+  /* The other two companies: logos, and buttons and map areas that go to their
+     sites' home pages. This company's own map area goes to Locations. */
   const locationsHref = href("locations", lang);
   const [left, right] = partnersOf(brand);
-  const partnerHref = (partner) => (partner.siteUrl ? partner.siteUrl + href("home", lang) : locationsHref);
+  const partnerHref = (partner) => homeUrlFor(partner, lang);
 
   return (
     <>

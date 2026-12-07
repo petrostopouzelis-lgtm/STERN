@@ -100,7 +100,9 @@ a darker primary for high contrast mode, and the logo files.
   <http://rodgau.localhost:3000> the other two (`*.localhost` works in every browser without setup).
 - **Going live:** add the real hostnames (with and without `www`) to `domains` and set `NEXT_PUBLIC_SITE_URL`,
   `NEXT_PUBLIC_SITE_URL_OFFENBACH` and `NEXT_PUBLIC_SITE_URL_RODGAU` (see `.env.example`). The links between the
-  sites ("Ich suche Pflege in …", the map, the Locations cards) go to the Locations page until those are set.
+  sites ("Ich suche Pflege in …", the map areas, the Locations cards) go to the other company's home page in the
+  same language; until the addresses are set, to `http://<company>.localhost:3000`. When the local site runs on
+  another port (the production build on 3100), `components/LocalSiteLinks` moves those links to that port.
 - **Placeholders (TODO in `brands.js`):** Offenbach and Rodgau use Frankfurt's contact details; the Rodgau company name
   is a placeholder; the logos are the raster files from Figma (Rodgau has only a monogram, Offenbach no white full
   logo). News, jobs and care services are shared by all three sites, with one admin. The sitemap, `robots.txt` and
@@ -196,7 +198,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
 - **Animations off** sets all motion durations to 0. The OS "reduce motion" setting does the same.
 - **Spacing**: Figma's `spacing/l` and `spacing/xl` are both 40, but the pages use 56 between sections, so `--space-xl` is 56.
 - **Home page**
-  - The "Ich suche Pflege in …" buttons and map areas link to the other two companies' sites (`siteUrl` in `config/brands.js`); until the addresses are set they link to the Locations page. Each site shows the other two, so Offenbach and Rodgau get a Frankfurt button ("Ich suche Pflege in Frankfurt", not in Figma).
+  - The "Ich suche Pflege in …" buttons and map areas link to the other two companies' home pages (`siteUrl` in `config/brands.js`; the `*.localhost` sites until the addresses are set). This company's own map area links to Locations. Each site shows the other two, so Offenbach and Rodgau get a Frankfurt button ("Ich suche Pflege in Frankfurt", not in Figma).
   - Map (`components/LocationsMap`): three grey areas with their names. On hover or keyboard focus an area animates to its town colour, grows about 16% and shows its logo instead of the name, as the Figma prototype does (Smart Animate, ease in and out, 400ms). The outlines are inline SVG (`shapes.js`) so the colour can animate, and only the painted shape reacts to the mouse. Town colours are fixed tokens (`--color-town-*`), not brand colours. Below 1200px (and on touch screens) the coloured version is always shown, as on the Figma tablet and mobile frames. "Animations off" and the OS reduce-motion setting skip the animation.
   - Service tiles: Figma breaks long German words mid-word ("Hauswirtscha-ftshilfe"). The labels in `content/home.js` carry soft hyphens (`\u00AD`) at syllable breaks; the browser uses the last one that fits and shows a hyphen only there.
   - Tablet call-to-action buttons: Figma pads them 24px, but browsers render "Book Consultation" about 5px wider than Figma does, so it would wrap at 834px. They use 16px padding to stay on one line.
@@ -238,7 +240,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - Photos have empty `alt` (decorative).
 - **Locations**
   - Map: the same `LocationsMap` as the home page, drawn 595px wide on desktop and tablet (536px on home), as in Figma. The Figma tablet map instance is broken (8px wide); built from how Figma renders it (full map, centred under the text).
-  - Partner cards, buttons and map areas show the other two companies and link to their sites (`siteUrl` in `config/brands.js`), or to the Contact page until the addresses are set. The current company's map area links to Contact. On Offenbach and Rodgau a Frankfurt card appears ("Ich bin in Frankfurt", not in Figma, `content/locations.js`).
+  - Partner cards, buttons and map areas show the other two companies and link to their home pages (`siteUrl` in `config/brands.js`; the `*.localhost` sites until the addresses are set). The current company's map area links to Contact. On Offenbach and Rodgau a Frankfurt card appears ("Ich bin in Frankfurt", not in Figma, `content/locations.js`).
   - Card titles use the partner colours from the Figma variables (`--color-partner-offenbach` #00B1CC, `--color-partner-rodgau` #169ED8), not the map colours.
   - "i am in Rodgau" written as "I am in Rodgau" (EN). Mobile shows the Rodgau card first, as in Figma.
   - Cards: the Figma background blur on the white cards has no visible effect and is left out; buttons are pushed to the bottom so they line up when the texts differ in length.

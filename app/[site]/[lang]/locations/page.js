@@ -1,5 +1,5 @@
 import { href } from "@/lib/routes";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, homeUrlFor } from "@/lib/seo";
 import { partnersOf } from "@/config/brands";
 import { getBrand } from "@/lib/brand";
 import Logo from "@/components/Logo/Logo";
@@ -21,11 +21,10 @@ export default async function LocationsPage({ params }) {
   const { lang } = await params;
   const t = getLocationsContent(lang);
   const brand = await getBrand();
-  /* A card for each of the other two companies, linking to their site. Their web
-     addresses aren't known yet (config/brands.js): until then the buttons and
-     map areas go to the Contact page (see README) */
+  /* A card for each of the other two companies. The card buttons and map areas
+     go to their sites' home pages. */
   const partners = partnersOf(brand);
-  const partnerHref = (partner) => (partner.siteUrl ? partner.siteUrl + href("home", lang) : href("contact", lang));
+  const partnerHref = (partner) => homeUrlFor(partner, lang);
 
   return (
     <>
