@@ -42,7 +42,7 @@ export async function generateMetadata({ params }) {
   const brand = await getBrand();
   return {
     metadataBase: new URL(siteUrlFor(brand)),
-    title: { default: brand.companyName, template: "%s | STERN" },
+    title: { default: brand.companyName, template: `%s | ${brand.shortName}` },
     description: describe(getHomeContent(lang).hero.text),
     applicationName: brand.companyName,
     formatDetection: { telephone: false, email: false, address: false },

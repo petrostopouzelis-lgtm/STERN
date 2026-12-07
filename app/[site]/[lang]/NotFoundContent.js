@@ -14,7 +14,7 @@ import styles from "./not-found.module.css";
    (known at build time: the layout's generateStaticParams). */
 const TEXT = {
   de: {
-    metaTitle: "Seite nicht gefunden | STERN",
+    metaTitle: "Seite nicht gefunden",
     title: "Diese Seite gibt es leider nicht",
     text: "Vielleicht hat sich die Adresse geändert oder der Beitrag ist nicht mehr online. Von hier aus finden Sie schnell weiter:",
     links: "Weiter zu",
@@ -23,7 +23,7 @@ const TEXT = {
     tiles: { home: "Startseite", services: "Unsere Leistungen", news: "Aktuelles", contact: "Kontakt" },
   },
   en: {
-    metaTitle: "Page not found | STERN",
+    metaTitle: "Page not found",
     title: "Sorry, this page doesn’t exist",
     text: "The address may have changed, or the post is no longer online. These links will get you back on track:",
     links: "Go to",
@@ -44,13 +44,15 @@ const TILES = [
 export default function NotFoundContent() {
   const { lang } = useParams();
   const t = TEXT[lang] || TEXT.de;
-  const emergency = useBrand().contact.emergency;
+  const brand = useBrand();
+  const emergency = brand.contact.emergency;
+  const metaTitle = `${t.metaTitle} | ${brand.shortName}`;
 
   // The browser draws this page (the layout's [lang] segment makes Next send an
   // empty shell for 404s), which brings back the layout's default title.
   useEffect(() => {
-    document.title = t.metaTitle;
-  }, [t.metaTitle]);
+    document.title = metaTitle;
+  }, [metaTitle]);
 
   return (
     <section className={`container ${styles.page}`} aria-labelledby="not-found-title">

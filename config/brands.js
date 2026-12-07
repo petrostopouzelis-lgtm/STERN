@@ -36,6 +36,7 @@ export const brands = {
   frankfurt: {
     id: "frankfurt",
     town: "Frankfurt am Main",
+    shortName: "STERN", // browser tab: "Kontakt | STERN"
     companyName: "Ambulante Alten- und Krankenpflege Stern GmbH",
     companyNameEn: "Outpatient geriatric and nursing care Stern GmbH", // footer of the English pages, as in Figma
     siteUrl: siteUrl(process.env.NEXT_PUBLIC_SITE_URL),
@@ -61,6 +62,7 @@ export const brands = {
   offenbach: {
     id: "offenbach",
     town: "Offenbach am Main",
+    shortName: "Offenbach", // browser tab; the town until the company has a short name
     companyName: "Ambulante Kranken- und Altenpflege am Main GmbH", // as written in the logo; TODO confirm
     siteUrl: siteUrl(process.env.NEXT_PUBLIC_SITE_URL_OFFENBACH),
     contact: frankfurtContact, // TODO: Offenbach's own address, phone, email and emergency number
@@ -88,6 +90,7 @@ export const brands = {
   rodgau: {
     id: "rodgau",
     town: "Rodgau",
+    shortName: "Rodgau", // browser tab; the town until the company has a short name
     companyName: "Ambulanter Pflegedienst Rodgau", // TODO: the company's real name (not in Figma)
     siteUrl: siteUrl(process.env.NEXT_PUBLIC_SITE_URL_RODGAU),
     contact: frankfurtContact, // TODO: Rodgau's own address, phone, email and emergency number
