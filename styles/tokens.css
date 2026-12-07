@@ -3,7 +3,7 @@
  * Source: Figma "2025-STERN-website-redesign-PT", page "design system" (node 2:2).
  *
  * Brand colours (--brand-*) are NOT set here: they come from config/brands.js
- * and are written onto <html> by app/[lang]/layout.js, so each domain
+ * and are written onto <html> by app/[site]/[lang]/layout.js, so each domain
  * (Frankfurt, Offenbach, Rodgau) can swap them. Everything else is shared.
  *
  * Sizes use rem (16px base) so the accessibility "Text size" control can
@@ -34,7 +34,9 @@
   --color-town-frankfurt: #2f6a57;
   --color-town-offenbach: #fbba1d;
   --color-town-rodgau: #1aa6e0;
-  /* Partner brand colours (Figma color/primary offenbach|rodgau/full): card titles on Locations */
+  /* The companies' own colours (Figma color/primary <company>/full), fixed whatever
+     the domain: card titles on Locations */
+  --color-partner-frankfurt: #2f6a57;
   --color-partner-offenbach: #00b1cc;
   --color-partner-rodgau: #169ed8;
 
@@ -167,6 +169,10 @@
    This is a conservative first pass: drop the light gradient end so white
    text always sits on the dark brand colour, and darken muted text. */
 :root[data-contrast="high"] {
+  /* Offenbach's and Rodgau's colours are too light for text: a darker shade
+     of each (config/brands.js, primaryContrast; Frankfurt's stays the same) */
+  --color-primary: var(--brand-primary-contrast, var(--brand-primary, #2f6a57));
+  --color-gradient-start: var(--color-primary);
   --color-gradient-end: var(--color-primary);
   --color-primary-light: var(--color-primary);
   --color-accent-pale: #9e3b3b;

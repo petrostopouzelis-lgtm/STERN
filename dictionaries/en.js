@@ -42,7 +42,7 @@ const en = {
     accessibility: "Accessibility Statement",
     feedback: "Feedback Form",
     sitemap: "Site Map",
-    copyright: "© 2024 - Outpatient geriatric and nursing care Stern GmbH",
+    copyright: "© 2024 - {company}", // Figma: 2024 here, 2026 on the German pages
   },
 
   common: {

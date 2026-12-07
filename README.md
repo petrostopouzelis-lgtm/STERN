@@ -8,7 +8,7 @@ This repo is the handover build: design system and pages, ready for implementati
 - Next.js 16 (App Router), plain JavaScript, plain CSS (CSS Modules + custom properties). No TypeScript, no Tailwind.
 - No CMS. UI text lives in `dictionaries/`, page text in `content/` (one file per page, `de` and `en`). News posts, jobs and the six care service posts are managed in a small `/admin` (see below).
 - German is the main language at `/`, English at `/en`.
-- One codebase for three domains (Frankfurt, Offenbach, Rodgau). Only Frankfurt is built; the others differ only in logo and colours.
+- One codebase for three domains (Frankfurt, Offenbach, Rodgau). The domain picks the company: logo, colours, gradient, company name and contact details change; layout and text are shared.
 
 ## Run it
 
@@ -28,7 +28,7 @@ and component with its Figma name. It is `noindex` and can be removed before lau
 ## Folder structure
 
 ```
-app/[lang]/            all pages; [lang] is "de" or "en"
+app/[site]/[lang]/            all pages; [lang] is "de" or "en"
   layout.js            <html>, fonts, top bar, header, footer
   page.js              home page (+ page.module.css)
   design-system/       component overview for design review
@@ -41,7 +41,7 @@ app/media/[file]/      serves images uploaded in /admin (/media/<file>)
 app/sitemap.js         /sitemap.xml (both languages)
 app/robots.js          /robots.txt
 components/            one folder per component: Component.js + Component.module.css
-config/brands.js       per-domain brand: company name, contact details, colours, logos, partner sites
+config/brands.js       per-domain brand: company name, contact details, colours, logos, site address, hostnames
 content/               page text, one file per page (home.js …), German and English
 content/care-posts.js  the six fixed care service posts (slugs, seed text and photos)
 dictionaries/          UI text (de.js, en.js): menu, footer, labels
@@ -65,28 +65,44 @@ data/                  created at run time, not in git: news.json, jobs.json, ca
 
 ## Languages and URLs
 
-All pages live in `app/[lang]/<english-slug>/`. German URLs are rewritten internally:
+All pages live in `app/[site]/[lang]/<english-slug>/`. German URLs are rewritten internally:
 
 | Visitor URL         | Served from                 |
 | ------------------- | --------------------------- |
-| `/`                 | `app/[lang]/page.js` (de)   |
-| `/ueber-uns`        | `app/[lang]/about-us` (de)  |
-| `/en/about-us`      | `app/[lang]/about-us` (en)  |
+| `/`                 | `app/[site]/[lang]/page.js` (de)   |
+| `/ueber-uns`        | `app/[site]/[lang]/about-us` (de)  |
+| `/en/about-us`      | `app/[site]/[lang]/about-us` (en)  |
 | `/de/...`           | 308 redirect to the German URL |
 
 To add a page: add it to `lib/routes.js` with its English folder name and German slug, then create
-`app/[lang]/<english-slug>/page.js`. Always link with `href("key", lang)` from `lib/routes.js`, never a hard-coded path,
+`app/[site]/[lang]/<english-slug>/page.js`. Always link with `href("key", lang)` from `lib/routes.js`, never a hard-coded path,
 so both languages stay correct. The language switcher (`components/TopBar/LanguageSwitcher.js`) uses the same table.
 
 ## Brands and domains
 
-`config/brands.js` holds each brand. Its colours are written onto `<html>` as `--brand-*` custom properties, and
-`styles/tokens.css` reads them (`--color-primary: var(--brand-primary, #2f6a57)`). Every component uses the tokens,
-so a new brand needs only its colours and logos.
+`config/brands.js` holds the three companies (`frankfurt`, `offenbach`, `rodgau`): company name, town, contact
+details, quality report, colours (from the Figma colour styles `color/primary <company>/full | light | gradient`),
+a darker primary for high contrast mode, and the logo files.
 
-To switch by domain later: fill in `offenbach` / `rodgau` in `brands.js`, map hostnames in `domains`, and in
-`app/[lang]/layout.js` replace `brands[defaultBrandId]` with `getBrandForHost(host)` (read the host from
-`headers()`, or pass it from `proxy.js`). The Offenbach and Rodgau logos are already in `public/brand/`.
+- **Routing:** `proxy.js` reads the hostname, looks it up in `domains` (`brandIdForHost`) and rewrites the request to
+  `/<brand>/<lang>/…`. The pages live under `app/[site]/[lang]` and are prerendered once per brand and language.
+  The address bar never shows the brand.
+- **Reading the brand:** server code calls `getBrand()` (`lib/brand.js`, built on `next/root-params`); client
+  components call `useBrand()` (`components/BrandProvider`). `<Logo />` picks the current brand's file, or another
+  brand's with `brand={…}` (the partner logos in the dividers).
+- **Colours:** the layout writes the brand onto `<html>` as `--brand-primary`, `--brand-primary-light`,
+  `--brand-gradient-start`, `--brand-gradient-end` and `--brand-primary-contrast`; `styles/tokens.css` maps them onto
+  the tokens. The accents (red, blue, pale pink) and backgrounds are shared. Icons are CSS masks, so they follow the
+  brand colour.
+- **Trying it locally:** <http://localhost:3000> is Frankfurt, <http://offenbach.localhost:3000> and
+  <http://rodgau.localhost:3000> the other two (`*.localhost` works in every browser without setup).
+- **Going live:** add the real hostnames (with and without `www`) to `domains` and set `NEXT_PUBLIC_SITE_URL`,
+  `NEXT_PUBLIC_SITE_URL_OFFENBACH` and `NEXT_PUBLIC_SITE_URL_RODGAU` (see `.env.example`). The links between the
+  sites ("Ich suche Pflege in …", the map, the Locations cards) go to the Locations page until those are set.
+- **Placeholders (TODO in `brands.js`):** Offenbach and Rodgau use Frankfurt's contact details; the Rodgau company name
+  is a placeholder; the logos are the raster files from Figma (Rodgau has only a monogram, Offenbach no white full
+  logo). News, jobs and care services are shared by all three sites, with one admin. The sitemap, `robots.txt` and
+  admin previews use Frankfurt's address.
 
 ## Admin (news, jobs, care services)
 
@@ -145,6 +161,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
 | `Icon` | icons | CSS mask, so the colour follows the brand |
 | `Logo` | STERN logo | `full` / `monogram`, `primary` / `white`; `alt=""` when decorative |
 | `Divider` | divider | gradient or `solid` (brand colour), plain or with logos in the middle |
+| `EmptyState` | empty states | panel with a gradient icon, heading, text and an optional button (no news, no jobs; not in Figma) |
 | `ServiceTile` | Treatment Care etc. | |
 | `CtaCard` | Consultation / News / Services | tones `primary`, `pale`, `blue` |
 | `PostCard` | blog post card | vertical / horizontal (horizontal turns vertical on phones, as in Figma) / split (vertical, horizontal on tablets: Careers); `id` names the button for screen readers; `dateTime` for `<time>` |
@@ -177,7 +194,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
 - **Animations off** sets all motion durations to 0. The OS "reduce motion" setting does the same.
 - **Spacing**: Figma's `spacing/l` and `spacing/xl` are both 40, but the pages use 56 between sections, so `--space-xl` is 56.
 - **Home page**
-  - The Offenbach / Rodgau buttons and map areas should link to the partner sites. Their URLs are unknown, so they link to the Locations page until `partnerSites` in `config/brands.js` is filled in.
+  - The "Ich suche Pflege in …" buttons and map areas link to the other two companies' sites (`siteUrl` in `config/brands.js`); until the addresses are set they link to the Locations page. Each site shows the other two, so Offenbach and Rodgau get a Frankfurt button ("Ich suche Pflege in Frankfurt", not in Figma).
   - Map (`components/LocationsMap`): three grey areas with their names. On hover or keyboard focus an area animates to its town colour, grows about 16% and shows its logo instead of the name, as the Figma prototype does (Smart Animate, ease in and out, 400ms). The outlines are inline SVG (`shapes.js`) so the colour can animate, and only the painted shape reacts to the mouse. Town colours are fixed tokens (`--color-town-*`), not brand colours. Below 1200px (and on touch screens) the coloured version is always shown, as on the Figma tablet and mobile frames. "Animations off" and the OS reduce-motion setting skip the animation.
   - Service tiles: Figma breaks long German words mid-word ("Hauswirtscha-ftshilfe"). The labels in `content/home.js` carry soft hyphens (`\u00AD`) at syllable breaks; the browser uses the last one that fits and shows a hyphen only there.
   - Tablet call-to-action buttons: Figma pads them 24px, but browsers render "Book Consultation" about 5px wider than Figma does, so it would wrap at 834px. They use 16px padding to stay on one line.
@@ -219,12 +236,13 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - Photos have empty `alt` (decorative).
 - **Locations**
   - Map: the same `LocationsMap` as the home page, drawn 595px wide on desktop and tablet (536px on home), as in Figma. The Figma tablet map instance is broken (8px wide); built from how Figma renders it (full map, centred under the text).
-  - Partner buttons and map areas: the Offenbach and Rodgau web addresses aren't known yet (`partnerSites` in `config/brands.js`), so they link to the Contact page until they're filled in. The Frankfurt map area also links to Contact (this is the Frankfurt site).
+  - Partner cards, buttons and map areas show the other two companies and link to their sites (`siteUrl` in `config/brands.js`), or to the Contact page until the addresses are set. The current company's map area links to Contact. On Offenbach and Rodgau a Frankfurt card appears ("Ich bin in Frankfurt", not in Figma, `content/locations.js`).
   - Card titles use the partner colours from the Figma variables (`--color-partner-offenbach` #00B1CC, `--color-partner-rodgau` #169ED8), not the map colours.
   - "i am in Rodgau" written as "I am in Rodgau" (EN). Mobile shows the Rodgau card first, as in Figma.
   - Cards: the Figma background blur on the white cards has no visible effect and is left out; buttons are pushed to the bottom so they line up when the texts differ in length.
   - Figma has a background blur on the intro text box with only the page colour behind it; left out (no visible effect).
 - **News**
+  - **No posts:** with nothing published the list is replaced by an empty state (`components/EmptyState`, not in Figma): news icon, "Bald gibt es hier Neuigkeiten" / "News is on its way", a short text and a contact button. Text in `content/news.js` (`empty`).
   - Posts are managed in `/admin` (stored in `data/news.json`, first filled from `content/news.js`), one slug per post for both languages (`/aktuelles/<slug>`, `/en/news/<slug>`), so the language switcher keeps the post. Posts are prerendered and rebuilt when something changes in the admin.
   - Only the first post has a full text in Figma. The other post pages show the summary under the title and no text yet; add `body` when the texts exist.
   - Author ("John Doe") and date (22 September 2025) are Figma placeholders. Dates are stored as `2025-09-22` and written per language ("September 22, 2025" / "22. September 2025"); Figma shows the English format on the German page too.
@@ -246,6 +264,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - Privacy note: two lines in English, one in German, as in Figma.
   - Photos are decorative (empty `alt`). The hero photo from Figma is 1024px wide; it sits behind a blur, so the size doesn't show.
 - **Careers**
+  - **No open jobs:** the openings list is replaced by an empty state (`components/EmptyState`, not in Figma): "Zurzeit keine offenen Stellen" / "No open positions right now" and a button to the application form below for an unsolicited application. Text in `content/careers.js` (`openings.empty`).
   - Jobs are managed in `/admin` (stored in `data/jobs.json`, first filled from `content/careers.js`), one slug per job for both languages (`/karriere/<slug>`, `/en/careers/<slug>`), all prerendered. Only the nursing job has a full text in Figma; the accountant page shows the summary until `body` is added. Author and date are the same placeholders as on the news posts.
   - German page: Figma has "Karriere" as both the eyebrow and the title (English: "Careers" / "Grow with us"). Built as in Figma; a German title is needed.
   - The application form has no backend yet (same as the contact form): connect it in `components/ApplicationForm/ApplicationForm.js`. Figma has no success or error messages.
@@ -267,7 +286,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - Receiver post, "Day & Night Care": its paragraph in Figma is the same as the one under "Short-Term Care" (English and German). Kept as in Figma; **the real text is needed.**
   - The banner keeps the Figma size per frame (370 / 466 / 553px). Figma uses 20px banner text on the tablet frame; the shared banner uses 18px below 1200px, as on the other pages.
 - **Header menu** keeps the Figma hover (bold, slightly larger) without shifting neighbouring items. At large text sizes the menu wraps to two lines instead of overflowing.
-- **404 page** (`app/[lang]/not-found.js`, `NotFoundContent.js`): **not in Figma**, built from the site's own parts: the monogram divider, a large "404" in DM Serif in the brand green, the title and text styles, four of the home page's service tiles (Home, Services, News, Contact) and the emergency number. German and English, "Seite nicht gefunden | STERN" / "Page not found | STERN" in the tab. It shows for a missing or hidden post and for any address that matches no page (`app/[lang]/[...missing]/page.js`, so these get the site's header and footer instead of the framework's plain page). Please review.
+- **404 page** (`app/[site]/[lang]/not-found.js`, `NotFoundContent.js`): **not in Figma**, built from the site's own parts: the monogram divider, a large "404" in DM Serif in the brand green, the title and text styles, four of the home page's service tiles (Home, Services, News, Contact) and the emergency number. German and English, "Seite nicht gefunden | STERN" / "Page not found | STERN" in the tab. It shows for a missing or hidden post and for any address that matches no page (`app/[site]/[lang]/[...missing]/page.js`, so these get the site's header and footer instead of the framework's plain page). Please review.
   - Next.js limitation: because the root layout sits under `[lang]`, Next sends 404s as an empty shell and the browser draws the page (it needs JavaScript; search engines get "noindex" either way). Unknown addresses answer with status 404; a missing post answers with 200 (the page around it is already streaming). Server-rendered 404s would need a root layout outside `[lang]`.
 
 ## Open design and content issues (from the Figma review)
@@ -307,5 +326,7 @@ Missing designs:
 - [x] Care rights posts (DE/EN, desktop / tablet / mobile)
 - [x] SEO basics (metadata, hreflang, sitemap, robots, structured data; domain to be set)
 - [x] `/admin` for news posts and jobs (add, edit, hide, delete, text formatting) and the six care service posts (edit); login to be changed; needs a host with a lasting disk
+- [x] Offenbach and Rodgau domains (colours, gradient, logos; contact details, names and final logos to come)
+- [x] Empty states for news and careers (not in Figma)
 - [ ] Legal pages (need content)
 - [ ] Cookie banner, analytics (if any), forms backend, search

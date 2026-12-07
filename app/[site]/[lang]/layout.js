@@ -1,12 +1,14 @@
 import { DM_Sans, DM_Serif_Text } from "next/font/google";
 import { notFound } from "next/navigation";
-import { brands, defaultBrandId, brandStyleVars } from "@/config/brands";
+import { brandIds, hasBrand, brandStyleVars } from "@/config/brands";
+import { getBrand } from "@/lib/brand";
 import { locales, hasLocale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import { a11yBootScript } from "@/lib/a11y";
 import { getDictionary } from "@/dictionaries";
 import { getHomeContent } from "@/content/home";
-import { SITE_URL, SITE_NAME, describe } from "@/lib/seo";
+import { siteUrlFor, describe } from "@/lib/seo";
+import BrandProvider from "@/components/BrandProvider/BrandProvider";
 import TopBar from "@/components/TopBar/TopBar";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
@@ -28,31 +30,31 @@ const dmSerifText = DM_Serif_Text({
   display: "swap",
 });
 
+/* Every page exists once per company (the domain picks it, see proxy.js) and language. */
 export function generateStaticParams() {
-  return locales.map((lang) => ({ lang }));
+  return brandIds.flatMap((site) => locales.map((lang) => ({ site, lang })));
 }
 
 /* Defaults for every page; each page adds its own title, description, canonical
    URL and language versions through pageMetadata() (lib/seo.js). */
 export async function generateMetadata({ params }) {
   const { lang } = await params;
+  const brand = await getBrand();
   return {
-    metadataBase: new URL(SITE_URL),
-    title: { default: SITE_NAME, template: "%s | STERN" },
+    metadataBase: new URL(siteUrlFor(brand)),
+    title: { default: brand.companyName, template: "%s | STERN" },
     description: describe(getHomeContent(lang).hero.text),
-    applicationName: SITE_NAME,
+    applicationName: brand.companyName,
     formatDetection: { telephone: false, email: false, address: false },
   };
 }
 
 export default async function RootLayout({ children, params }) {
-  const { lang } = await params;
-  if (!hasLocale(lang)) notFound();
+  const { site, lang } = await params;
+  if (!hasBrand(site) || !hasLocale(lang)) notFound();
 
   const dict = getDictionary(lang);
-  // Only Frankfurt for now. Later: pick the brand from the request's domain
-  // (see config/brands.js -> getBrandForHost and proxy.js).
-  const brand = brands[defaultBrandId];
+  const brand = await getBrand();
 
   const navItems = [
     { label: dict.nav.about, href: href("about", lang) },
@@ -82,18 +84,20 @@ export default async function RootLayout({ children, params }) {
         <script dangerouslySetInnerHTML={{ __html: a11yBootScript }} />
       </head>
       <body>
-        <a href="#main" className="skip-link">
-          {dict.skipToContent}
-        </a>
-        <TopBar lang={lang} dict={dict} brand={brand} />
-        <Header items={navItems} homeHref={href("home", lang)} labels={dict.header} />
-        <main id="main">{children}</main>
-        <Footer
-          links={footerLinks}
-          copyright={dict.footer.copyright}
-          homeHref={href("home", lang)}
-          homeLabel={dict.header.home}
-        />
+        <BrandProvider brandId={brand.id}>
+          <a href="#main" className="skip-link">
+            {dict.skipToContent}
+          </a>
+          <TopBar lang={lang} dict={dict} brand={brand} />
+          <Header items={navItems} homeHref={href("home", lang)} labels={dict.header} />
+          <main id="main">{children}</main>
+          <Footer
+            links={footerLinks}
+            copyright={dict.footer.copyright.replace("{company}", (lang === "en" && brand.companyNameEn) || brand.companyName)}
+            homeHref={href("home", lang)}
+            homeLabel={dict.header.home}
+          />
+        </BrandProvider>
       </body>
     </html>
   );

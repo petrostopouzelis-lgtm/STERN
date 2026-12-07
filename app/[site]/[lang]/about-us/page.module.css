@@ -610,9 +610,10 @@
     gap: var(--space-s);
   }
 
+  /* by height: the partner logos have different shapes (Offenbach's is wide) */
   .partnerLogo {
-    width: 32px;
-    height: auto;
+    width: auto;
+    height: 27px;
   }
 
   .sternLogo {

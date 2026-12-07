@@ -1,0 +1,30 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+  text-align: center;
+}
+
+/* the 64px icon slot of the service tiles */
+.iconSlot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+}
+
+.title {
+  max-width: 36rem;
+  text-wrap: balance;
+}
+
+.text {
+  max-width: 40rem;
+  text-wrap: pretty;
+}
+
+.button {
+  margin-top: var(--space-xs);
+}

@@ -3,7 +3,7 @@ import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { organizationLd } from "@/lib/structured-data";
 import JsonLd from "@/components/JsonLd/JsonLd";
-import { brands, defaultBrandId } from "@/config/brands";
+import { getBrand } from "@/lib/brand";
 import { getContactContent } from "@/content/contact";
 import Button from "@/components/Button/Button";
 import ContactForm from "@/components/ContactForm/ContactForm";
@@ -51,7 +51,7 @@ function LinkCard({ id, image, imageFit, title, text, button, buttonShort, butto
 export default async function ContactPage({ params }) {
   const { lang } = await params;
   const t = getContactContent(lang);
-  const c = brands[defaultBrandId].contact;
+  const c = (await getBrand()).contact;
 
   return (
     <>

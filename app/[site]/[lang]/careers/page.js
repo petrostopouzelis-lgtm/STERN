@@ -6,6 +6,7 @@ import { formatDate } from "@/content/news";
 import ApplicationForm from "@/components/ApplicationForm/ApplicationForm";
 import Button from "@/components/Button/Button";
 import PostCard from "@/components/PostCard/PostCard";
+import EmptyState from "@/components/EmptyState/EmptyState";
 import styles from "./page.module.css";
 
 /* Careers page (Figma "STERN Careers"). Text and jobs: content/careers.js */
@@ -54,27 +55,38 @@ export default async function CareersPage({ params }) {
           <h2 id="careers-openings" className="title-secondary">
             {t.openings.title}
           </h2>
-          <p className={styles.justified}>{t.openings.text}</p>
+          {jobs.length > 0 && <p className={styles.justified}>{t.openings.text}</p>}
         </div>
-        <ul className={styles.jobs}>
-          {jobs.map((job) => (
-            <li key={job.slug}>
-              <PostCard
-                layout="split"
-                id={`job-${job.slug}`}
-                headingLevel="h3"
-                image={job.image}
-                title={job.title}
-                author={`${t.by} ${job.author}`}
-                date={formatDate(job.date, lang)}
-                dateTime={job.date}
-                excerpt={job.excerpt}
-                href={href("careers", lang, job.slug)}
-                buttonLabel={t.button}
-              />
-            </li>
-          ))}
-        </ul>
+        {jobs.length === 0 && (
+          <EmptyState
+            icon="consultation"
+            headingLevel="h3"
+            title={t.openings.empty.title}
+            text={t.openings.empty.text}
+            button={{ label: t.openings.empty.button, href: "#apply" }}
+          />
+        )}
+        {jobs.length > 0 && (
+          <ul className={styles.jobs}>
+            {jobs.map((job) => (
+              <li key={job.slug}>
+                <PostCard
+                  layout="split"
+                  id={`job-${job.slug}`}
+                  headingLevel="h3"
+                  image={job.image}
+                  title={job.title}
+                  author={`${t.by} ${job.author}`}
+                  date={formatDate(job.date, lang)}
+                  dateTime={job.date}
+                  excerpt={job.excerpt}
+                  href={href("careers", lang, job.slug)}
+                  buttonLabel={t.button}
+                />
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       {/* Application */}

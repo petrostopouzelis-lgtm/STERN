@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useParams } from "next/navigation";
-import { brands, defaultBrandId } from "@/config/brands";
+import { useBrand } from "@/components/BrandProvider/BrandProvider";
 import { href } from "@/lib/routes";
 import Divider from "@/components/Divider/Divider";
 import Icon from "@/components/Icon/Icon";
@@ -44,7 +44,7 @@ const TILES = [
 export default function NotFoundContent() {
   const { lang } = useParams();
   const t = TEXT[lang] || TEXT.de;
-  const emergency = brands[defaultBrandId].contact.emergency;
+  const emergency = useBrand().contact.emergency;
 
   // The browser draws this page (the layout's [lang] segment makes Next send an
   // empty shell for 404s), which brings back the layout's default title.

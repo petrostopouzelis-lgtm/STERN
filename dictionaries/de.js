@@ -42,7 +42,7 @@ const de = {
     accessibility: "Erklärung zur Barrierefreiheit",
     feedback: "Feedback-Formular",
     sitemap: "Site Map",
-    copyright: "© 2026 - Ambulante Alten- und Krankenpflege Stern GmbH",
+    copyright: "© 2026 - {company}", // {company}: the domain's company (config/brands.js)
   },
 
   common: {

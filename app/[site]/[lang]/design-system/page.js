@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { href } from "@/lib/routes";
-import { brands, defaultBrandId } from "@/config/brands";
+import { partnersOf } from "@/config/brands";
+import { getBrand } from "@/lib/brand";
 import Logo from "@/components/Logo/Logo";
 import Icon, { ICON_SIZES } from "@/components/Icon/Icon";
 import Button from "@/components/Button/Button";
@@ -25,10 +25,19 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-const colors = [
-  { token: "--color-primary", figma: "color/primary frankfurt/full", hex: "#2F6A57" },
-  { token: "--color-primary-light", figma: "color/primary frankfurt/light", hex: "#97F4D6" },
-  { token: "--gradient-brand", figma: "color/primary frankfurt/gradient", hex: "#2F6A57 → #5CD0AB", gradient: true },
+/* the brand's colours (this domain's company), then the shared ones */
+const brandColors = (b) => [
+  { token: "--color-primary", figma: `color/primary ${b.id}/full`, hex: b.colors.primary.toUpperCase() },
+  { token: "--color-primary-light", figma: `color/primary ${b.id}/light`, hex: b.colors.primaryLight.toUpperCase() },
+  {
+    token: "--gradient-brand",
+    figma: `color/primary ${b.id}/gradient`,
+    hex: `${b.colors.gradientStart.toUpperCase()} → ${b.colors.gradientEnd.toUpperCase()}`,
+    gradient: true,
+  },
+];
+
+const sharedColors = [
   { token: "--color-background", figma: "color/elementary/background 1", hex: "#F6F6EE" },
   { token: "--color-light-gray", figma: "color/elementary/light gray", hex: "#EAEAEA" },
   { token: "--color-white", figma: "color/elementary/white", hex: "#FFFFFF" },
@@ -87,7 +96,9 @@ function Section({ title, figma, children }) {
 
 export default async function DesignSystemPage({ params }) {
   const { lang } = await params;
-  const brand = brands[defaultBrandId];
+  const brand = await getBrand();
+  const [left, right] = partnersOf(brand);
+  const colors = [...brandColors(brand), ...sharedColors];
   const c = brand.contact;
 
   return (
@@ -175,7 +186,8 @@ export default async function DesignSystemPage({ params }) {
           </div>
         </div>
         <p className={styles.note}>
-          Offenbach and Rodgau logos are already in <code>public/brand/</code> for later.
+          This domain&apos;s company ({brand.id}). Raster files from Figma until the final logos arrive; where Figma
+          has no white full logo (Offenbach) or no full logo (Rodgau), the monogram stands in.
         </p>
       </Section>
 
@@ -215,9 +227,9 @@ export default async function DesignSystemPage({ params }) {
         <div className={styles.stack}>
           <Divider />
           <Divider>
-            <Image src="/brand/offenbach-monogram-primary.png" alt="" width={45} height={26} />
+            <Logo brand={left} variant="monogram" width={45} alt="" />
             <Logo variant="monogram" width={45} />
-            <Image src="/brand/rodgau-monogram-primary.png" alt="" width={45} height={38} />
+            <Logo brand={right} variant="monogram" width={45} alt="" />
           </Divider>
           <Divider>
             <Logo variant="monogram" width={45} />

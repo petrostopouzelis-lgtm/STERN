@@ -20,6 +20,12 @@ const pages = {
     intro: "Bleiben Sie mit den neuesten Nachrichten, Geschichten und Updates von STERN auf dem Laufenden. Von Veränderungen im Gesundheitswesen und der Pflege bis hin zu lokalen Gemeinschaftsveranstaltungen – unsere Nachrichtenseite hält Sie informiert und unterstützt Sie.",
     button: "Mehr erfahren",
     by: "Von",
+    // shown while no post is published (not in Figma)
+    empty: {
+      title: "Bald gibt es hier Neuigkeiten",
+      text: "Im Moment ist noch kein Beitrag veröffentlicht. Schauen Sie bald wieder vorbei oder sprechen Sie uns direkt an, wenn Sie Fragen zu unseren Leistungen haben.",
+      button: "Kontakt aufnehmen",
+    },
     readMore: "Mehr lesen",
     banner: {
       title: "Ihr Weg in der Pflege beginnt mit einem Gespräch",
@@ -34,6 +40,11 @@ const pages = {
     intro: "Stay connected with the latest news, stories, and updates from STERN. From changes in healthcare and caregiving to local community events, our news page keeps you informed and supported.",
     button: "Learn More",
     by: "By",
+    empty: {
+      title: "News is on its way",
+      text: "There are no posts yet. Check back soon, or get in touch if you have any questions about our services.",
+      button: "Contact Us",
+    },
     readMore: "Read More",
     banner: {
       title: "Your Care Journey Starts with a Conversation",

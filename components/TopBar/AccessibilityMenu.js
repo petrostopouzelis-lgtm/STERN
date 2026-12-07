@@ -13,7 +13,7 @@ import styles from "./TopBar.module.css";
  *   data-contrast="high"   -> styles/tokens.css
  *   data-motion="off"      -> styles/tokens.css
  *   --text-scale: 1..1.3   -> text sizes grow, layout and spacing don't
- * A tiny script in app/[lang]/layout.js applies saved settings before the
+ * A tiny script in app/[site]/[lang]/layout.js applies saved settings before the
  * first paint, so the page doesn't flash.
  */
 

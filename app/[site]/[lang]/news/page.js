@@ -2,6 +2,7 @@ import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { getNewsContent, getPosts, formatDate } from "@/content/news";
 import PostCard from "@/components/PostCard/PostCard";
+import EmptyState from "@/components/EmptyState/EmptyState";
 import styles from "./page.module.css";
 
 /* News page (Figma "STERN News Page - Standard PC"). Text: content/news.js */
@@ -29,25 +30,33 @@ export default async function NewsPage({ params }) {
         <p className="content-main">{t.intro}</p>
       </section>
 
-      <ul className={`container ${styles.posts}`}>
-        {posts.map((post) => (
-          <li key={post.slug}>
-            <PostCard
-              layout="horizontal"
-              id={`post-${post.slug}`}
-              headingLevel="h2"
-              image={post.image}
-              title={post.title}
-              author={`${t.by} ${post.author}`}
-              date={formatDate(post.date, lang)}
-              dateTime={post.date}
-              excerpt={post.excerpt}
-              href={href("news", lang, post.slug)}
-              buttonLabel={t.button}
-            />
-          </li>
-        ))}
-      </ul>
+      {posts.length === 0 && (
+        <div className={`container ${styles.posts}`}>
+          <EmptyState icon="news" title={t.empty.title} text={t.empty.text} button={{ label: t.empty.button, href: href("contact", lang) }} />
+        </div>
+      )}
+
+      {posts.length > 0 && (
+        <ul className={`container ${styles.posts}`}>
+          {posts.map((post) => (
+            <li key={post.slug}>
+              <PostCard
+                layout="horizontal"
+                id={`post-${post.slug}`}
+                headingLevel="h2"
+                image={post.image}
+                title={post.title}
+                author={`${t.by} ${post.author}`}
+                date={formatDate(post.date, lang)}
+                dateTime={post.date}
+                excerpt={post.excerpt}
+                href={href("news", lang, post.slug)}
+                buttonLabel={t.button}
+              />
+            </li>
+          ))}
+        </ul>
+      )}
     </>
   );
 }

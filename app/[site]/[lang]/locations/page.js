@@ -1,7 +1,8 @@
-import Image from "next/image";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
-import { brands, defaultBrandId } from "@/config/brands";
+import { partnersOf } from "@/config/brands";
+import { getBrand } from "@/lib/brand";
+import Logo from "@/components/Logo/Logo";
 import { getLocationsContent } from "@/content/locations";
 import Button from "@/components/Button/Button";
 import LocationsMap from "@/components/LocationsMap/LocationsMap";
@@ -9,12 +10,6 @@ import ConsultationBanner from "@/components/ConsultationBanner/ConsultationBann
 import styles from "./page.module.css";
 
 /* Locations page (Figma "STERN Locations Page - Standard PC"). Text: content/locations.js */
-
-/* Coloured town logos as in the Figma cards (same files as the map) */
-const PARTNERS = [
-  { id: "offenbach", logo: { src: "/brand/offenbach-monogram-primary.png", width: 83, height: 48 } },
-  { id: "rodgau", logo: { src: "/brand/rodgau-monogram-primary.png", width: 56, height: 48 } },
-];
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
@@ -25,10 +20,12 @@ export async function generateMetadata({ params }) {
 export default async function LocationsPage({ params }) {
   const { lang } = await params;
   const t = getLocationsContent(lang);
-  const brand = brands[defaultBrandId];
-  /* Partner web addresses aren't known yet (config/brands.js): until then the
-     buttons and map areas go to the Contact page (see README) */
-  const partnerHref = (id) => brand.partnerSites[id] || href("contact", lang);
+  const brand = await getBrand();
+  /* A card for each of the other two companies, linking to their site. Their web
+     addresses aren't known yet (config/brands.js): until then the buttons and
+     map areas go to the Contact page (see README) */
+  const partners = partnersOf(brand);
+  const partnerHref = (partner) => (partner.siteUrl ? partner.siteUrl + href("home", lang) : href("contact", lang));
 
   return (
     <>
@@ -47,9 +44,8 @@ export default async function LocationsPage({ params }) {
           <LocationsMap
             className={styles.map}
             links={{
-              frankfurt: href("contact", lang),
-              offenbach: partnerHref("offenbach"),
-              rodgau: partnerHref("rodgau"),
+              [brand.id]: href("contact", lang),
+              ...Object.fromEntries(partners.map((p) => [p.id, partnerHref(p)])),
             }}
           />
         </div>
@@ -58,18 +54,22 @@ export default async function LocationsPage({ params }) {
       {/* Partner cards */}
       <section className={styles.partnersBand} aria-label={t.intro.eyebrow}>
         <ul className={`container ${styles.partners}`}>
-          {PARTNERS.map(({ id, logo }) => (
+          {partners.map((partner) => {
+            const id = partner.id;
+            return (
             <li key={id} className={`${styles.card} ${styles[id]}`}>
-              <Image src={logo.src} alt="" width={logo.width} height={logo.height} className={styles.cardLogo} />
+              {/* the partner's own coloured logo, as in the Figma cards */}
+              <Logo brand={partner} variant="monogram" width={54} alt="" className={styles.cardLogo} />
               <h2 id={`partner-${id}`} className={styles.cardTitle}>
                 {t.partners[id].title}
               </h2>
               <p className={styles.cardText}>{t.partners[id].text}</p>
-              <Button href={partnerHref(id)} fullWidth aria-describedby={`partner-${id}`} className={styles.cardButton}>
+              <Button href={partnerHref(partner)} fullWidth aria-describedby={`partner-${id}`} className={styles.cardButton}>
                 {t.partners[id].button}
               </Button>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </section>
 

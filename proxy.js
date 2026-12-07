@@ -1,22 +1,33 @@
 import { NextResponse } from "next/server";
 import { englishSlugToGermanPath, germanPathToInternal, switchLanguagePath } from "./lib/routes";
+import { brandIdForHost } from "./config/brands";
 
 /**
- * Language routing
- *  - /en/...      English, served as is (app/[lang]/... with lang = "en")
- *  - /admin/...   the admin area, served as is (no language)
+ * Company and language routing
+ *
+ * The domain picks the company (config/brands.js -> domains): every page is
+ * rewritten internally to /<company>/<lang>/..., i.e. app/[site]/[lang]/...
+ * The visitor never sees the company in the address.
+ *
+ *  - /admin/...   the admin area, served as is (shared by all three sites)
+ *  - /en/...      English: /<company>/en/...
  *  - /de/...      redirected to the German URL without "/de"
  *  - German URL with an English slug (/about-us): redirected to /ueber-uns
- *  - everything else is German: rewritten internally to /de/<internal slug>
- *
- * Later, this is also where the domain (Frankfurt / Offenbach / Rodgau)
- * can be read from the Host header and passed on to the app.
+ *  - everything else is German: /<company>/de/<internal slug>
  */
 export function proxy(request) {
   const { pathname } = request.nextUrl;
 
-  if (pathname === "/en" || pathname.startsWith("/en/") || pathname === "/admin" || pathname.startsWith("/admin/")) {
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
     return NextResponse.next();
+  }
+
+  const site = brandIdForHost(request.headers.get("host"));
+
+  if (pathname === "/en" || pathname.startsWith("/en/")) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${site}${pathname}`;
+    return NextResponse.rewrite(url);
   }
 
   if (pathname === "/de" || pathname.startsWith("/de/")) {
@@ -35,7 +46,7 @@ export function proxy(request) {
 
   const url = request.nextUrl.clone();
   const internal = germanPathToInternal(pathname);
-  url.pathname = internal === "/" ? "/de" : `/de${internal}`;
+  url.pathname = internal === "/" ? `/${site}/de` : `/${site}/de${internal}`;
   return NextResponse.rewrite(url);
 }
 

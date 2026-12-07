@@ -24,6 +24,12 @@ const pages = {
     openings: {
       title: "Unsere aktuellen Stellenangebote",
       text: "Hier finden Sie unsere offenen Stellen in den Bereichen Pflege, Betreuung und Verwaltung. Jedes Stellenangebot enthält klare Anforderungen und bietet einen unkomplizierten Bewerbungsprozess.",
+      // shown while no job is published (not in Figma)
+      empty: {
+        title: "Zurzeit keine offenen Stellen",
+        text: "Gerade ist keine Stelle ausgeschrieben. Wir lernen Sie trotzdem gern kennen: Schicken Sie uns Ihre Initiativbewerbung über das Formular unten.",
+        button: "Initiativ bewerben",
+      },
     },
     button: "Mehr erfahren",
     by: "Von",
@@ -74,6 +80,11 @@ const pages = {
     openings: {
       title: "Our Current Job Openings",
       text: "Here’s where you can explore roles across care, support, and administration. Each position includes clear requirements and a simple application process.",
+      empty: {
+        title: "No open positions right now",
+        text: "We aren’t advertising any roles at the moment, but we’d still love to hear from you: send us an unsolicited application using the form below.",
+        button: "Apply Anyway",
+      },
     },
     button: "Learn More",
     by: "By",

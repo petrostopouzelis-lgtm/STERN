@@ -87,6 +87,10 @@
   line-height: var(--line-height-heading);
 }
 
+.frankfurt .cardTitle {
+  color: var(--color-partner-frankfurt);
+}
+
 .offenbach .cardTitle {
   color: var(--color-partner-offenbach);
 }

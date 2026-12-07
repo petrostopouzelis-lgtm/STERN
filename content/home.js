@@ -18,8 +18,12 @@ const home = {
     locations: {
       title: "Unsere Standorte im Großraum Frankfurt",
       text: "Wir sind stolz darauf, Frankfurt unsere Heimat zu nennen – mit zuverlässigen Partnern in Offenbach und Rodgau. Egal, wo Sie sich im Raum Frankfurt befinden: Sie können sich darauf verlassen, dass unser Team Sie direkt vor Ort unterstützt.",
-      offenbachButton: "Ich suche Pflege in Offenbach",
-      rodgauButton: "Ich suche Pflege in Rodgau",
+      // one button per partner site: each domain shows the other two
+      careIn: {
+        frankfurt: "Ich suche Pflege in Frankfurt", // not in Figma (the Frankfurt site doesn't link to itself)
+        offenbach: "Ich suche Pflege in Offenbach",
+        rodgau: "Ich suche Pflege in Rodgau",
+      },
     },
     journey: {
       banner: "Ihr Weg in der Pflege verdient die richtige Unterstützung, von Tag eins an.",
@@ -72,8 +76,11 @@ const home = {
     locations: {
       title: "Our Locations in Broader Frankfurt",
       text: "We’re proud to call Frankfurt our home base, with trusted partners in Offenbach and Rodgau. No matter where you are around Frankfurt, you can count on our team to support you close to home.",
-      offenbachButton: "I am looking for care in Offenbach",
-      rodgauButton: "I am looking for care in Rodgau",
+      careIn: {
+        frankfurt: "I am looking for care in Frankfurt", // not in Figma
+        offenbach: "I am looking for care in Offenbach",
+        rodgau: "I am looking for care in Rodgau",
+      },
     },
     journey: {
       banner: "Your care journey deserves the right support, from day one.",

@@ -1,73 +1,136 @@
 /**
  * Brand configuration per domain.
  *
- * One codebase serves three domains. Only logos and colours change between
- * them; everything else (layout, components, text) is shared.
+ * One codebase serves three companies, each on its own domain. Logos, colours,
+ * company name and contact details change between them; layout, components
+ * and text are shared.
  *
- * Right now only Frankfurt is built. Offenbach and Rodgau are listed so the
- * structure is ready, but their colours are not defined in Figma yet:
- * fill them in when the palettes are supplied, then add their domains to
- * `domains` below.
+ * The domain picks the brand in proxy.js (see `domains` below); the pages are
+ * prerendered once per brand under app/[site]/[lang]. Server code reads the
+ * brand with getBrand() (lib/brand.js), client components with useBrand()
+ * (components/BrandProvider).
+ *
+ * Colours: Figma colour styles "color/primary <company>/full | light | gradient".
+ * Logos: raster files exported from Figma until the final logo files arrive.
+ * Everything marked TODO is listed in the "missing to finalise" document.
  */
+
+// Frankfurt's contact details. Offenbach and Rodgau use them as placeholders
+// until their own are supplied (TODO: replace before those sites go live).
+const frankfurtContact = {
+  street: "Grosse Eschenheimer Straße 9",
+  city: "60313 Frankfurt am Main",
+  email: "info@medicare-frankfurt.de", // TODO confirm: the domain looks like another company's
+  phone: { label: "069 / 92 03 80 70", href: "tel:+496992038070" },
+  fax: "069 / 92 03 80 72",
+  emergency: { label: "0176 723 376 26", href: "tel:+4917672337626" },
+  management: "Natalia Sadetskaya",
+};
+
+/* Public address of each site, without a trailing slash. Set the variables when
+   the domains are known (see .env.example). Until then canonical links point to
+   localhost and the links between the sites go to the Locations page. */
+const siteUrl = (value) => (value ? value.replace(/\/+$/, "") : null);
 
 export const brands = {
   frankfurt: {
     id: "frankfurt",
+    town: "Frankfurt am Main",
     companyName: "Ambulante Alten- und Krankenpflege Stern GmbH",
-    // Contact details as shown in Figma. TODO confirm with the client:
-    // the email domain "medicare-frankfurt.de" looks like it belongs to another company.
-    contact: {
-      street: "Grosse Eschenheimer Straße 9",
-      city: "60313 Frankfurt am Main",
-      email: "info@medicare-frankfurt.de",
-      phone: { label: "069 / 92 03 80 70", href: "tel:+496992038070" },
-      fax: "069 / 92 03 80 72",
-      emergency: { label: "0176 723 376 26", href: "tel:+4917672337626" },
-      management: "Natalia Sadetskaya",
-    },
-    // Partner sites linked from the home page ("I am looking for care in …"
-    // buttons and the map). TODO: their web addresses aren't in Figma; until
-    // they're filled in, those links go to the Locations page.
-    // Documents linked from the pages. TODO: the quality report PDF (About page)
-    // isn't available yet; until it is, the button links to the Contact page.
-    documents: {
-      qualityReport: null,
-    },
-    partnerSites: {
-      offenbach: null,
-      rodgau: null,
-    },
+    companyNameEn: "Outpatient geriatric and nursing care Stern GmbH", // footer of the English pages, as in Figma
+    siteUrl: siteUrl(process.env.NEXT_PUBLIC_SITE_URL),
+    contact: frankfurtContact,
+    // TODO: the quality report PDF (About page). Until it is there, the button
+    // links to the Contact page.
+    documents: { qualityReport: null },
     colors: {
-      primary: "#2f6a57",       // color/primary frankfurt/full
-      primaryLight: "#97f4d6",  // color/primary frankfurt/light
-      gradientStart: "#2f6a57",
+      primary: "#2f6a57", // color/primary frankfurt/full
+      primaryLight: "#97f4d6", // color/primary frankfurt/light
+      gradientStart: "#2f6a57", // color/primary frankfurt/gradient
       gradientEnd: "#5cd0ab",
+      primaryContrast: "#2f6a57", // high contrast mode: already dark enough
     },
     logos: {
-      // Full logos are PNGs exported from Figma at their original aspect ratio (1076 x 364).
-      full: { src: "/brand/frankfurt-full-primary.png", width: 1076, height: 364 },
-      fullWhite: { src: "/brand/frankfurt-full-white.png", width: 1076, height: 364 },
-      monogram: { src: "/brand/frankfurt-monogram-primary.png", width: 335, height: 297 },
-      monogramWhite: { src: "/brand/frankfurt-monogram-white.png", width: 335, height: 297 },
+      full: { src: "/brand/frankfurt-full-primary.png", width: 3044, height: 1031 },
+      fullWhite: { src: "/brand/frankfurt-full-white.png", width: 3044, height: 1031 },
+      monogram: { src: "/brand/frankfurt-monogram-primary.png", width: 948, height: 841 },
+      monogramWhite: { src: "/brand/frankfurt-monogram-white.png", width: 948, height: 841 },
     },
   },
 
-  // Not built yet: colours to be supplied.
-  offenbach: null,
-  rodgau: null,
+  offenbach: {
+    id: "offenbach",
+    town: "Offenbach am Main",
+    companyName: "Ambulante Kranken- und Altenpflege am Main GmbH", // as written in the logo; TODO confirm
+    siteUrl: siteUrl(process.env.NEXT_PUBLIC_SITE_URL_OFFENBACH),
+    contact: frankfurtContact, // TODO: Offenbach's own address, phone, email and emergency number
+    documents: { qualityReport: null }, // TODO
+    colors: {
+      primary: "#00b1cc", // color/primary offenbach/full
+      primaryLight: "#6eecff", // color/primary offenbach/light
+      gradientStart: "#00b1cc", // color/primary offenbach/gradient
+      gradientEnd: "#fab91c",
+      // Not in Figma: a darker turquoise for high contrast mode, because the
+      // brand turquoise is too light for text (2.4:1 on the page background).
+      primaryContrast: "#00788a",
+    },
+    // Figma has no white full logo for Offenbach: the footer uses the white monogram.
+    logos: {
+      full: { src: "/brand/offenbach-full-primary.png", width: 340, height: 140 },
+      fullWhite: { src: "/brand/offenbach-monogram-white.png", width: 340, height: 140 },
+      monogram: { src: "/brand/offenbach-monogram-primary.png", width: 340, height: 140 },
+      monogramWhite: { src: "/brand/offenbach-monogram-white.png", width: 340, height: 140 },
+    },
+  },
+
+  rodgau: {
+    id: "rodgau",
+    town: "Rodgau",
+    companyName: "Ambulanter Pflegedienst Rodgau", // TODO: the company's real name (not in Figma)
+    siteUrl: siteUrl(process.env.NEXT_PUBLIC_SITE_URL_RODGAU),
+    contact: frankfurtContact, // TODO: Rodgau's own address, phone, email and emergency number
+    documents: { qualityReport: null }, // TODO
+    colors: {
+      primary: "#169ed8", // color/primary rodgau/full
+      primaryLight: "#bde3fa", // color/primary rodgau/light
+      gradientStart: "#1aa4e0", // color/primary rodgau/gradient
+      gradientEnd: "#bde3fa",
+      primaryContrast: "#0b6fa0", // not in Figma: darker blue for high contrast mode
+    },
+    // Figma has only the monogram for Rodgau, so it stands in for the full logo.
+    logos: {
+      full: { src: "/brand/rodgau-monogram-primary.png", width: 161, height: 138 },
+      fullWhite: { src: "/brand/rodgau-monogram-white.png", width: 161, height: 138 },
+      monogram: { src: "/brand/rodgau-monogram-primary.png", width: 161, height: 138 },
+      monogramWhite: { src: "/brand/rodgau-monogram-white.png", width: 161, height: 138 },
+    },
+  },
 };
 
-/** Hostname -> brand id. Add the real domains when they are known. */
-export const domains = {
-  localhost: "frankfurt",
-};
-
+export const brandIds = Object.keys(brands);
 export const defaultBrandId = "frankfurt";
 
-export function getBrandForHost(host) {
+/* Hostname -> brand id. *.localhost works in every browser without setup, for
+   trying the sites locally. TODO: add the real domains (with and without www). */
+export const domains = {
+  localhost: "frankfurt",
+  "frankfurt.localhost": "frankfurt",
+  "offenbach.localhost": "offenbach",
+  "rodgau.localhost": "rodgau",
+};
+
+export function brandIdForHost(host) {
   const hostname = (host || "").split(":")[0].toLowerCase();
-  const id = domains[hostname] || defaultBrandId;
-  return brands[id] || brands[defaultBrandId];
+  return domains[hostname] || defaultBrandId;
+}
+
+export function hasBrand(id) {
+  return Object.hasOwn(brands, id);
+}
+
+/** The other two companies, for the links between the sites. */
+export function partnersOf(brand) {
+  return brandIds.filter((id) => id !== brand.id).map((id) => brands[id]);
 }
 
 /** CSS custom properties for a brand, written onto <html>. */
@@ -77,5 +140,6 @@ export function brandStyleVars(brand) {
     "--brand-primary-light": brand.colors.primaryLight,
     "--brand-gradient-start": brand.colors.gradientStart,
     "--brand-gradient-end": brand.colors.gradientEnd,
+    "--brand-primary-contrast": brand.colors.primaryContrast,
   };
 }

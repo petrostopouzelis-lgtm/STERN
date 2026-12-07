@@ -20,15 +20,18 @@
   flex: none;
 }
 
+/* sized by Logo (each company's logo fitted into Frankfurt's 213px slot) */
 .logoFull {
-  width: 213px;
+  width: auto;
   height: auto;
 }
 
+/* monograms by height, so a wide one (Offenbach's wave) keeps its proportions:
+   40px = Frankfurt's 45px wide monogram */
 .logoMonogram {
   display: none;
-  width: 45px;
-  height: auto;
+  width: auto;
+  height: 40px;
 }
 
 /* ---------- desktop menu ---------- */
@@ -196,7 +199,7 @@
   }
 
   .logoMonogram {
-    width: 54px;
+    height: 48px; /* Frankfurt's 54px wide monogram */
   }
 
   .menuButton {

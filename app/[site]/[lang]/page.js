@@ -3,7 +3,8 @@ import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { organizationLd } from "@/lib/structured-data";
 import JsonLd from "@/components/JsonLd/JsonLd";
-import { brands, defaultBrandId } from "@/config/brands";
+import { partnersOf } from "@/config/brands";
+import { getBrand } from "@/lib/brand";
 import { getHomeContent } from "@/content/home";
 import Hero from "@/components/Hero/Hero";
 import Button from "@/components/Button/Button";
@@ -36,10 +37,13 @@ export async function generateMetadata({ params }) {
 export default async function HomePage({ params }) {
   const { lang } = await params;
   const t = getHomeContent(lang);
-  const brand = brands[defaultBrandId];
+  const brand = await getBrand();
 
+  /* The other two companies' sites (until their addresses are known, the
+     Locations page): logos, buttons and map areas */
   const locationsHref = href("locations", lang);
-  const partnerHref = (id) => brand.partnerSites[id] || locationsHref;
+  const [left, right] = partnersOf(brand);
+  const partnerHref = (partner) => (partner.siteUrl ? partner.siteUrl + href("home", lang) : locationsHref);
 
   return (
     <>
@@ -58,9 +62,9 @@ export default async function HomePage({ params }) {
       {/* Locations */}
       <section className={`container ${styles.locations}`} aria-labelledby="home-locations">
         <Divider className={styles.logoDivider}>
-          <Image src="/brand/offenbach-monogram-primary.png" alt="" width={45} height={26} />
+          <Logo brand={left} variant="monogram" width={45} alt="" />
           <Logo variant="monogram" width={54} />
-          <Image src="/brand/rodgau-monogram-primary.png" alt="" width={45} height={38} />
+          <Logo brand={right} variant="monogram" width={45} alt="" />
         </Divider>
         <h2 id="home-locations" className={`title-secondary ${styles.centered}`}>
           {t.locations.title}
@@ -69,20 +73,19 @@ export default async function HomePage({ params }) {
           <div className={styles.locationsText}>
             <p className={`content-main ${styles.justified}`}>{t.locations.text}</p>
             <div className={styles.stack}>
-              <Button href={partnerHref("offenbach")} size="secondary" fullWidth>
-                {t.locations.offenbachButton}
-              </Button>
-              <Button href={partnerHref("rodgau")} size="secondary" fullWidth>
-                {t.locations.rodgauButton}
-              </Button>
+              {[left, right].map((partner) => (
+                <Button key={partner.id} href={partnerHref(partner)} size="secondary" fullWidth>
+                  {t.locations.careIn[partner.id]}
+                </Button>
+              ))}
             </div>
           </div>
           <div className={styles.locationsMap}>
             <LocationsMap
               links={{
-                frankfurt: locationsHref,
-                offenbach: partnerHref("offenbach"),
-                rodgau: partnerHref("rodgau"),
+                [brand.id]: locationsHref,
+                [left.id]: partnerHref(left),
+                [right.id]: partnerHref(right),
               }}
             />
           </div>

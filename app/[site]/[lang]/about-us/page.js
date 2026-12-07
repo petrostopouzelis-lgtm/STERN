@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
-import { brands, defaultBrandId } from "@/config/brands";
+import { partnersOf } from "@/config/brands";
+import { getBrand } from "@/lib/brand";
 import { getAboutContent } from "@/content/about";
 import Button from "@/components/Button/Button";
 import Divider from "@/components/Divider/Divider";
@@ -28,7 +29,8 @@ export async function generateMetadata({ params }) {
 export default async function AboutPage({ params }) {
   const { lang } = await params;
   const t = getAboutContent(lang);
-  const brand = brands[defaultBrandId];
+  const brand = await getBrand();
+  const [left, right] = partnersOf(brand);
   const qualityReport = brand.documents?.qualityReport || href("contact", lang);
 
   return (
@@ -186,9 +188,9 @@ export default async function AboutPage({ params }) {
 
         <section className={`container ${styles.where}`} aria-labelledby="about-where">
           <Divider className={styles.logoDivider}>
-            <Image src="/brand/offenbach-monogram-primary.png" alt="" width={45} height={26} className={styles.partnerLogo} />
+            <Logo brand={left} variant="monogram" width={45} alt="" className={styles.partnerLogo} />
             <Logo variant="monogram" width={54} alt="" className={styles.sternLogo} />
-            <Image src="/brand/rodgau-monogram-primary.png" alt="" width={45} height={38} className={styles.partnerLogo} />
+            <Logo brand={right} variant="monogram" width={45} alt="" className={styles.partnerLogo} />
           </Divider>
           <div className={styles.whereBody}>
             <h2 id="about-where" className="title-secondary">
