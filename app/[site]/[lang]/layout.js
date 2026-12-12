@@ -1,3 +1,4 @@
+import Script from "next/script";
 import { DM_Sans, DM_Serif_Text } from "next/font/google";
 import { notFound } from "next/navigation";
 import { brandIds, hasBrand, brandStyleVars } from "@/config/brands";
@@ -82,7 +83,9 @@ export default async function RootLayout({ children, params }) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: a11yBootScript }} />
+        <Script id="a11y-boot" strategy="beforeInteractive">
+          {a11yBootScript}
+        </Script>
       </head>
       <body>
         <BrandProvider brandId={brand.id}>
