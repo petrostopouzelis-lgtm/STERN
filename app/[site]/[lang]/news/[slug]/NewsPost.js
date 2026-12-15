@@ -27,10 +27,14 @@ export default function NewsPost({ post, others, groups, t, sidebarTitle, lang }
             </h1>
             <p className={styles.lead}>{post.lead || post.excerpt}</p>
             <p className={styles.meta}>
-              <span>
-                {t.by} {post.author}
-              </span>
-              <Icon name="dot" />
+              {post.author && (
+                <>
+                  <span>
+                    {t.by} {post.author}
+                  </span>
+                  <Icon name="dot" />
+                </>
+              )}
               <time dateTime={post.date}>{formatDate(post.date, lang)}</time>
             </p>
           </div>
@@ -56,7 +60,7 @@ export default function NewsPost({ post, others, groups, t, sidebarTitle, lang }
                 id={`more-${p.slug}`}
                 image={p.image}
                 title={p.title}
-                author={`${t.by} ${p.author}`}
+                author={p.author && `${t.by} ${p.author}`}
                 date={formatDate(p.date, lang)}
                 dateTime={p.date}
                 excerpt={p.excerpt}

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link/Link";
 import Icon from "@/components/Icon/Icon";
 import SmoothDetails from "@/components/SmoothDetails/SmoothDetails";
 import styles from "./PostSidebar.module.css";

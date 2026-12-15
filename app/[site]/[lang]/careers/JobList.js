@@ -33,7 +33,7 @@ export default function JobList({ jobs, t, lang }) {
                 headingLevel="h3"
                 image={job.image}
                 title={job.title}
-                author={`${t.by} ${job.author}`}
+                author={job.author && `${t.by} ${job.author}`}
                 date={formatDate(job.date, lang)}
                 dateTime={job.date}
                 excerpt={job.excerpt}

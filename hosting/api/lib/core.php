@@ -1,5 +1,5 @@
 <?php
-/** Settings, database and text helpers, shared by the content API and the admin. PHP 8.0 or newer. */
+/** Settings, database and text helpers, shared by the content API and the admin. PHP 8.1 or newer. */
 declare(strict_types=1);
 
 ini_set('display_errors', '0'); // errors go to the host's log, never into a page

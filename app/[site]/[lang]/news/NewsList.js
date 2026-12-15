@@ -23,7 +23,7 @@ export default function NewsList({ posts, t, lang }) {
             headingLevel="h2"
             image={post.image}
             title={post.title}
-            author={`${t.by} ${post.author}`}
+            author={post.author && `${t.by} ${post.author}`}
             date={formatDate(post.date, lang)}
             dateTime={post.date}
             excerpt={post.excerpt}

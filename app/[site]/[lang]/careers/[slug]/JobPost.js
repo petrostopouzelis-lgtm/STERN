@@ -30,10 +30,14 @@ export default function JobPost({ job, jobLinks, groups, company, t, sidebarTitl
           </h1>
           <p className={styles.lead}>{job.excerpt}</p>
           <p className={styles.meta}>
-            <span>
-              {t.by} {job.author}
-            </span>
-            <Icon name="dot" />
+            {job.author && (
+              <>
+                <span>
+                  {t.by} {job.author}
+                </span>
+                <Icon name="dot" />
+              </>
+            )}
             <time dateTime={job.date}>{formatDate(job.date, lang)}</time>
           </p>
         </div>

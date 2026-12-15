@@ -35,9 +35,6 @@ const staticConfig = {
     resolveAlias: {
       // no data/ folder and no cached functions: content comes from /api/content.php
       "@/lib/store": "./lib/store.static.js",
-      // public addresses differ from the folders under app/, which only a server
-      // can tell the client router, so links load the next page in full
-      "next/link": "./components/StaticLink/StaticLink.js",
     },
   },
 };
