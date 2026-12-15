@@ -98,6 +98,7 @@ async function build(brand) {
   await cp(at("app/admin/admin.css"), path.join(assets, "admin.css"));
   await cp(at("lib/rich-text.js"), path.join(assets, "rich-text.js"));
   await cp(at("lib/slug.js"), path.join(assets, "slug.js"));
+  await writeFile(path.join(assets, "fonts.css"), await adminFonts(path.join(out, "_next/static/chunks")));
   const { dictionaries } = await import(`data:text/javascript;base64,${(await readFile(at("app/admin/_lib/dictionary.js"))).toString("base64")}`);
   await writeFile(path.join(dest, "api/lib/dictionary.json"), JSON.stringify(dictionaries, null, 2));
 
@@ -105,6 +106,15 @@ async function build(brand) {
   if (!data.brand.urlIsSet) {
     console.warn(`\n!  No address set for ${brand}: canonical links, previews and the sitemap point to ${data.brand.siteUrl}.\n   Set NEXT_PUBLIC_SITE_URL${brand === "frankfurt" ? "" : `_${brand.toUpperCase()}`} (see .env.example) and build again before uploading.`);
   }
+}
+
+/* The site's fonts (next/font puts them into the build) for the admin's stylesheet. */
+async function adminFonts(folder) {
+  const sheets = (await readdir(folder)).filter((name) => name.endsWith(".css"));
+  const css = (await Promise.all(sheets.map((name) => readFile(path.join(folder, name), "utf8")))).join("");
+  const faces = [...new Set(css.match(/@font-face\{font-family:["']?DM S[^}]*\}/g))].map((face) => face.replaceAll("url(../", "url(/_next/static/"));
+  if (!faces.length) throw new Error("The fonts for the admin are not in the build's CSS any more.");
+  return `${faces.join("\n")}\n:root { --font-dm-sans: "DM Sans", "DM Sans Fallback"; --font-dm-serif-text: "DM Serif Text"; }\n`;
 }
 
 /* Next.js writes the page data in pieces. A marker cut in two by that would stay

@@ -213,7 +213,7 @@ function page_start(string $title): void
     $lang = admin_lang();
     echo "<!DOCTYPE html>\n<html lang=\"$lang\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"robots\" content=\"noindex\">"
         . '<title>' . h("$title | " . t('product')) . '</title><link rel="icon" href="/favicon.ico">'
-        . '<link rel="stylesheet" href="' . asset('admin.css') . '"><link rel="stylesheet" href="' . asset('php.css') . '">'
+        . '<link rel="stylesheet" href="' . asset('fonts.css') . '"><link rel="stylesheet" href="' . asset('admin.css') . '"><link rel="stylesheet" href="' . asset('php.css') . '">'
         . '<script type="module" src="' . asset('admin.js') . "\"></script></head>\n<body class=\"admin\">";
 }
 

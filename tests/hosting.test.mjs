@@ -157,7 +157,7 @@ test("login, its limits and the protection of forms", async () => {
   assert.match(list.headers.get("cache-control"), /no-store/);
   assert.equal(list.headers.get("x-frame-options"), "DENY");
   keep("list-news.html", list.text);
-  for (const address of ["/admin/assets/admin.css", "/admin/assets/php.css", "/admin/assets/admin.js", "/admin/assets/rich-text.js", "/admin/assets/slug.js"]) assert.equal((await admin.get(address)).status, 200, address);
+  for (const address of ["/admin/assets/fonts.css", "/admin/assets/admin.css", "/admin/assets/php.css", "/admin/assets/admin.js", "/admin/assets/rich-text.js", "/admin/assets/slug.js"]) assert.equal((await admin.get(address)).status, 200, address);
 });
 
 /* ---------- content ---------- */
