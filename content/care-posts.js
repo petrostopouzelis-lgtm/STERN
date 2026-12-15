@@ -15,6 +15,7 @@
  */
 
 import { getCollection } from "@/lib/store";
+import { localizeCare } from "@/lib/localize";
 import { getServicesContent } from "@/content/services";
 
 /* slug = icon name of the service; key = its key in content/services.js */
@@ -60,8 +61,7 @@ export async function getCareEntries() {
 
 /** The six posts in one language, in card order: { slug, icon, image, mock, title, excerpt, lead, body } */
 export async function getCarePosts(lang) {
-  const l = pages[lang] ? lang : "de";
-  return (await getCareEntries()).map(({ de, en, ...meta }) => ({ ...meta, icon: meta.slug, ...(l === "en" ? en : de) }));
+  return localizeCare(await getCareEntries(), lang);
 }
 
 export async function getCarePost(slug, lang) {

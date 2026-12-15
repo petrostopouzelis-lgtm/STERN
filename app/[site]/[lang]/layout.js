@@ -5,6 +5,7 @@ import { brandIds, hasBrand, brandStyleVars } from "@/config/brands";
 import { getBrand } from "@/lib/brand";
 import { locales, hasLocale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
+import { isStaticExport } from "@/lib/static-export";
 import { a11yBootScript } from "@/lib/a11y";
 import { getDictionary } from "@/dictionaries";
 import { getHomeContent } from "@/content/home";
@@ -32,9 +33,12 @@ const dmSerifText = DM_Serif_Text({
   display: "swap",
 });
 
-/* Every page exists once per company (the domain picks it, see proxy.js) and language. */
+/* Every page exists once per company (the domain picks it, see proxy.node.js) and language. */
 export function generateStaticParams() {
-  return brandIds.flatMap((site) => locales.map((lang) => ({ site, lang })));
+  const only = process.env.NEXT_PUBLIC_BRAND; // a static build is one company's
+  if (isStaticExport && !hasBrand(only)) throw new Error(`NEXT_PUBLIC_BRAND is "${only}". Use one of: ${brandIds.join(", ")}.`);
+  const sites = isStaticExport ? [only] : brandIds;
+  return sites.flatMap((site) => locales.map((lang) => ({ site, lang })));
 }
 
 /* Defaults for every page; each page adds its own title, description, canonical

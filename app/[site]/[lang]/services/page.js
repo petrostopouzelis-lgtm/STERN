@@ -1,15 +1,17 @@
 import Image from "next/image";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
+import { isStaticExport } from "@/lib/static-export";
 import { getServicesContent } from "@/content/services";
 import { getCarePosts } from "@/content/care-posts";
 import Hero from "@/components/Hero/Hero";
 import Logo from "@/components/Logo/Logo";
 import Panel from "@/components/Panel/Panel";
 import ScrollArea from "@/components/ScrollArea/ScrollArea";
-import ServiceCard from "@/components/ServiceCard/ServiceCard";
 import CareRightsCard from "@/components/CareRightsCard/CareRightsCard";
 import ConsultationBanner from "@/components/ConsultationBanner/ConsultationBanner";
+import LiveServiceCards from "./LiveServiceCards";
+import ServiceCards from "./ServiceCards";
 import styles from "./page.module.css";
 
 /* Services page (Figma "STERN Services Page - Standard PC"). Text: content/services.js */
@@ -42,21 +44,11 @@ export default async function ServicesPage({ params }) {
           <p className={styles.lead}>{t.howWeCare.lead}</p>
         </div>
         <ScrollArea className={styles.scrollBox} labelledBy="services-how">
-          <ul className={styles.cards}>
-            {posts.map((post, i) => (
-              <li key={post.slug}>
-                <ServiceCard
-                  id={`service-${post.icon}`}
-                  icon={post.icon}
-                  title={post.title}
-                  text={post.excerpt}
-                  buttonLabel={t.howWeCare.button}
-                  href={href("services", lang, post.slug)}
-                  iconSide={i % 2 ? "end" : "start"}
-                />
-              </li>
-            ))}
-          </ul>
+          {isStaticExport ? (
+            <LiveServiceCards initial={posts} button={t.howWeCare.button} lang={lang} />
+          ) : (
+            <ServiceCards posts={posts} button={t.howWeCare.button} lang={lang} />
+          )}
         </ScrollArea>
       </section>
 

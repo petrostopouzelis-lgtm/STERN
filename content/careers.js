@@ -9,7 +9,7 @@
  */
 
 import { getCollection } from "@/lib/store";
-import { jobBodyText } from "@/lib/rich-text";
+import { localizeJobs } from "@/lib/localize";
 
 const pages = {
   de: {
@@ -237,26 +237,9 @@ export function getCareersContent(lang) {
   return pages[lang] || pages.de;
 }
 
-/* jobs hidden in /admin are left out everywhere on the site */
-const visible = (items) => items.filter((item) => !item.hidden);
-
 /** Jobs in one language: { slug, image, author, date, title, excerpt, body (rich text, lib/rich-text.js), contact? } */
 export async function getJobs(lang) {
-  const l = lang === "en" ? "en" : "de";
-  const jobs = visible(await getCollection("jobs"));
-  return jobs.map(({ de, en, contact, ...job }) => ({
-    ...job,
-    ...(l === "en" ? en : de),
-    body: jobBodyText((l === "en" ? en : de).body),
-    contact: contact && {
-      name: contact.name[l],
-      company: contact.company[l],
-      street: contact.street[l],
-      city: contact.city,
-      mobile: contact.mobile,
-      email: contact.email,
-    },
-  }));
+  return localizeJobs(await getCollection("jobs"), lang);
 }
 
 export async function getJob(slug, lang) {
@@ -265,5 +248,5 @@ export async function getJob(slug, lang) {
 
 /** Slugs of all visible jobs (for generateStaticParams and the sitemap). */
 export async function getJobSlugs() {
-  return visible(await getCollection("jobs")).map((job) => ({ slug: job.slug, date: job.date }));
+  return (await getJobs("de")).map((job) => ({ slug: job.slug, date: job.date }));
 }

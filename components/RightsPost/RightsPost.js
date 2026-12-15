@@ -3,12 +3,14 @@ import { href } from "@/lib/routes";
 import { getRightsPost } from "@/content/rights";
 import { formatDate } from "@/content/news";
 import { getSidebarContent, getSidebarGroups } from "@/content/sidebar";
+import { isStaticExport } from "@/lib/static-export";
 import { articleLd } from "@/lib/structured-data";
 import JsonLd from "@/components/JsonLd/JsonLd";
 import Accordion from "@/components/Accordion/Accordion";
 import SmoothDetails from "@/components/SmoothDetails/SmoothDetails";
 import ConsultationBanner from "@/components/ConsultationBanner/ConsultationBanner";
 import Icon from "@/components/Icon/Icon";
+import LiveSidebar from "@/components/LiveSidebar/LiveSidebar";
 import PostSidebar from "@/components/PostSidebar/PostSidebar";
 import styles from "./RightsPost.module.css";
 
@@ -24,6 +26,7 @@ import styles from "./RightsPost.module.css";
 export default async function RightsPost({ route, lang }) {
   const t = getRightsPost(route, lang);
   const s = getSidebarContent(lang);
+  const groups = await getSidebarGroups(lang);
   const titleId = `${route}-title`;
   const navItems = [{ id: "introduction", nav: t.introduction }, ...t.topics];
 
@@ -104,7 +107,11 @@ export default async function RightsPost({ route, lang }) {
             {t.outro && <p className={styles.text}>{t.outro}</p>}
           </div>
 
-          <PostSidebar title={s.title} groups={await getSidebarGroups(lang)} className={styles.sidebar} />
+          {isStaticExport ? (
+            <LiveSidebar s={s} initial={groups} lang={lang} className={styles.sidebar} />
+          ) : (
+            <PostSidebar title={s.title} groups={groups} className={styles.sidebar} />
+          )}
         </div>
       </article>
 

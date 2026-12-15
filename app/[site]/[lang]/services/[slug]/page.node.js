@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
@@ -7,11 +6,8 @@ import JsonLd from "@/components/JsonLd/JsonLd";
 import { CARE_POSTS, getCarePost, getCarePosts, getCarePostsContent } from "@/content/care-posts";
 import { getServicesContent } from "@/content/services";
 import { getSidebarContent, getSidebarGroups } from "@/content/sidebar";
-import PostCard from "@/components/PostCard/PostCard";
-import PostSidebar from "@/components/PostSidebar/PostSidebar";
-import RichText from "@/components/RichText/RichText";
 import ConsultationBanner from "@/components/ConsultationBanner/ConsultationBanner";
-// same layout as a news post (no Figma design of its own): the news post styles
+import CarePost from "./CarePost";
 import styles from "../../news/[slug]/page.module.css";
 
 /* Care service post (one per card on the Services page). Text: /admin, seeded
@@ -53,47 +49,7 @@ export default async function CarePostPage({ params }) {
           { name: post.title, path: url },
         ])}
       />
-      <article className={styles.article} aria-labelledby="post-title">
-        <header className={`container ${styles.head}`}>
-          <div className={styles.photo}>
-            <Image src={post.image} alt="" fill priority sizes="(max-width: 767px) 100vw, 350px" className={styles.image} />
-          </div>
-          <div className={styles.headText}>
-            <p className={`header-secondary ${styles.eyebrow}`}>{t.eyebrow}</p>
-            <h1 id="post-title" className="title-secondary">
-              {post.title}
-            </h1>
-            <p className={styles.lead}>{post.lead || post.excerpt}</p>
-          </div>
-        </header>
-
-        <div className={`container ${styles.main}`}>
-          <div className={styles.body}>
-            <RichText text={post.body} />
-          </div>
-          <PostSidebar title={s.title} groups={await getSidebarGroups(lang)} className={styles.sidebar} />
-        </div>
-      </article>
-
-      <section className={`container ${styles.more}`} aria-labelledby="post-more">
-        <h2 id="post-more" className="title-secondary">
-          {t.readMore}
-        </h2>
-        <ul className={styles.moreCards}>
-          {others.map((p) => (
-            <li key={p.slug}>
-              <PostCard
-                id={`more-${p.slug}`}
-                image={p.image}
-                title={p.title}
-                excerpt={p.excerpt}
-                href={href("services", lang, p.slug)}
-                buttonLabel={t.button}
-              />
-            </li>
-          ))}
-        </ul>
-      </section>
+      <CarePost post={post} others={others} groups={await getSidebarGroups(lang)} t={t} sidebarTitle={s.title} lang={lang} />
 
       <ConsultationBanner
         tone="light"
