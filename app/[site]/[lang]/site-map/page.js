@@ -14,8 +14,8 @@ import { getPosts } from "@/content/news";
 import { getServicesContent } from "@/content/services";
 import { getSidebarContent } from "@/content/sidebar";
 import { getSiteMapContent } from "@/content/site-map";
-import Divider from "@/components/Divider/Divider";
-import Logo from "@/components/Logo/Logo";
+import { getDictionary } from "@/dictionaries";
+import PageHead from "@/components/PageHead/PageHead";
 import LiveSiteMap from "@/components/SiteMap/LiveSiteMap";
 import SiteMap from "@/components/SiteMap/SiteMap";
 import styles from "./page.module.css";
@@ -34,6 +34,7 @@ export default async function SiteMapPage({ params }) {
   const brand = await getBrand();
   const rights = getSidebarContent(lang);
   const care = await getCarePosts(lang);
+  const { footer } = getDictionary(lang);
 
   const pages = {
     labels: {
@@ -50,19 +51,18 @@ export default async function SiteMapPage({ params }) {
       careers: t.allJobs,
       contact: getContactContent(lang).metaTitle,
       locations: getLocationsContent(lang).metaTitle,
+      privacy: footer.privacy,
+      cookies: footer.cookies,
+      legalNotice: footer.legalNotice,
+      accessibility: footer.accessibility,
+      feedback: footer.feedback,
     },
     sites: partnersOf(brand).map((partner) => ({ label: t.site.replace("{town}", partner.town), href: homeUrlFor(partner, lang) })),
   };
 
   return (
     <div className={`container ${styles.page}`}>
-      <div className={styles.head}>
-        <Divider className={styles.divider}>
-          <Logo variant="monogram" width={54} alt="" />
-        </Divider>
-        <h1 className="title-main">{t.title}</h1>
-        <p className="content-main">{t.text}</p>
-      </div>
+      <PageHead title={t.title} text={t.text} />
       {isStaticExport ? (
         <LiveSiteMap {...pages} care={care} lang={lang} />
       ) : (

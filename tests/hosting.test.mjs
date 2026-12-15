@@ -83,12 +83,12 @@ const entry = (more = {}) => ({
 /* ---------- static pages ---------- */
 
 test("pages, redirects and 404 pages", async () => {
-  for (const [address, text] of [["/", '<html lang="de"'], ["/aktuelles", '<html lang="de"'], ["/en", '<html lang="en"'], ["/en/news", '<html lang="en"'], ["/sitemap", 'href="/leistungen/basic-care"'], ["/en/site-map", 'href="/en/services/basic-care"'], ["/robots.txt", "Sitemap:"]]) {
+  for (const [address, text] of [["/", '<html lang="de"'], ["/aktuelles", '<html lang="de"'], ["/en", '<html lang="en"'], ["/en/news", '<html lang="en"'], ["/sitemap", 'href="/leistungen/basic-care"'], ["/en/site-map", 'href="/en/services/basic-care"'], ["/datenschutz", "Datenschutzerklärung"], ["/impressum", "DDG"], ["/cookie-richtlinie", "stern-a11y"], ["/barrierefreiheit", "BFSG"], ["/en/feedback", "mailto:"], ["/robots.txt", "Sitemap:"]]) {
     const { status, text: body } = await visitor.get(address);
     assert.equal(status, 200, address);
     assert.ok(body.includes(text), address);
   }
-  for (const [from, to] of [["/news", "/aktuelles"], ["/news/x", "/aktuelles/x"], ["/de", "/"], ["/de/aktuelles", "/aktuelles"], ["/de/careers/x", "/karriere/x"], ["/aktuelles/", "/aktuelles"], ["/aktuelles.html", "/aktuelles"], ["/site-map", "/sitemap"], ["/index.html", "/"], ["/en.html", "/en"], ["/admin", "/admin/"]]) {
+  for (const [from, to] of [["/news", "/aktuelles"], ["/news/x", "/aktuelles/x"], ["/de", "/"], ["/de/aktuelles", "/aktuelles"], ["/de/careers/x", "/karriere/x"], ["/aktuelles/", "/aktuelles"], ["/aktuelles.html", "/aktuelles"], ["/site-map", "/sitemap"], ["/legal-notice", "/impressum"], ["/index.html", "/"], ["/en.html", "/en"], ["/admin", "/admin/"]]) {
     const { status, location } = await visitor.get(from);
     assert.equal(status, 301, from);
     assert.equal(new URL(location, BASE).pathname, to, from);

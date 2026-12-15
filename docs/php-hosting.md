@@ -88,6 +88,8 @@ is not enough) in the FTP program.
 - `https://<domain>/api/config.php` answers **403 Forbidden**. If it shows an empty page instead, the host
   ignores `.htaccess`: don't go live, ask the host.
 - A test post with a photo, created in `/admin`, appears on the news page. Delete it again.
+- The privacy policy, cookie policy, legal notice and accessibility statement are complete and reviewed: no "Draft" notice and no
+  yellow gaps ([legal-review.md](legal-review.md)). The site must not go live without a legal notice and privacy policy.
 - `http://` leads to `https://`. If the panel has no option for this, remove the `#` from the two lines
   under "HTTPS" in `.htaccess`. Better do that in `scripts/htaccess.mjs`, or the next upload undoes it.
 

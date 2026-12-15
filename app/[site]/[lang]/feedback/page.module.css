@@ -1,0 +1,30 @@
+/* Not in Figma: page head, the grey form box and the contact lines of the site */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+  padding-block: var(--space-2xl) var(--space-3xl);
+}
+
+.section {
+  width: 100%;
+  max-width: 50rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  .page {
+    gap: var(--space-l);
+  }
+}

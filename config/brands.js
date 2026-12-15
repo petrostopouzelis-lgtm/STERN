@@ -18,13 +18,35 @@
 // Frankfurt's contact details. Offenbach and Rodgau use them as placeholders
 // until their own are supplied (TODO: replace before those sites go live).
 const frankfurtContact = {
-  street: "Grosse Eschenheimer Straße 9",
+  street: "Große Eschenheimer Straße 9",
   city: "60313 Frankfurt am Main",
   email: "info@medicare-frankfurt.de", // TODO confirm: the domain looks like another company's
   phone: { label: "069 / 92 03 80 70", href: "tel:+496992038070" },
   fax: "069 / 92 03 80 72",
   emergency: { label: "0176 723 376 26", href: "tel:+4917672337626" },
   management: "Natalia Sadetskaya",
+};
+
+/* From the companies' current websites (medicare-group.de/standorte, legal notice
+   of medicare-rodgau.de), read on 15 December 2026. TODO confirm all of it. */
+const offenbachContact = {
+  street: "Mainstraße 143",
+  city: "63065 Offenbach am Main",
+  email: "info@medicare-offenbach.de",
+  phone: { label: "069 / 77 06 75 77", href: "tel:+496977067577" },
+  fax: "069 / 77 06 75 78",
+  emergency: frankfurtContact.emergency, // TODO Offenbach's own emergency number, if it has one
+  management: null,
+};
+
+const rodgauContact = {
+  street: "Kronberger Straße 11", // TODO confirm: medicare-group.de says Obere Marktstraße 1-3
+  city: "63110 Rodgau",
+  email: "info@medicare-rodgau.de",
+  phone: { label: "06106 / 259 21 67", href: "tel:+4961062592167" },
+  fax: "06106 / 259 21 66",
+  emergency: frankfurtContact.emergency, // the same number on medicare-rodgau.de
+  management: null,
 };
 
 /* Public address of each site, without a trailing slash. Set the variables when
@@ -67,7 +89,7 @@ export const brands = {
     nameInText: "Ambulante Kranken- und Altenpflege am Main GmbH", // page text ({company}); TODO a shorter name
     companyName: "Ambulante Kranken- und Altenpflege am Main GmbH", // as written in the logo; TODO confirm
     siteUrl: siteUrl(process.env.NEXT_PUBLIC_SITE_URL_OFFENBACH),
-    contact: frankfurtContact, // TODO: Offenbach's own address, phone, email and emergency number
+    contact: offenbachContact,
     documents: { qualityReport: null }, // TODO
     colors: {
       primary: "#00b1cc", // color/primary offenbach/full
@@ -96,7 +118,7 @@ export const brands = {
     nameInText: "Ambulanter Pflegedienst Rodgau", // page text ({company}); TODO the real name
     companyName: "Ambulanter Pflegedienst Rodgau", // TODO: the company's real name (not in Figma)
     siteUrl: siteUrl(process.env.NEXT_PUBLIC_SITE_URL_RODGAU),
-    contact: frankfurtContact, // TODO: Rodgau's own address, phone, email and emergency number
+    contact: rodgauContact,
     documents: { qualityReport: null }, // TODO
     colors: {
       primary: "#169ed8", // color/primary rodgau/full
