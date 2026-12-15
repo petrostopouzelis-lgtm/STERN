@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link/Link";
 import { SHAPES } from "./shapes";
 import styles from "./LocationsMap.module.css";
 

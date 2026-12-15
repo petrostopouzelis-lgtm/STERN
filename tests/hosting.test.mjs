@@ -1,0 +1,328 @@
+/**
+ * Tests of an assembled site (deploy/<company>/) on a real Apache with PHP and
+ * MySQL, from the first setup to a deleted post. They run in GitHub Actions
+ * (.github/workflows/hosting.yml), which prepares the server:
+ *
+ *   BASE_URL       the site, e.g. http://localhost:8080
+ *   SETUP_KEY      setup_key of its api/config.php; the database is empty
+ *   PAGES_DIR      optional: folder that gets a copy of the admin pages, to look at
+ *   CHROME         optional: browser to draw pages with
+ *
+ * Don't point them at a live site: they create and delete content.
+ */
+import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { test } from "node:test";
+import { promisify } from "node:util";
+
+const { BASE_URL: BASE, SETUP_KEY, PAGES_DIR, CHROME } = process.env;
+if (!BASE || !SETUP_KEY) throw new Error("Set BASE_URL and SETUP_KEY (see the top of this file).");
+
+const USER = "redaktion";
+const PASSWORD = "nur-fuer-den-test-1";
+const PHOTO = readFileSync(new URL("../public/images/careers/job-nurse.jpg", import.meta.url));
+
+/* ---------- a small browser: cookies, forms ---------- */
+
+class Client {
+  cookies = new Map();
+
+  async request(address, options = {}) {
+    const response = await fetch(new URL(address, BASE), {
+      redirect: "manual",
+      ...options,
+      headers: { ...options.headers, cookie: [...this.cookies].map(([name, value]) => `${name}=${value}`).join("; ") },
+    });
+    for (const line of response.headers.getSetCookie()) {
+      const [, name, value] = line.match(/^([^=]+)=([^;]*)/);
+      this.cookies.set(name, value);
+    }
+    return { status: response.status, headers: response.headers, location: response.headers.get("location"), text: await response.text() };
+  }
+
+  get = (address) => this.request(address);
+
+  /** Sends a form with the page's token. Files are Blobs. */
+  async post(address, fields, { page = address, token } = {}) {
+    const body = new FormData();
+    body.set("csrf", token ?? (await this.get(page)).text.match(/name="csrf" value="([^"]+)"/)?.[1] ?? "");
+    for (const [name, value] of Object.entries(fields)) value instanceof Blob ? body.set(name, value, value.name) : body.set(name, value);
+    return this.request(address, { method: "POST", body });
+  }
+
+  login = (password = PASSWORD, username = USER) => this.post("/admin/login.php", { username, password });
+}
+
+const visitor = new Client();
+const admin = new Client();
+const photo = (name = "photo.jpg", type = "image/jpeg", content = PHOTO) => new File([content], name, { type });
+const api = async () => JSON.parse((await visitor.get("/api/content.php")).text);
+const keep = (name, html) => {
+  if (!PAGES_DIR) return;
+  mkdirSync(PAGES_DIR, { recursive: true });
+  writeFileSync(path.join(PAGES_DIR, name), html);
+};
+const entry = (more = {}) => ({
+  date: "2026-01-15",
+  author: "Erika Muster",
+  slug: "",
+  de_title: 'Größe & "Ä" </script><b>',
+  de_excerpt: "Kurz & gut: ein Beitrag mit $1 und __TITLE__.",
+  de_lead: "",
+  de_body: "## Überschrift\n\n- eins\n- ==zwei==\n\nEin <i>Absatz</i>.",
+  en_title: "Own post",
+  en_excerpt: "Short & sweet.",
+  en_lead: "",
+  en_body: "Text",
+  image: photo(),
+  ...more,
+});
+
+/* ---------- static pages ---------- */
+
+test("pages, redirects and 404 pages", async () => {
+  for (const [address, text] of [["/", '<html lang="de"'], ["/aktuelles", '<html lang="de"'], ["/en", '<html lang="en"'], ["/en/news", '<html lang="en"'], ["/robots.txt", "Sitemap:"]]) {
+    const { status, text: body } = await visitor.get(address);
+    assert.equal(status, 200, address);
+    assert.ok(body.includes(text), address);
+  }
+  for (const [from, to] of [["/news", "/aktuelles"], ["/news/x", "/aktuelles/x"], ["/de", "/"], ["/de/aktuelles", "/aktuelles"], ["/de/careers/x", "/karriere/x"], ["/aktuelles/", "/aktuelles"], ["/aktuelles.html", "/aktuelles"], ["/index.html", "/"], ["/en.html", "/en"], ["/admin", "/admin/"]]) {
+    const { status, location } = await visitor.get(from);
+    assert.equal(status, 301, from);
+    assert.equal(new URL(location, BASE).pathname, to, from);
+  }
+  for (const [address, lang] of [["/gibt-es-nicht", "de"], ["/en/nope", "en"], ["/_en/news.html", "de"], ["/images/", "de"], ["/aktuelles/a/b", "de"]]) {
+    const { status, text } = await visitor.get(address);
+    assert.equal(status, 404, address);
+    assert.ok(text.includes(`<html lang="${lang}"`), address);
+  }
+});
+
+test("settings, library and templates can't be opened", async () => {
+  for (const address of ["/api/config.php", "/api/config.example.php", "/api/lib/core.php", "/api/lib/seed.json", "/api/lib/schema.sql", "/api/templates/news-de.html", "/api/.htaccess", "/.htaccess"]) {
+    const { status, text } = await visitor.get(address);
+    assert.ok([403, 404].includes(status), `${address}: ${status}`);
+    assert.ok(!text.includes("db_password") && !text.includes("CREATE TABLE"), address);
+  }
+});
+
+/* ---------- setup and login ---------- */
+
+test("before the setup the site works and the API says so without details", async () => {
+  const { status, text } = await visitor.get("/api/content.php");
+  assert.equal(status, 503);
+  assert.equal(text, '{"error":"unavailable"}');
+  assert.equal((await visitor.get("/aktuelles/x")).status, 503);
+  assert.equal((await visitor.get("/sitemap.xml")).status, 200);
+  const broken = await visitor.get("/admin/login.php");
+  assert.ok(!/SQLSTATE|Stack trace/.test(broken.text));
+});
+
+test("setup needs the key and works once", async () => {
+  const fields = { username: USER, password: PASSWORD, again: PASSWORD, samples: "1" };
+  keep("install.html", (await admin.get("/admin/install.php")).text);
+  assert.equal((await admin.post("/admin/install.php", { ...fields, setup_key: "wrong" })).status, 422);
+  assert.equal((await admin.post("/admin/install.php", { ...fields, setup_key: SETUP_KEY, password: "kurz", again: "kurz" })).status, 422);
+  const done = await admin.post("/admin/install.php", { ...fields, setup_key: SETUP_KEY });
+  assert.equal(done.status, 303, done.text);
+  assert.equal((await admin.get("/admin/install.php")).location, "/admin/login.php");
+
+  const { news, jobs, care } = await api();
+  assert.ok(news.length > 0 && jobs.length > 0);
+  assert.equal(care.length, 6);
+  assert.equal(care[0].slug, "treatment-care");
+  assert.match(jobs[0].contact.mobile.href, /^tel:\+49/);
+  assert.ok(!("mock" in news[0]) && !("hidden" in news[0]));
+});
+
+test("login, its limits and the protection of forms", async () => {
+  keep("login.html", (await visitor.get("/admin/login.php")).text);
+  for (const address of ["/admin/", "/admin/edit.php?type=news", "/admin/password.php"]) assert.equal((await visitor.get(address)).location, "/admin/login.php", address);
+
+  assert.equal((await admin.login("falsch")).status, 401);
+  assert.equal((await admin.post("/admin/login.php", { username: USER, password: PASSWORD }, { token: "x" })).status, 403);
+  const before = (await admin.get("/admin/login.php"), admin.cookies.get("stern_admin"));
+  const done = await admin.login();
+  assert.equal(done.location, "/admin/");
+  assert.notEqual(admin.cookies.get("stern_admin"), before, "new session id");
+  const cookie = done.headers.getSetCookie().join();
+  assert.match(cookie, /HttpOnly/i);
+  assert.match(cookie, /SameSite=Lax/i);
+
+  const list = await admin.get("/admin/");
+  assert.equal(list.status, 200);
+  assert.match(list.headers.get("content-security-policy"), /script-src 'self'/);
+  assert.match(list.headers.get("cache-control"), /no-store/);
+  assert.equal(list.headers.get("x-frame-options"), "DENY");
+  keep("list-news.html", list.text);
+  for (const address of ["/admin/assets/fonts.css", "/admin/assets/admin.css", "/admin/assets/php.css", "/admin/assets/admin.js", "/admin/assets/rich-text.js", "/admin/assets/slug.js"]) assert.equal((await admin.get(address)).status, 200, address);
+});
+
+/* ---------- content ---------- */
+
+const post = "/admin/edit.php?type=news";
+let image;
+
+test("a news post is created, with its picture, page and sitemap entry", async () => {
+  keep("edit-news.html", (await admin.get(post)).text);
+  const bad = await admin.post(post, entry({ de_title: "", date: "2026-02-31", image: "" }));
+  assert.equal(bad.status, 422);
+  assert.match(bad.text, /id="de_title-error"/);
+  assert.match(bad.text, /id="date-error"/);
+  keep("edit-errors.html", bad.text);
+  const noImage = await admin.post(post, entry({ image: "" }));
+  assert.match(noImage.text, /id="image-error"/);
+
+  const done = await admin.post(post, entry());
+  assert.equal(done.status, 303, done.text);
+  const [item] = (await api()).news;
+  assert.equal(item.slug, "own-post");
+  assert.equal(item.de.title, 'Größe & "Ä" </script><b>');
+  assert.equal(item.de.body, entry().de_body);
+  image = item.image;
+  assert.match(image, /^\/media\/own-post-[a-f0-9]{12}\.(webp|jpg)$/);
+  const picture = await fetch(BASE + image);
+  assert.equal(picture.status, 200);
+  assert.match(picture.headers.get("content-type"), /^image\//);
+
+  assert.match((await admin.post(post, entry())).text, /id="slug-error"/, "address taken");
+  const sitemap = (await visitor.get("/sitemap.xml")).text;
+  assert.match(sitemap, /\/aktuelles\/own-post<\/loc>/);
+  assert.match(sitemap, /\/en\/news\/own-post<\/loc>/);
+});
+
+test("the post's page has its own title, preview and structured data", async () => {
+  const { status, text } = await visitor.get("/aktuelles/own-post");
+  assert.equal(status, 200);
+  assert.match(text, /<title>Größe &amp; &quot;Ä&quot; &lt;\/script&gt;&lt;b&gt; \| /);
+  assert.ok(text.includes('content="Kurz &amp; gut: ein Beitrag mit $1 und __TITLE__."'));
+  assert.match(text, new RegExp(`property="og:image" content="https?://[^"]+${image}"`));
+  assert.match(text, /rel="canonical" href="https?:\/\/[^"]+\/aktuelles\/own-post"/);
+  assert.ok(text.includes("<h2>Überschrift</h2><ul><li>eins</li><li><strong>zwei</strong></li></ul><p>Ein &lt;i&gt;Absatz&lt;/i&gt;.</p>"));
+  for (const marker of ["__SLUG__", "__EXCERPT__", "__DESCRIPTION__", "__IMAGE__", "__DATE__", "__AUTHOR__", "__BODY_HTML__"]) assert.ok(!text.includes(marker), marker);
+
+  const data = [...text.matchAll(/<script[^>]*application\/ld\+json[^>]*>(.*?)<\/script>/gs)].flatMap((match) => JSON.parse(match[1]));
+  assert.ok(JSON.stringify(data).includes(JSON.stringify('Größe & "Ä" </script><b>')));
+  const embedded = JSON.parse(text.match(/<script id="live-content"[^>]*>(.*?)<\/script>/s)[1]);
+  assert.equal(embedded.news[0].slug, "own-post");
+  // every piece of page data is still a valid script
+  for (const [, code] of text.matchAll(/<script>(.*?)<\/script>/gs)) new Function(code);
+
+  assert.equal((await visitor.get("/en/news/own-post")).status, 200);
+  assert.equal((await visitor.get("/aktuelles/gibt-es-nicht")).status, 404);
+  assert.equal((await visitor.get("/karriere/own-post")).status, 404, "a post is no job");
+});
+
+test("a browser draws lists and posts from the database", { skip: !CHROME }, async () => {
+  const draw = async (address) => (await promisify(execFile)(CHROME, ["--headless=new", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=8000", "--dump-dom", BASE + address], { maxBuffer: 1e8 })).stdout;
+  assert.match(await draw("/aktuelles"), /<h2[^>]*>Größe &amp; "Ä" &lt;\/script&gt;&lt;b&gt;/);
+  const page = await draw("/aktuelles/own-post");
+  assert.match(page, /<h1[^>]*>Größe &amp; "Ä" &lt;\/script&gt;&lt;b&gt;<\/h1>/);
+  assert.match(page, /<title>Größe &amp; "Ä"|<title>Größe &amp; &quot;Ä/);
+  assert.match(await draw("/en/careers"), /Nursing Assistant/);
+});
+
+test("uploads: only real pictures, drawn anew", async () => {
+  const php = "<?php echo 'ausgefuehrt';";
+  for (const file of [photo("shell.php", "image/jpeg", php), photo("shell.jpg", "image/jpeg", php), photo("x.svg", "image/svg+xml", "<svg xmlns='http://www.w3.org/2000/svg'><script>1</script></svg>")]) {
+    const answer = await admin.post(post, entry({ slug: "upload-test", image: file }));
+    assert.equal(answer.status, 422, file.name);
+    assert.match(answer.text, /id="image-error"/);
+  }
+  // a real picture with code at its end and a .php name
+  const mixed = await admin.post(post, entry({ slug: "upload-test", image: photo("shell.php", "image/jpeg", Buffer.concat([PHOTO, Buffer.from(php)])) }));
+  assert.equal(mixed.status, 303);
+  const address = (await api()).news.find((item) => item.slug === "upload-test").image;
+  assert.ok(!address.includes("php"));
+  const stored = Buffer.from(await (await fetch(BASE + address)).arrayBuffer());
+  assert.ok(!stored.includes("<?php"));
+  assert.ok([403, 404].includes((await visitor.get("/media/.htaccess")).status));
+});
+
+test("edit, hide, show and delete", async () => {
+  const edit = `${post}&slug=own-post`;
+  keep("edit-existing.html", (await admin.get(edit)).text);
+  assert.equal((await admin.post(edit, entry({ en_title: "Changed", slug: "other", image: "" }))).status, 303);
+  let item = (await api()).news.find((one) => one.slug === "own-post");
+  assert.equal(item.en.title, "Changed");
+  assert.equal(item.image, image, "picture stays");
+
+  await admin.post(edit, entry());
+  item = (await api()).news.find((one) => one.slug === "own-post");
+  assert.notEqual(item.image, image);
+  assert.equal((await visitor.get(image)).status, 404, "replaced picture is deleted");
+
+  const list = "/admin/?type=news";
+  await admin.post(list, { action: "hide", slug: "own-post" });
+  assert.equal((await visitor.get("/aktuelles/own-post")).status, 404);
+  assert.ok(!(await api()).news.some((one) => one.slug === "own-post"));
+  keep("list-hidden.html", (await admin.get(list)).text);
+  await admin.post(list, { action: "show", slug: "own-post" });
+  assert.equal((await visitor.get("/aktuelles/own-post")).status, 200);
+
+  assert.equal((await visitor.post(list, { action: "delete", slug: "own-post" }, { page: "/admin/login.php" })).location, "/admin/login.php", "not without login");
+  assert.equal((await visitor.get("/aktuelles/own-post")).status, 200);
+  await admin.post(list, { action: "delete", slug: "own-post" });
+  assert.equal((await visitor.get("/aktuelles/own-post")).status, 404);
+  assert.equal((await visitor.get(item.image)).status, 404);
+
+  await admin.post(list, { action: "delete-samples" });
+  assert.deepEqual((await api()).news.map((one) => one.slug), ["upload-test"]);
+  assert.equal((await visitor.get("/images/news/post-1.png")).status, 200, "pictures of the site stay");
+});
+
+test("jobs and care services", async () => {
+  const job = "/admin/edit.php?type=jobs";
+  keep("edit-job.html", (await admin.get(job)).text);
+  assert.match((await admin.post(job, entry({ contact_email: "keine-adresse" }))).text, /id="contact_email-error"/);
+  assert.equal((await admin.post(job, entry({ slug: "pflegekraft", contact_name: "Frau A", contact_phone: "0176 / 12 34", contact_email: "a@example.com" }))).status, 303);
+  const created = (await api()).jobs.find((one) => one.slug === "pflegekraft");
+  assert.deepEqual(created.contact, { name: { de: "Frau A", en: "Frau A" }, mobile: { label: "0176 / 12 34", href: "tel:+491761234" }, email: "a@example.com" });
+  assert.equal((await visitor.get("/karriere/pflegekraft")).status, 200);
+
+  const care = "/admin/edit.php?type=care";
+  keep("edit-care.html", (await admin.get(`${care}&slug=basic-care`)).text);
+  keep("list-care.html", (await admin.get("/admin/?type=care")).text);
+  assert.equal((await admin.post(care, entry({ slug: "neu", icon: "consultation", position: "5" }))).status, 303);
+  assert.equal((await api()).care[0].slug, "neu", "position 5 comes first");
+  assert.equal((await api()).care[0].icon, "consultation");
+  assert.equal((await visitor.get("/en/services/neu")).status, 200);
+  await admin.post("/admin/?type=care", { action: "delete", slug: "basic-care" });
+  const gone = await visitor.get("/leistungen/basic-care");
+  assert.equal(gone.status, 302, "the home page still links to it");
+  assert.equal(gone.location, "/leistungen");
+});
+
+test("content API: GET only, answers 304 when nothing has changed", async () => {
+  const first = await visitor.get("/api/content.php");
+  assert.match(first.headers.get("content-type"), /application\/json/);
+  const again = await visitor.request("/api/content.php", { headers: { "if-none-match": first.headers.get("etag") } });
+  assert.equal(again.status, 304);
+  assert.equal((await visitor.request("/api/content.php", { method: "POST" })).status, 405);
+});
+
+test("language, new password and logout", async () => {
+  const address = "/admin/password.php";
+  await admin.post("/admin/session.php", { lang: "en" }, { page: address });
+  const page = await admin.get(address);
+  assert.match(page.text, /<html lang="en"/);
+  keep("password.html", page.text);
+
+  const other = new Client();
+  await other.login();
+  assert.equal((await other.get("/admin/")).status, 200);
+  const next = "noch-ein-passwort-2";
+  assert.equal((await admin.post(address, { current: "falsch", new: next, again: next })).status, 422);
+  assert.equal((await admin.post(address, { current: PASSWORD, new: next, again: next })).status, 303);
+  assert.equal((await admin.get("/admin/")).status, 200);
+  assert.equal((await other.get("/admin/")).location, "/admin/login.php", "other sessions end");
+
+  await admin.post("/admin/session.php", { logout: "1" }, { page: address });
+  assert.equal((await admin.get("/admin/")).location, "/admin/login.php");
+
+  // ten wrong passwords: locked, also for the right one
+  for (let i = 0; i < 10; i++) assert.equal((await admin.login("falsch")).status, 401);
+  assert.equal((await admin.login(next)).status, 429);
+});

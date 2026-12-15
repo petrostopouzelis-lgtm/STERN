@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link/Link";
 import Button from "@/components/Button/Button";
 import FormField, { FileUpload } from "@/components/FormField/FormField";
 import Toggle from "@/components/Toggle/Toggle";

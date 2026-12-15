@@ -3,12 +3,12 @@ import { getBrand } from "@/lib/brand";
 import Image from "next/image";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
+import { isStaticExport } from "@/lib/static-export";
 import { getCareersContent, getJobs } from "@/content/careers";
-import { formatDate } from "@/content/news";
 import ApplicationForm from "@/components/ApplicationForm/ApplicationForm";
 import Button from "@/components/Button/Button";
-import PostCard from "@/components/PostCard/PostCard";
-import EmptyState from "@/components/EmptyState/EmptyState";
+import JobList from "./JobList";
+import LiveJobList from "./LiveJobList";
 import styles from "./page.module.css";
 
 /* Careers page (Figma "STERN Careers"). Text and jobs: content/careers.js */
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }) {
 export default async function CareersPage({ params }) {
   const { lang } = await params;
   const t = brandText(getCareersContent(lang), await getBrand());
-  const jobs = await getJobs(lang);
+  const list = { openings: t.openings, by: t.by, button: t.button };
 
   return (
     <>
@@ -52,44 +52,7 @@ export default async function CareersPage({ params }) {
       </section>
 
       {/* Job openings */}
-      <section className={`container ${styles.openings}`} aria-labelledby="careers-openings">
-        <div className={styles.sectionHead}>
-          <h2 id="careers-openings" className="title-secondary">
-            {t.openings.title}
-          </h2>
-          {jobs.length > 0 && <p className={styles.justified}>{t.openings.text}</p>}
-        </div>
-        {jobs.length === 0 && (
-          <EmptyState
-            icon="consultation"
-            headingLevel="h3"
-            title={t.openings.empty.title}
-            text={t.openings.empty.text}
-            button={{ label: t.openings.empty.button, href: "#apply" }}
-          />
-        )}
-        {jobs.length > 0 && (
-          <ul className={styles.jobs}>
-            {jobs.map((job) => (
-              <li key={job.slug}>
-                <PostCard
-                  layout="split"
-                  id={`job-${job.slug}`}
-                  headingLevel="h3"
-                  image={job.image}
-                  title={job.title}
-                  author={`${t.by} ${job.author}`}
-                  date={formatDate(job.date, lang)}
-                  dateTime={job.date}
-                  excerpt={job.excerpt}
-                  href={href("careers", lang, job.slug)}
-                  buttonLabel={t.button}
-                />
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      {isStaticExport ? <LiveJobList t={list} lang={lang} /> : <JobList jobs={await getJobs(lang)} t={list} lang={lang} />}
 
       {/* Application */}
       <section id="apply" className={`container ${styles.apply}`} aria-labelledby="careers-apply">

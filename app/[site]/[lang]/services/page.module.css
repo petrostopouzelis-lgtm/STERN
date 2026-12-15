@@ -43,6 +43,14 @@
   list-style: none;
 }
 
+/* static build: the seed text is there for visitors without JavaScript, the
+   others see the cards once the current text has arrived (LiveServiceCards.js) */
+@media (scripting: enabled) {
+  .cards[data-pending] {
+    visibility: hidden;
+  }
+}
+
 /* ---------- Consultation ---------- */
 
 /* Figma "Frame 46": 64px all round */

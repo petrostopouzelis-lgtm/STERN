@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link/Link";
 import { usePathname } from "next/navigation";
 import Logo from "@/components/Logo/Logo";
 import Icon from "@/components/Icon/Icon";

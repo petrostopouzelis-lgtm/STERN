@@ -1,0 +1,17 @@
+# Images uploaded in the admin. Whatever else ends up here is neither run nor shown.
+Require all denied
+
+<FilesMatch "^[a-z0-9-]+\.(jpg|png|webp)$">
+  Require all granted
+</FilesMatch>
+
+<Files "*">
+  SetHandler default-handler
+</Files>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Content-Security-Policy "default-src 'none'; sandbox"
+  # a new upload always gets a new name
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link/Link";
 import Button from "@/components/Button/Button";
 import styles from "./ContactForm.module.css";
 

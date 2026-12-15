@@ -1,18 +1,14 @@
 import { brandText } from "@/config/brands";
 import { getBrand } from "@/lib/brand";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { articleLd, breadcrumbLd } from "@/lib/structured-data";
 import JsonLd from "@/components/JsonLd/JsonLd";
-import { getNewsContent, getPost, getPosts, getPostSlugs, formatDate } from "@/content/news";
+import { getNewsContent, getPost, getPosts, getPostSlugs } from "@/content/news";
 import { getSidebarContent, getSidebarGroups } from "@/content/sidebar";
-import Icon from "@/components/Icon/Icon";
-import PostCard from "@/components/PostCard/PostCard";
-import PostSidebar from "@/components/PostSidebar/PostSidebar";
-import RichText from "@/components/RichText/RichText";
 import ConsultationBanner from "@/components/ConsultationBanner/ConsultationBanner";
+import NewsPost from "./NewsPost";
 import styles from "./page.module.css";
 
 /* News post (Figma "STERN news post - Standard PC"). Text: content/news.js */
@@ -45,8 +41,6 @@ export default async function NewsPostPage({ params }) {
   const s = getSidebarContent(lang);
   const all = await getPosts(lang);
   const others = all.filter((p) => p.slug !== slug);
-
-
   const url = href("news", lang, slug);
 
   return (
@@ -61,58 +55,7 @@ export default async function NewsPostPage({ params }) {
           ]),
         ]}
       />
-      <article className={styles.article} aria-labelledby="post-title">
-        <header className={`container ${styles.head}`}>
-          <div className={styles.photo}>
-            <Image src={post.image} alt="" fill priority sizes="(max-width: 767px) 100vw, 350px" className={styles.image} />
-          </div>
-          <div className={styles.headText}>
-            <p className={`header-secondary ${styles.eyebrow}`}>{t.eyebrow}</p>
-            <h1 id="post-title" className="title-secondary">
-              {post.title}
-            </h1>
-            <p className={styles.lead}>{post.lead || post.excerpt}</p>
-            <p className={styles.meta}>
-              <span>
-                {t.by} {post.author}
-              </span>
-              <Icon name="dot" />
-              <time dateTime={post.date}>{formatDate(post.date, lang)}</time>
-            </p>
-          </div>
-        </header>
-
-        <div className={`container ${styles.main}`}>
-          <div className={styles.body}>
-            <RichText text={post.body} />
-          </div>
-          <PostSidebar title={s.title} groups={await getSidebarGroups(lang)} className={styles.sidebar} />
-        </div>
-      </article>
-
-      {/* Read more: the two newest other posts */}
-      <section className={`container ${styles.more}`} aria-labelledby="post-more">
-        <h2 id="post-more" className="title-secondary">
-          {t.readMore}
-        </h2>
-        <ul className={styles.moreCards}>
-          {others.slice(0, 2).map((p) => (
-            <li key={p.slug}>
-              <PostCard
-                id={`more-${p.slug}`}
-                image={p.image}
-                title={p.title}
-                author={`${t.by} ${p.author}`}
-                date={formatDate(p.date, lang)}
-                dateTime={p.date}
-                excerpt={p.excerpt}
-                href={href("news", lang, p.slug)}
-                buttonLabel={t.button}
-              />
-            </li>
-          ))}
-        </ul>
-      </section>
+      <NewsPost post={post} others={others} groups={await getSidebarGroups(lang)} t={{ eyebrow: t.eyebrow, by: t.by, readMore: t.readMore, button: t.button }} sidebarTitle={s.title} lang={lang} />
 
       <ConsultationBanner
         tone="light"

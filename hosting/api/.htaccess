@@ -1,0 +1,6 @@
+# Only the three public scripts can be opened; settings, library and templates can't.
+Require all denied
+
+<FilesMatch "^(content|page|sitemap)\.php$">
+  Require all granted
+</FilesMatch>

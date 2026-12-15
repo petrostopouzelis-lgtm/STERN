@@ -1,0 +1,85 @@
+# Builds the site for PHP hosting and tests it on a real Apache with PHP and MySQL
+# (tests/hosting.test.mjs). The passwords here only exist inside this test run.
+name: PHP hosting
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # the oldest PHP the code supports, and a current one
+        php: ["8.1", "8.4"]
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: stern
+          MYSQL_USER: stern
+          MYSQL_PASSWORD: only-for-this-test
+          MYSQL_ROOT_PASSWORD: only-for-this-test
+        ports: ["3306:3306"]
+        options: --health-cmd="mysqladmin ping -h 127.0.0.1" --health-interval=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build:static -- offenbach
+        env:
+          NEXT_PUBLIC_SITE_URL_OFFENBACH: https://www.example.com
+
+      - name: PHP syntax
+        run: |
+          find hosting -name '*.php' -print0 | xargs -0 -n1 docker run --rm -v "$PWD:/app" -w /app php:${{ matrix.php }}-cli php -l
+
+      - name: Start the site
+        run: |
+          cat > deploy/offenbach/api/config.php <<'PHP'
+          <?php
+          return ['db_host' => '127.0.0.1', 'db_name' => 'stern', 'db_user' => 'stern', 'db_password' => 'only-for-this-test', 'setup_key' => 'only-for-this-test-run'];
+          PHP
+          cat > Dockerfile.test <<'DOCKER'
+          FROM php:${{ matrix.php }}-apache
+          RUN apt-get update && apt-get install -y --no-install-recommends libpng-dev libjpeg62-turbo-dev libwebp-dev \
+            && docker-php-ext-configure gd --with-jpeg --with-webp && docker-php-ext-install gd pdo_mysql exif \
+            && a2enmod rewrite headers expires \
+            && sed -i 's/^Listen 80$/Listen 8080/' /etc/apache2/ports.conf \
+            && sed -i 's/\*:80>/*:8080>/' /etc/apache2/sites-available/000-default.conf \
+            && printf 'upload_max_filesize=16M\npost_max_size=16M\nlog_errors=On\nerror_log=/dev/stderr\n' > /usr/local/etc/php/conf.d/test.ini
+          DOCKER
+          docker build -t site - < Dockerfile.test
+          chmod -R a+rX deploy/offenbach && chmod 777 deploy/offenbach/media
+          docker run -d --name site --network host -v "$PWD/deploy/offenbach:/var/www/html" site
+          for i in $(seq 30); do curl -sf http://localhost:8080/robots.txt && break; sleep 1; done
+
+      - run: npm run test:hosting
+        env:
+          BASE_URL: http://localhost:8080
+          SETUP_KEY: only-for-this-test-run
+          PAGES_DIR: ${{ runner.temp }}/admin-pages
+          CHROME: google-chrome
+
+      - name: Server log
+        if: always()
+        run: docker logs site 2>&1 | grep -v '" 200 ' | tail -60
+
+      - name: Keep the admin pages to look at
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: admin-pages-php${{ matrix.php }}
+          path: ${{ runner.temp }}/admin-pages
+          retention-days: 7
