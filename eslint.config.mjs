@@ -9,6 +9,8 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    // the assembled sites (npm run build:static)
+    "deploy/**",
     "next-env.d.ts",
   ]),
 ]);

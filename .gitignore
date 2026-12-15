@@ -43,3 +43,7 @@ next-env.d.ts
 
 # /admin data store (news, jobs, uploaded images): lives on the server, not in git
 /data/
+
+# PHP hosting: the assembled sites, and the host's settings with the database password
+/deploy/
+config.php

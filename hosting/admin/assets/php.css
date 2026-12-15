@@ -1,0 +1,64 @@
+/* What the PHP admin has on top of admin.css (the Node admin's stylesheet). */
+
+/* no preview column beside the form */
+.ad-form--single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 960px;
+}
+
+.ad-form--single .ad-langtabs {
+  align-self: flex-start;
+}
+
+.ad-form--single [data-lang][hidden],
+.ad-form--single textarea[hidden],
+.ad-drop-photo[hidden] {
+  display: none;
+}
+
+.ad-field select {
+  width: 100%;
+  height: var(--control-h);
+  padding: 0 10px;
+  border: 1px solid var(--control);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.ad-drop input[type="file"] {
+  width: 100%;
+  height: auto;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.ad-narrow {
+  max-width: 480px;
+}
+
+.ad-list-note {
+  margin-top: 16px;
+}
+
+.ad-login-mark {
+  align-self: flex-start;
+  width: auto;
+  max-width: 220px;
+  height: 75px;
+  object-fit: contain;
+  object-position: left;
+}
+
+.ad-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ad-check input {
+  margin: 3px 0 0;
+}
