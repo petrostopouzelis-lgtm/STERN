@@ -76,7 +76,7 @@ function post_page(array $row, string $lang): string
         if (!str_starts_with($part, '<script')) {
             // page: text escaped, except the body, which is HTML already
             $part = strtr($part, ['__BODY_HTML__' => $marks['__BODY_HTML__']] + array_map('h', $marks));
-        } elseif (str_contains($part, 'application/ld+json')) {
+        } elseif (preg_match('~^<script\b[^>]*application/ld\+json~', $part)) {
             $part = structured_data($part, $marks);
         } else {
             // Next.js page data: JSON inside a JavaScript string, so escaped twice

@@ -76,9 +76,7 @@ function read_form(string $type, ?array $existing): array
     foreach (['de', 'en'] as $lang) {
         $text("{$lang}_title", 'title', true);
         $text("{$lang}_excerpt", 'excerpt', true);
-        if ($type !== 'jobs') {
-            $text("{$lang}_lead", 'lead');
-        }
+        $text("{$lang}_lead", 'lead'); // jobs have no such field: empty
         $text("{$lang}_body", 'body');
     }
 

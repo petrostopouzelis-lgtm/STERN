@@ -11,10 +11,11 @@
  * Don't point them at a live site: they create and delete content.
  */
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
+import { promisify } from "node:util";
 
 const { BASE_URL: BASE, SETUP_KEY, PAGES_DIR, CHROME } = process.env;
 if (!BASE || !SETUP_KEY) throw new Error("Set BASE_URL and SETUP_KEY (see the top of this file).");
@@ -214,13 +215,13 @@ test("the post's page has its own title, preview and structured data", async () 
   assert.equal((await visitor.get("/karriere/own-post")).status, 404, "a post is no job");
 });
 
-test("a browser draws lists and posts from the database", { skip: !CHROME }, () => {
-  const draw = (address) => execFileSync(CHROME, ["--headless=new", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=8000", "--dump-dom", BASE + address], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1e8 });
-  assert.match(draw("/aktuelles"), /<h2[^>]*>Größe &amp; "Ä" &lt;\/script&gt;&lt;b&gt;/);
-  const page = draw("/aktuelles/own-post");
+test("a browser draws lists and posts from the database", { skip: !CHROME }, async () => {
+  const draw = async (address) => (await promisify(execFile)(CHROME, ["--headless=new", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=8000", "--dump-dom", BASE + address], { maxBuffer: 1e8 })).stdout;
+  assert.match(await draw("/aktuelles"), /<h2[^>]*>Größe &amp; "Ä" &lt;\/script&gt;&lt;b&gt;/);
+  const page = await draw("/aktuelles/own-post");
   assert.match(page, /<h1[^>]*>Größe &amp; "Ä" &lt;\/script&gt;&lt;b&gt;<\/h1>/);
   assert.match(page, /<title>Größe &amp; "Ä"|<title>Größe &amp; &quot;Ä/);
-  assert.match(draw("/en/careers"), /Nursing Assistant/);
+  assert.match(await draw("/en/careers"), /Nursing Assistant/);
 });
 
 test("uploads: only real pictures, drawn anew", async () => {
