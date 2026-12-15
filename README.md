@@ -19,6 +19,10 @@ npm run build      # production build
 npm run lint
 ```
 
+**Hosting without Node.js** (PHP + MySQL webspace, e.g. United Domains): `npm run build:static -- <frankfurt|offenbach|rodgau>`
+builds one company's site as plain files with a PHP admin. Setup: [docs/php-hosting.md](docs/php-hosting.md). Files ending in
+`.node.js` are only in the Node build, those ending in `.static.js` only in the static one.
+
 Fonts (DM Sans, DM Serif Text) come from `next/font/google`: they are downloaded at build time and served
 from the site itself, so visitors' browsers never contact Google (GDPR). The build needs internet access.
 
@@ -38,8 +42,8 @@ app/admin/             /admin: login, overview, lists, add / edit / hide / delet
   _components/         admin UI (form, live preview, tables, launch check)
   _lib/                admin UI text (DE/EN dictionary), language cookie
 app/media/[file]/      serves images uploaded in /admin (/media/<file>)
-app/sitemap.js         /sitemap.xml (both languages)
-app/robots.js          /robots.txt
+app/sitemap.xml/       /sitemap.xml (both languages)
+app/robots.txt/        /robots.txt
 components/            one folder per component: Component.js + Component.module.css
 config/brands.js       per-domain brand: company name, contact details, colours, logos, site address, hostnames
 content/               page text, one file per page (home.js …), German and English
@@ -54,7 +58,7 @@ lib/store.js           news posts, jobs, care posts (JSON files in data/, cached
 lib/admin-auth.js      /admin login (signed cookie)
 lib/slug.js            post addresses from titles (shared by the admin form and the server)
 lib/rich-text.js       post text format (headings, lists, highlights) shared by the admin editor and the site
-proxy.js               German URL rewriting (Next 16 "Proxy" = former Middleware)
+proxy.node.js          German URL rewriting (Next 16 "Proxy" = former Middleware)
 styles/tokens.css      design tokens (colours, type, spacing, radius, shadows, motion)
 styles/base.css        reset, base typography, .container, utilities
 public/brand/          logos (Frankfurt, Offenbach, Rodgau)
@@ -84,7 +88,7 @@ so both languages stay correct. The language switcher (`components/TopBar/Langua
 details, quality report, colours (from the Figma colour styles `color/primary <company>/full | light | gradient`),
 a darker primary for high contrast mode, and the logo files.
 
-- **Routing:** `proxy.js` reads the hostname, looks it up in `domains` (`brandIdForHost`) and rewrites the request to
+- **Routing:** `proxy.node.js` reads the hostname, looks it up in `domains` (`brandIdForHost`) and rewrites the request to
   `/<brand>/<lang>/…`. The pages live under `app/[site]/[lang]` and are prerendered once per brand and language.
   The address bar never shows the brand.
 - **Reading the brand:** server code calls `getBrand()` (`lib/brand.js`, built on `next/root-params`); client
@@ -136,8 +140,8 @@ a darker primary for high contrast mode, and the logo files.
 
 - **Domain:** set `NEXT_PUBLIC_SITE_URL` (see `.env.example`) to the live address before launch, e.g. in the hosting settings. Canonical links, hreflang, the sitemap, `robots.txt`, link previews and the structured data use it. Until it is set they point to `http://localhost:3000`.
 - **Per page** (`pageMetadata()` in `lib/seo.js`): title (`<page> | STERN`; `| Offenbach` and `| Rodgau` on the other two sites, `shortName` in `config/brands.js`), meta description, canonical URL, German / English versions (`hreflang`, German as `x-default`), Open Graph and Twitter preview with the page's own photo. Descriptions are taken from each page's intro text in Figma (whole sentences up to about 160 characters). Better, hand-written descriptions can replace them: pass `description` in the page's `generateMetadata`.
-- **`/sitemap.xml`** (`app/sitemap.js`): all built pages, news posts and jobs in both languages, each with its other language version. Pages without a design yet (team, legal pages) are left out; add them to `PAGES` when they exist.
-- **`/robots.txt`** (`app/robots.js`): everything may be crawled except `/design-system` and `/admin`, which are also marked `noindex`.
+- **`/sitemap.xml`** (`app/sitemap.xml/`, `lib/sitemap.js`): all built pages, news posts and jobs in both languages, each with its other language version. Pages without a design yet (team, legal pages) are left out; add them to `PAGES` when they exist.
+- **`/robots.txt`** (`app/robots.txt/`, `lib/sitemap.js`): everything may be crawled except `/design-system` and `/admin`, which are also marked `noindex`.
 - **Structured data** (JSON-LD, `lib/structured-data.js`): the care service as a `MedicalBusiness` (name, address, phone, fax, email, logo) on the home and contact pages; `NewsArticle` and breadcrumbs on news posts; `Article` on the two care rights posts; `JobPosting` and breadcrumbs on job posts. Only facts shown on the site are used. Before launch: the email (see open issues) and the "John Doe" author placeholder are in this data too; job posts have no closing date (`validThrough`) or employment type, add them to `content/careers.js` and `jobPostingLd` when known. Check with Google's Rich Results Test once the site is live.
 - **One address per page:** a German URL typed with the English slug (`/about-us`) is redirected (308) to the German one (`/ueber-uns`); `/de/...` already redirects to the URL without `/de`.
 - Already in place from the build: `lang` on `<html>` per language, one `<h1>` per page, `alt` on every image (empty for decorative photos), fonts served from this site, images through `next/image` (sizes, lazy loading).

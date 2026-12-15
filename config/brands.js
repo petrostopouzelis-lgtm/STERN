@@ -5,7 +5,7 @@
  * company name and contact details change between them; layout, components
  * and text are shared.
  *
- * The domain picks the brand in proxy.js (see `domains` below); the pages are
+ * The domain picks the brand in proxy.node.js (see `domains` below); the pages are
  * prerendered once per brand under app/[site]/[lang]. Server code reads the
  * brand with getBrand() (lib/brand.js), client components with useBrand()
  * (components/BrandProvider).
