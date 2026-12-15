@@ -72,22 +72,25 @@ export default function AccessibilityMenu({ labels, compact = false }) {
     } catch {}
   }
 
-  // close on outside click / Escape
-  useEffect(() => {
-    if (!open) return;
-    const onClick = (e) => ref.current && !ref.current.contains(e.target) && setOpen(false);
-    const onKey = (e) => e.key === "Escape" && setOpen(false);
-    const onScroll = () => setOpen(false);
-    document.addEventListener("mousedown", onClick);
-    document.addEventListener("keydown", onKey);
-    // the bar scrolls away with the page, so the menu closes
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      document.removeEventListener("mousedown", onClick);
-      document.removeEventListener("keydown", onKey);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [open]);
+ useEffect(() => {
+  if (!open) return;
+  const startY = window.scrollY;
+  const onClick = (e) => ref.current && !ref.current.contains(e.target) && setOpen(false);
+  const onKey = (e) => e.key === "Escape" && setOpen(false);
+  const onScroll = () => {
+    if (Math.abs(window.scrollY - startY) > 150) {
+      setOpen(false);
+    }
+  };
+  document.addEventListener("mousedown", onClick);
+  document.addEventListener("keydown", onKey);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  return () => {
+    document.removeEventListener("mousedown", onClick);
+    document.removeEventListener("keydown", onKey);
+    window.removeEventListener("scroll", onScroll);
+  };
+}, [open]);
 
   return (
     <div className={styles.dropdown} ref={ref}>
