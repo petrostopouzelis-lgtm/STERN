@@ -168,7 +168,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
 | Component | Figma name | Notes |
 | --------- | ---------- | ----- |
 | `TopBar` | top bar | accessibility menu, language switcher, emergency button (`tel:` link) |
-| `AccessibilityMenu` | Accssibility Dropdown | high contrast, animations on/off, text size 100–130% (text only, layout unchanged); saved in `localStorage`, applied before first paint |
+| `AccessibilityMenu` | Accssibility Dropdown | high contrast, animations on/off, text size 100–115% (text only, layout unchanged); saved in `localStorage`, applied before first paint |
 | `Header` | PC Header / Tablet Header / mobile Header | desktop menu + search; burger panel below 1100px (logo centred on tablets, left on phones). Sticky; the top bar sits underneath it and any scroll up uncovers the bar again |
 | `Footer` | footer | |
 | `Button` | pc primary/secondary button | variants `primary`, `light`, `outline-light`, `emergency`; renders a link or a button |

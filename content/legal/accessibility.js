@@ -3,6 +3,8 @@
    of the pages on 15 December 2026 plus the list in README.md. Update it when a
    barrier is fixed. */
 
+import { TEXT_SIZE } from "@/lib/a11y";
+
 export const accessibility = {
   de: (f) => ({
     metaTitle: "Erklärung zur Barrierefreiheit",
@@ -16,7 +18,7 @@ export const accessibility = {
         title: "So unterstützt Sie die Website",
         body: [
           [
-            "Im Menü „Barrierefreiheit“ oben auf jeder Seite können Sie einen hohen Kontrast einschalten, die Schrift um bis zu 30 Prozent vergrößern und Animationen abschalten.",
+            `Im Menü „Barrierefreiheit“ oben auf jeder Seite können Sie einen hohen Kontrast einschalten, die Schrift um bis zu ${TEXT_SIZE.max - 100} Prozent vergrößern und Animationen abschalten.`,
             "Menüs, Links und Formulare lassen sich mit der Tastatur bedienen. Ein Link am Seitenanfang führt direkt zum Inhalt.",
             "Überschriften, Listen, Formularfelder und Bereiche sind für Screenreader ausgezeichnet. Aussagekräftige Bilder haben einen Alternativtext.",
             "Die Seiten passen sich an Computer, Tablet und Smartphone an.",
@@ -65,7 +67,7 @@ export const accessibility = {
         title: "How the website supports you",
         body: [
           [
-            "In the “Accessibility” menu at the top of every page you can turn on high contrast, enlarge the text by up to 30 percent and turn off animations.",
+            `In the “Accessibility” menu at the top of every page you can turn on high contrast, enlarge the text by up to ${TEXT_SIZE.max - 100} percent and turn off animations.`,
             "Menus, links and forms can be used with the keyboard. A link at the top of each page leads straight to the content.",
             "Headings, lists, form fields and regions are marked up for screen readers. Meaningful images have a text alternative.",
             "The pages adapt to computers, tablets and smartphones.",
