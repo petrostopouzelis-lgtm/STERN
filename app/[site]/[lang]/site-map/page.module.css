@@ -1,0 +1,28 @@
+/* Site map. Figma has no design for it: built from the site's parts, with the
+   head of the 404 page (monogram divider, title, one line of text). */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  padding-block: var(--space-2xl) var(--space-3xl);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+  text-align: center;
+}
+
+.divider {
+  width: min(100%, 37.5rem);
+  margin-bottom: var(--space-s);
+}
+
+@media (max-width: 767px) {
+  .page {
+    gap: var(--space-l);
+  }
+}

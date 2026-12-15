@@ -303,6 +303,8 @@ In components, always use the `--type-*-size` tokens for font sizes.
 - **404 page** (`app/[site]/[lang]/not-found.js`, `NotFoundContent.js`): **not in Figma**, built from the site's own parts: the monogram divider, a large "404" in DM Serif in the brand green, the title and text styles, four of the home page's service tiles (Home, Services, News, Contact) and the emergency number. German and English, "Seite nicht gefunden | STERN" / "Page not found | STERN" in the tab (the company's short name on the other sites). It shows for a missing or hidden post and for any address that matches no page (`app/[site]/[lang]/[...missing]/page.js`, so these get the site's header and footer instead of the framework's plain page). Please review.
   - Next.js limitation: because the root layout sits under `[lang]`, Next sends 404s as an empty shell and the browser draws the page (it needs JavaScript; search engines get "noindex" either way). Unknown addresses answer with status 404; a missing post answers with 200 (the page around it is already streaming). Server-rendered 404s would need a root layout outside `[lang]`.
 
+- **Site map** (`/sitemap`, `/en/site-map`, linked in the footer): **not in Figma**, built from the site's own parts: the head of the 404 page (monogram divider, title) and framed boxes with the links of the "Other Posts" box. Six boxes: company, finding care, services, news, careers, contact and locations (with the other two companies' sites). The page names come from the pages; services, the 8 newest posts and the 8 newest jobs come from the admin (in the static build from `/api/content.php`). Three boxes per row on desktop, two on tablets, one on phones. The team page, legal pages and feedback form are not listed until they exist: add them in `lib/site-map.js` and `lib/sitemap.js`. Please review.
+
 ## Open design and content issues (from the Figma review)
 
 Accessibility (WCAG 2.2 AA / BFSG):
@@ -320,7 +322,7 @@ Placeholder content still in Figma:
 - Red dashed borders around team photos (look like a designer's note).
 
 Missing designs:
-- Team page, legal pages (privacy, cookies, legal notice, accessibility statement), feedback form, site map, consultation booking, search results.
+- Team page, legal pages (privacy, cookies, legal notice, accessibility statement), feedback form, consultation booking, search results.
 - Behaviour of the services carousel/scroll on the home page.
 
 ## Status
@@ -342,5 +344,6 @@ Missing designs:
 - [x] `/admin` for news posts and jobs (add, edit, hide, delete, text formatting) and the six care service posts (edit); login to be changed; needs a host with a lasting disk
 - [x] Offenbach and Rodgau domains (colours, gradient, logos; contact details, names and final logos to come)
 - [x] Empty states for news and careers (not in Figma)
+- [x] Site map page (not in Figma)
 - [ ] Legal pages (need content)
 - [ ] Cookie banner, analytics (if any), forms backend, search

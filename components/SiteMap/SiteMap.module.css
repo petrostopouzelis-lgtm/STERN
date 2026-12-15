@@ -1,0 +1,68 @@
+/* Not in Figma: the site's framed boxes (components/Panel) with the links of the
+   "Other Posts" box (components/PostSidebar). */
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-l);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* the pages below a page: one step in, under its label */
+.children {
+  margin-top: var(--space-xs);
+  padding-left: calc(20px + var(--space-xs));
+}
+
+/* the first text line sits on the bottom of the 26px arrow, as in the "Other Posts" box */
+.link {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  font-size: var(--type-content-secondary-size);
+  line-height: var(--line-height-content);
+  color: var(--color-black);
+  text-decoration: none;
+}
+
+.icon {
+  flex: none;
+}
+
+.label {
+  min-width: 0;
+  padding-top: 2px;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.link:hover .label {
+  color: var(--color-primary-text);
+}
+
+@media (max-width: 1199px) {
+  .groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-m);
+  }
+}
+
+@media (max-width: 767px) {
+  .groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
