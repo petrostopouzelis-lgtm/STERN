@@ -83,12 +83,12 @@ const entry = (more = {}) => ({
 /* ---------- static pages ---------- */
 
 test("pages, redirects and 404 pages", async () => {
-  for (const [address, text] of [["/", '<html lang="de"'], ["/aktuelles", '<html lang="de"'], ["/en", '<html lang="en"'], ["/en/news", '<html lang="en"'], ["/robots.txt", "Sitemap:"]]) {
+  for (const [address, text] of [["/", '<html lang="de"'], ["/aktuelles", '<html lang="de"'], ["/en", '<html lang="en"'], ["/en/news", '<html lang="en"'], ["/sitemap", 'href="/leistungen/basic-care"'], ["/en/site-map", 'href="/en/services/basic-care"'], ["/robots.txt", "Sitemap:"]]) {
     const { status, text: body } = await visitor.get(address);
     assert.equal(status, 200, address);
     assert.ok(body.includes(text), address);
   }
-  for (const [from, to] of [["/news", "/aktuelles"], ["/news/x", "/aktuelles/x"], ["/de", "/"], ["/de/aktuelles", "/aktuelles"], ["/de/careers/x", "/karriere/x"], ["/aktuelles/", "/aktuelles"], ["/aktuelles.html", "/aktuelles"], ["/index.html", "/"], ["/en.html", "/en"], ["/admin", "/admin/"]]) {
+  for (const [from, to] of [["/news", "/aktuelles"], ["/news/x", "/aktuelles/x"], ["/de", "/"], ["/de/aktuelles", "/aktuelles"], ["/de/careers/x", "/karriere/x"], ["/aktuelles/", "/aktuelles"], ["/aktuelles.html", "/aktuelles"], ["/site-map", "/sitemap"], ["/index.html", "/"], ["/en.html", "/en"], ["/admin", "/admin/"]]) {
     const { status, location } = await visitor.get(from);
     assert.equal(status, 301, from);
     assert.equal(new URL(location, BASE).pathname, to, from);
@@ -222,6 +222,7 @@ test("a browser draws lists and posts from the database", { skip: !CHROME }, asy
   assert.match(page, /<h1[^>]*>Größe &amp; "Ä" &lt;\/script&gt;&lt;b&gt;<\/h1>/);
   assert.match(page, /<title>Größe &amp; "Ä"|<title>Größe &amp; &quot;Ä/);
   assert.match(await draw("/en/careers"), /Nursing Assistant/);
+  assert.match(await draw("/sitemap"), /href="\/aktuelles\/own-post"/);
 });
 
 test("uploads: only real pictures, drawn anew", async () => {
