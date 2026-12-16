@@ -1,4 +1,5 @@
 .form {
+  position: relative;
   width: min(480px, 100%);
 }
 
@@ -17,4 +18,42 @@
 .input::placeholder {
   color: var(--color-primary-text);
   opacity: 1;
+}
+
+.results {
+  position: absolute;
+  top: calc(100% + var(--space-xs));
+  left: 0;
+  right: 0;
+  z-index: 50;
+  margin: 0;
+  padding: var(--space-xs);
+  list-style: none;
+  border-radius: var(--radius-standard);
+  background: var(--color-white);
+  box-shadow: var(--shadow-downwards);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.resultLink {
+  display: block;
+  padding: var(--space-xs) var(--space-s);
+  border-radius: var(--radius-standard);
+  color: var(--text-default);
+  text-decoration: none;
+  font-size: var(--type-content-secondary-size);
+}
+
+.resultLink:hover,
+.resultLink:focus-visible {
+  background: var(--color-background);
+  color: var(--color-primary-text);
+  font-weight: 500;
+}
+
+.empty {
+  padding: var(--space-xs) var(--space-s);
+  color: var(--text-default);
+  font-size: var(--type-content-secondary-size);
 }
