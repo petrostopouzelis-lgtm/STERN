@@ -1,0 +1,57 @@
+import { authorities, legal } from "@/config/legal";
+import { href } from "@/lib/routes";
+import { accessibility } from "./accessibility";
+import { cookies } from "./cookies";
+import { legalNotice } from "./legal-notice";
+import { privacy } from "./privacy";
+
+/**
+ * Texts of the legal pages. Not in Figma. DRAFTS: written for what this site
+ * does, to be checked by the client and a lawyer (docs/legal-review.md).
+ *
+ * Each text is a function of the facts below and returns
+ *   { metaTitle, title, lead, sections: [{ title, body: [block] }] }
+ * block: "paragraph" | ["list", "items"] | { title } | { facts: [[label, value]] } | { box: "highlighted paragraph" }
+ * In the text: [label](address) is a link, [[…]] a gap still to be filled in, **…** bold.
+ */
+const texts = { privacy, cookies, legalNotice, accessibility };
+
+/** key: the page's route key (lib/routes.js) */
+export function getLegalText(key, brand, lang) {
+  const l = lang === "en" ? "en" : "de";
+  const facts = legal[brand.id];
+  const c = brand.contact;
+  return texts[key][l]({
+    ...facts,
+    name: facts.legalName || `${brand.companyName} [[${l === "en" ? "exact company name and legal form" : "genaue Firma und Rechtsform"}]]`,
+    street: c.street,
+    city: c.city,
+    phone: `[${c.phone.label}](${c.phone.href})`,
+    fax: c.fax,
+    email: `[${c.email}](mailto:${c.email})`,
+    authorities,
+    link: (route) => href(route, l),
+  });
+}
+
+export const isReviewed = (brand) => legal[brand.id].reviewed;
+export const legalUpdated = (brand) => legal[brand.id].updated;
+
+/** Labels around the texts */
+const ui = {
+  de: {
+    draftTitle: "Entwurf",
+    draft: "Dieser Text ist noch nicht rechtlich geprüft. Farbig markierte Stellen müssen ergänzt werden.",
+    contents: "Inhalt",
+    updated: "Stand:",
+    gap: "Noch zu ergänzen:",
+  },
+  en: {
+    draftTitle: "Draft",
+    draft: "This text has not been legally reviewed yet. Highlighted passages still need to be completed.",
+    contents: "Contents",
+    updated: "Last updated:",
+    gap: "To be completed:",
+  },
+};
+export const getLegalUi = (lang) => ui[lang] || ui.de;

@@ -113,8 +113,8 @@ a darker primary for high contrast mode, and the logo files.
   sites ("Ich suche Pflege in …", the map areas, the Locations cards) go to the other company's home page in the
   same language; until the addresses are set, to `http://<company>.localhost:3000`. When the local site runs on
   another port (the production build on 3100), `components/LocalSiteLinks` moves those links to that port.
-- **Placeholders (TODO in `brands.js`):** Offenbach and Rodgau use Frankfurt's contact details; the Rodgau company name
-  is a placeholder; the logos are the raster files from Figma (Rodgau has only a monogram, Offenbach no white full
+- **Placeholders (TODO in `brands.js`):** Offenbach's and Rodgau's contact details come from the companies' current
+  websites and need confirming (Offenbach's emergency number is still Frankfurt's); the Rodgau company name is a placeholder; the logos are the raster files from Figma (Rodgau has only a monogram, Offenbach no white full
   logo). News, jobs and care services are shared by all three sites, with one admin. The sitemap, `robots.txt` and
   admin previews use Frankfurt's address.
 
@@ -140,7 +140,7 @@ a darker primary for high contrast mode, and the logo files.
 
 - **Domain:** set `NEXT_PUBLIC_SITE_URL` (see `.env.example`) to the live address before launch, e.g. in the hosting settings. Canonical links, hreflang, the sitemap, `robots.txt`, link previews and the structured data use it. Until it is set they point to `http://localhost:3000`.
 - **Per page** (`pageMetadata()` in `lib/seo.js`): title (`<page> | STERN`; `| Offenbach` and `| Rodgau` on the other two sites, `shortName` in `config/brands.js`), meta description, canonical URL, German / English versions (`hreflang`, German as `x-default`), Open Graph and Twitter preview with the page's own photo. Descriptions are taken from each page's intro text in Figma (whole sentences up to about 160 characters). Better, hand-written descriptions can replace them: pass `description` in the page's `generateMetadata`.
-- **`/sitemap.xml`** (`app/sitemap.xml/`, `lib/sitemap.js`): all built pages, news posts and jobs in both languages, each with its other language version. Pages without a design yet (team, legal pages) are left out; add them to `PAGES` when they exist.
+- **`/sitemap.xml`** (`app/sitemap.xml/`, `lib/sitemap.js`): all built pages, news posts and jobs in both languages, each with its other language version. The team page (no design yet) is left out, and the legal pages until they are marked as reviewed in `config/legal.js`.
 - **`/robots.txt`** (`app/robots.txt/`, `lib/sitemap.js`): everything may be crawled except `/design-system` and `/admin`, which are also marked `noindex`.
 - **Structured data** (JSON-LD, `lib/structured-data.js`): the care service as a `MedicalBusiness` (name, address, phone, fax, email, logo) on the home and contact pages; `NewsArticle` and breadcrumbs on news posts; `Article` on the two care rights posts; `JobPosting` and breadcrumbs on job posts. Only facts shown on the site are used. Before launch: the email (see open issues) and the "John Doe" author placeholder are in this data too; job posts have no closing date (`validThrough`) or employment type, add them to `content/careers.js` and `jobPostingLd` when known. Check with Google's Rich Results Test once the site is live.
 - **One address per page:** a German URL typed with the English slug (`/about-us`) is redirected (308) to the German one (`/ueber-uns`); `/de/...` already redirects to the URL without `/de`.
@@ -168,7 +168,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
 | Component | Figma name | Notes |
 | --------- | ---------- | ----- |
 | `TopBar` | top bar | accessibility menu, language switcher, emergency button (`tel:` link) |
-| `AccessibilityMenu` | Accssibility Dropdown | high contrast, animations on/off, text size 100–130% (text only, layout unchanged); saved in `localStorage`, applied before first paint |
+| `AccessibilityMenu` | Accssibility Dropdown | high contrast, animations on/off, text size 100–115% (text only, layout unchanged); saved in `localStorage`, applied before first paint |
 | `Header` | PC Header / Tablet Header / mobile Header | desktop menu + search; burger panel below 1100px (logo centred on tablets, left on phones). Sticky; the top bar sits underneath it and any scroll up uncovers the bar again |
 | `Footer` | footer | |
 | `Button` | pc primary/secondary button | variants `primary`, `light`, `outline-light`, `emergency`; renders a link or a button |
@@ -270,7 +270,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
 - **Contact**
   - The form has no backend yet: submitting checks the required fields and sends nothing (nothing goes into the URL). Connect it in `components/ContactForm/ContactForm.js` (`handleSubmit`). Figma has no success or error messages; they are needed once it sends.
   - The two name fields share the "Your Name" label; each field is announced by its own placeholder text ("First Name", "Last Name").
-  - The "Privacy Policy" link goes to the privacy page route, which has no design or content yet.
+  - The "Privacy Policy" link goes to the privacy policy. When the form gets a backend, complete its "Contact" section (`content/legal/privacy.js`).
   - Emergency pill: a `tel:` link to the emergency number. The phone number and email in the green box are links too.
   - Mobile: the intro content is taller than Figma's 718px frame minus its padding, so Figma draws it about 20px from the edges. Built as drawn (20px padding, the band stays 718px).
   - Mobile Locations card button says "View Locations" (Figma mobile frame). There is no German mobile frame, so German phones keep the full label.
@@ -303,7 +303,9 @@ In components, always use the `--type-*-size` tokens for font sizes.
 - **404 page** (`app/[site]/[lang]/not-found.js`, `NotFoundContent.js`): **not in Figma**, built from the site's own parts: the monogram divider, a large "404" in DM Serif in the brand green, the title and text styles, four of the home page's service tiles (Home, Services, News, Contact) and the emergency number. German and English, "Seite nicht gefunden | STERN" / "Page not found | STERN" in the tab (the company's short name on the other sites). It shows for a missing or hidden post and for any address that matches no page (`app/[site]/[lang]/[...missing]/page.js`, so these get the site's header and footer instead of the framework's plain page). Please review.
   - Next.js limitation: because the root layout sits under `[lang]`, Next sends 404s as an empty shell and the browser draws the page (it needs JavaScript; search engines get "noindex" either way). Unknown addresses answer with status 404; a missing post answers with 200 (the page around it is already streaming). Server-rendered 404s would need a root layout outside `[lang]`.
 
-- **Site map** (`/sitemap`, `/en/site-map`, linked in the footer): **not in Figma**, built from the site's own parts: the head of the 404 page (monogram divider, title) and framed boxes with the links of the "Other Posts" box. Six boxes: company, finding care, services, news, careers, contact and locations (with the other two companies' sites). The page names come from the pages; services, the 8 newest posts and the 8 newest jobs come from the admin (in the static build from `/api/content.php`). Three boxes per row on desktop, two on tablets, one on phones. The team page, legal pages and feedback form are not listed until they exist: add them in `lib/site-map.js` and `lib/sitemap.js`. Please review.
+- **Site map** (`/sitemap`, `/en/site-map`, linked in the footer): **not in Figma**, built from the site's own parts: the head of the 404 page (monogram divider, title) and framed boxes with the links of the "Other Posts" box. Seven boxes: company, finding care, services, news, careers, contact and locations (with the other two companies' sites), and the legal pages and feedback form across the bottom. The page names come from the pages; services, the 8 newest posts and the 8 newest jobs come from the admin (in the static build from `/api/content.php`). Three boxes per row on desktop, two on tablets, one on phones. The team page is not listed until it exists: add it in `lib/site-map.js` and `lib/sitemap.js`. Please review.
+- **Legal pages** (privacy, cookies, legal notice, accessibility statement): **not in Figma**, one readable column in the site's text styles (`components/LegalPage`). **The texts are drafts and need a legal review: `docs/legal-review.md` lists what to confirm.** Texts: `content/legal/`; facts per company: `config/legal.js`. A missing fact shows as a highlighted gap. Until `reviewed: true` is set for a company, its pages carry a "Draft" notice, are `noindex` and not in `/sitemap.xml`, and `build:static` prints a reminder. There is no cookie banner because the site sets no cookies for visitors; adding statistics, maps or videos from other providers changes that.
+- **Feedback form** (`/feedback`): **not in Figma**, built like the application form. It needs no backend: it opens the visitor's email program with the message filled in, and nothing reaches the website. Text: `content/feedback.js`.
 
 ## Open design and content issues (from the Figma review)
 
@@ -322,7 +324,7 @@ Placeholder content still in Figma:
 - Red dashed borders around team photos (look like a designer's note).
 
 Missing designs:
-- Team page, legal pages (privacy, cookies, legal notice, accessibility statement), feedback form, consultation booking, search results.
+- Team page, consultation booking, search results. (The site map, legal pages and feedback form were built without a design.)
 - Behaviour of the services carousel/scroll on the home page.
 
 ## Status
@@ -345,5 +347,6 @@ Missing designs:
 - [x] Offenbach and Rodgau domains (colours, gradient, logos; contact details, names and final logos to come)
 - [x] Empty states for news and careers (not in Figma)
 - [x] Site map page (not in Figma)
-- [ ] Legal pages (need content)
-- [ ] Cookie banner, analytics (if any), forms backend, search
+- [x] Feedback form (not in Figma)
+- [ ] Legal pages: built with draft texts (not in Figma); facts to fill in and legal review open (`docs/legal-review.md`)
+- [ ] Forms backend, search, analytics (if any; needs a cookie banner)

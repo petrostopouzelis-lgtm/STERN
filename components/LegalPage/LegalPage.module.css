@@ -1,0 +1,127 @@
+/* Legal pages. Not in Figma: the head of the 404 page and the site's text styles
+   in one readable column. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-l);
+  padding-block: var(--space-2xl) var(--space-3xl);
+}
+
+.text {
+  width: 100%;
+  max-width: 50rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  font-size: var(--type-content-secondary-size);
+  line-height: 1.6;
+}
+
+.text a {
+  color: var(--color-primary-text);
+  overflow-wrap: anywhere;
+}
+
+.text a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* shown until the texts are reviewed (config/legal.js) */
+.draft,
+.box {
+  padding: var(--space-s) var(--space-m);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-standard);
+  background: var(--color-white);
+}
+
+.draft {
+  border-left-color: var(--color-accent-red);
+}
+
+/* a fact that is still missing */
+.gap {
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background: #ffe27a;
+  color: var(--color-black);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.contents {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.contents ol {
+  columns: 2;
+  column-gap: var(--space-l);
+  padding-left: 1.5em;
+}
+
+.contents li {
+  break-inside: avoid;
+  padding-block: 2px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.list {
+  padding-left: 1.25em;
+}
+
+.list li + li {
+  margin-top: var(--space-xs);
+}
+
+.list li::marker {
+  color: var(--color-primary-text);
+}
+
+.facts {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: var(--space-s);
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.updated {
+  font-size: var(--type-content-small-size);
+}
+
+@media (max-width: 767px) {
+  .contents ol {
+    columns: 1;
+  }
+
+  .facts {
+    gap: var(--space-s);
+  }
+
+  .facts > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

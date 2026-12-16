@@ -106,6 +106,7 @@ async function build(brand) {
   if (!data.brand.urlIsSet) {
     console.warn(`\n!  No address set for ${brand}: canonical links, previews and the sitemap point to ${data.brand.siteUrl}.\n   Set NEXT_PUBLIC_SITE_URL${brand === "frankfurt" ? "" : `_${brand.toUpperCase()}`} (see .env.example) and build again before uploading.`);
   }
+  if (!data.legalReviewed) console.warn(`\n!  The legal pages of ${brand} are still drafts: see docs/legal-review.md and config/legal.js.`);
 }
 
 /* The site's fonts (next/font puts them into the build) for the admin's stylesheet. */

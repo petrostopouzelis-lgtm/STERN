@@ -1,0 +1,95 @@
+/* Looks like the application form (components/ApplicationForm): grey box, labels on top */
+.form {
+  /* a bit darker: Offenbach's and Rodgau's text colours are too light on the grey */
+  --color-primary-text: color-mix(in srgb, var(--brand-primary-contrast) 88%, black);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding: var(--space-m);
+  border-radius: var(--radius-standard);
+  background: var(--color-surface-muted);
+  box-shadow: var(--shadow-downwards);
+}
+
+.topics {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* as the fields' labels */
+.label {
+  margin-bottom: var(--space-xs);
+  padding: 0;
+  font-size: var(--type-content-main-size);
+  font-weight: 600;
+  line-height: var(--line-height-content);
+  color: var(--color-primary-text);
+}
+
+.topic {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  width: fit-content;
+  min-height: 28px;
+  font-size: var(--type-content-secondary-size);
+  line-height: var(--line-height-content);
+  cursor: pointer;
+}
+
+.topic input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-primary-text);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: var(--space-s);
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  font-size: var(--type-content-small-size);
+  line-height: var(--line-height-content);
+}
+
+.link {
+  font-weight: 700;
+  color: var(--color-primary-text);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.done {
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius-standard);
+  background: var(--color-white);
+  font-size: var(--type-content-secondary-size);
+}
+
+@media (max-width: 1199px) {
+  .label {
+    font-weight: 700;
+  }
+}
+
+@media (max-width: 767px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}

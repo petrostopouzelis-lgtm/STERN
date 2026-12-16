@@ -1,0 +1,25 @@
+.head {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+  text-align: center;
+}
+
+.divider {
+  width: min(100%, 37.5rem);
+  margin-bottom: var(--space-s);
+}
+
+/* long German words ("Datenschutzerklärung") on narrow phones */
+.title {
+  max-width: 100%;
+  text-wrap: balance;
+  hyphens: auto;
+}
+
+.text {
+  max-width: 50rem;
+  text-wrap: pretty;
+}

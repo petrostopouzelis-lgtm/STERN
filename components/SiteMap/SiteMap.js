@@ -24,7 +24,7 @@ export default function SiteMap({ groups }) {
   return (
     <div className={styles.groups}>
       {groups.map((group) => (
-        <Panel key={group.id} as="section" padding="medium" className={styles.group} aria-labelledby={`site-map-${group.id}`}>
+        <Panel key={group.id} as="section" padding="medium" className={`${styles.group} ${group.wide ? styles.wide : ""}`} aria-labelledby={`site-map-${group.id}`}>
           <h2 id={`site-map-${group.id}`} className="header-secondary">
             {group.title}
           </h2>
