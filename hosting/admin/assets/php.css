@@ -16,17 +16,6 @@
   display: none;
 }
 
-.ad-field select {
-  width: 100%;
-  height: var(--control-h);
-  padding: 0 10px;
-  border: 1px solid var(--control);
-  border-radius: var(--radius-control);
-  background: var(--surface);
-  color: var(--text);
-  font: inherit;
-}
-
 .ad-drop input[type="file"] {
   width: 100%;
   height: auto;
@@ -38,10 +27,6 @@
 
 .ad-narrow {
   max-width: 480px;
-}
-
-.ad-list-note {
-  margin-top: 16px;
 }
 
 .ad-login-mark {

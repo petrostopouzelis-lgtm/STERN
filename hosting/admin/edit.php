@@ -1,12 +1,12 @@
 <?php
-/** The form for a news post, job or care service: /admin/edit.php?type=…, with &slug=… for an existing one. */
+/**
+ * The form for a news post, job or care service: /admin/edit.php?type=…, with
+ * &slug=… for an existing one. The care services are a fixed set: only edited.
+ */
 declare(strict_types=1);
 
 require __DIR__ . '/../api/lib/view.php';
 require __DIR__ . '/../api/lib/upload.php';
-
-/** The site's icons a care service can have (public/icons). */
-const CARE_ICONS = ['treatment-care', 'basic-care', 'home-care', 'domestic-help', 'preventative-care', 'additional-services', 'consultation', 'mobile-service'];
 
 /** Longest text per field, in characters. */
 const LIMITS = ['author' => 120, 'contact_name' => 120, 'contact_phone' => 60, 'contact_email' => 190, 'title' => 200, 'excerpt' => 1000, 'lead' => 2000, 'body' => 60000];
@@ -17,8 +17,8 @@ require_login();
 $type = in_array($_GET['type'] ?? '', TYPES, true) ? $_GET['type'] : redirect('/admin/');
 $slug = is_string($_GET['slug'] ?? null) ? $_GET['slug'] : '';
 $existing = $slug !== '' ? find_item($type, $slug) : null;
-if ($slug !== '' && !$existing) {
-    redirect("/admin/?type=$type"); // deleted in the meantime
+if (!$existing && ($slug !== '' || $type === 'care')) {
+    redirect("/admin/?type=$type"); // deleted in the meantime, or a new care service, which there can't be
 }
 
 $values = $existing ?? empty_item($type);
@@ -53,9 +53,6 @@ function empty_item(string $type): array
         $values['de_body'] = "## Ihr Profil\n\n## Ihre Aufgaben";
         $values['en_body'] = "## Your profile\n\n## Your tasks";
     }
-    if ($type === 'care') {
-        $values['position'] = (int) query('SELECT MAX(position) FROM ' . table('items') . " WHERE type = 'care'")->fetchColumn() + 10;
-    }
     return $values;
 }
 
@@ -80,10 +77,7 @@ function read_form(string $type, ?array $existing): array
         $text("{$lang}_body", 'body');
     }
 
-    if ($type === 'care') {
-        $values['icon'] = in_array(posted('icon'), CARE_ICONS, true) ? posted('icon') : CARE_ICONS[0];
-        $values['position'] = max(-9999, min(9999, (int) posted('position')));
-    } else {
+    if ($type !== 'care') {
         $text('author', 'author');
         $values['item_date'] = posted('date');
         $parts = preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $values['item_date'], $match) ? array_map('intval', $match) : null;
@@ -157,12 +151,17 @@ function show_form(string $type, ?array $existing, array $values, array $errors)
     [$new, $newSub, $list] = [
         'news' => [t('form.newsTitle'), t('form.newsSub'), t('list.newsTitle')],
         'jobs' => [t('form.jobsTitle'), t('form.jobsSub'), t('list.jobsTitle')],
-        'care' => [t('careForm.new'), t('careForm.newSub'), t('care.title')],
+        'care' => ['', '', t('care.title')],
     ][$type];
     $title = $existing ? $existing['de_title'] : $new;
 
     panel_start($title, $type);
-    page_head($title, $existing ? t($existing['hidden'] ? 'form.editSubHidden' : 'form.editSub') : $newSub, '', ["/admin/?type=$type", $list]);
+    $sub = match (true) {
+        $type === 'care' => t('care.editSub', ['title' => $existing['de_title']]),
+        $existing !== null => t($existing['hidden'] ? 'form.editSubHidden' : 'form.editSub'),
+        default => $newSub,
+    };
+    page_head($title, $sub, '', ["/admin/?type=$type", $list]);
     if ($errors) {
         echo notice(t('errors.summary'), 'danger');
     }
@@ -172,18 +171,12 @@ function show_form(string $type, ?array $existing, array $values, array $errors)
     // image and details
     echo '<section class="ad-panel ad-formsec"><h2 class="ad-panel-title">' . h(t('form.basics')) . '</h2><div class="ad-basics">'
         . image_field($existing, $errors['image'] ?? null) . '<div class="ad-basics-fields">';
-    if ($type === 'care') {
-        echo field('icon', t('careForm.icon'), fn (string $attributes): string => "<select $attributes>" . implode('', array_map(
-            fn (string $icon): string => "<option value=\"$icon\"" . ($values['icon'] === $icon ? ' selected' : '') . ">$icon</option>",
-            CARE_ICONS
-        )) . '</select>', ['hint' => t('careForm.iconHint')]);
-        echo text_input('position', t('careForm.position'), (string) $values['position'], ['type' => 'number', 'hint' => t('careForm.positionHint'), 'attributes' => 'step="1" min="-9999" max="9999"']);
-    } else {
+    if ($type !== 'care') {
         echo text_input('date', t('form.date'), (string) $values['item_date'], $options('date', ['type' => 'date', 'hint' => t('form.dateHint'), 'attributes' => 'max="2100-12-31" required']));
         echo text_input('author', t('form.author'), $values['author'], $options('author', ['hint' => t('form.authorHint'), 'optional' => true, 'attributes' => 'maxlength="120"']));
     }
     if ($existing) {
-        echo '<div class="ad-field"><div class="ad-field-label"><span>' . h(t('form.slug')) . '</span></div><p class="ad-hint">' . h(t('form.slugFixed')) . '</p>'
+        echo '<div class="ad-field"><div class="ad-field-label"><span>' . h(t('form.slug')) . '</span></div><p class="ad-hint">' . h(t($type === 'care' ? 'care.addressHint' : 'form.slugFixed')) . '</p>'
             . '<p class="ad-readonly">' . h("{$paths['de']}/{$existing['slug']}") . '</p><p class="ad-hint">' . h("{$paths['en']}/{$existing['slug']}") . '</p></div>';
     } else {
         echo text_input('slug', t('form.slug'), $values['slug'], $options('slug', ['hint' => "{$paths['de']}/… " . t('form.slugHint'), 'attributes' => 'maxlength="80" autocomplete="off" spellcheck="false" data-slug']));

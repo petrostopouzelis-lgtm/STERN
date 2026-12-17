@@ -6,7 +6,7 @@ Website for **Ambulante Alten- und Krankenpflege Stern GmbH** (Frankfurt), built
 This repo is the handover build: design system and pages, ready for implementation and hosting.
 
 - Next.js 16 (App Router), plain JavaScript, plain CSS (CSS Modules + custom properties). No TypeScript, no Tailwind.
-- No CMS. UI text lives in `dictionaries/`, page text in `content/` (one file per page, `de` and `en`). News posts, jobs and the six care service posts are managed in a small `/admin` (see below).
+- No CMS. UI text lives in `dictionaries/`, page text in `content/` (one file per page, `de` and `en`). News posts, jobs and the care service posts are managed in a small `/admin` (see below).
 - German is the main language at `/`, English at `/en`.
 - One codebase for three domains (Frankfurt, Offenbach, Rodgau). The domain picks the company: logo, colours, gradient, company name and contact details change; layout and text are shared.
 
@@ -47,7 +47,7 @@ app/robots.txt/        /robots.txt
 components/            one folder per component: Component.js + Component.module.css
 config/brands.js       per-domain brand: company name, contact details, colours, logos, site address, hostnames
 content/               page text, one file per page (home.js …), German and English
-content/care-posts.js  the six fixed care service posts (slugs, seed text and photos)
+content/care-posts.js  the fixed care service posts (slugs, seed text and photos)
 dictionaries/          UI text (de.js, en.js): menu, footer, labels
 lib/routes.js          every page's English and German URL
 lib/i18n.js            locales
@@ -133,7 +133,7 @@ a darker primary for high contrast mode, and the logo files.
 - **Text formatting:** the post text (news, care services and jobs) has a small editor: select text and press **Heading** (a green subheading, the rights pages' topic title style), **Bullets** (a list with the site's round gradient bullet) or **Highlight** (green, semibold: pc/content/highlighted; also Ctrl/Cmd+B). Press again to undo. Pasted text loses its formatting. Stored as plain text in `data/*.json` (`## heading`, `- item`, `==highlight==`, blocks separated by a blank line; `lib/rich-text.js`) and drawn by `components/RichText`.
 - **Hiding:** the eye button in a list hides a news post or job from the website (lists, "Other Posts" boxes, sitemap; its page shows the 404 page) without deleting it. It stays in the admin, greyed out and marked "Hidden", and the same button shows it again. Hidden posts can still be edited.
 - **Custom pages:** `/admin/pages` lists the two care rights pages (with their accordions). They are custom built and marked "Code only": their text lives in `content/rights.js` and is changed by the developers.
-- **Care services:** `/admin/care` lists the six services of the Services page (Behandlungspflege, Grundpflege, Häusliche Betreuung, Hauswirtschaftshilfe, Verhinderungspflege, Zusätzliche Leistungen). The set is fixed (`CARE_POSTS` in `content/care-posts.js`): no adding, no deleting, the address stays (`/leistungen/<slug>`, `/en/services/<slug>`). Each one opens a form with the current image (replace it, or keep it) and per language title, summary, intro and text. The summary is the card text on the Services page; the title is used on the card, the home page tile and in the "Other Posts" box. Until a service has been saved once it shows the card text and a placeholder photo and is marked "Placeholder" (amber) in the list and the launch check. A replaced uploaded image is deleted.
+- **Care services:** `/admin/care` lists the seven services of the Services page (Behandlungspflege, Grundpflege, Häusliche Betreuung, Hauswirtschaftshilfe, Verhinderungspflege, Wohnraumanpassung, Zusätzliche Leistungen). The set is fixed, in the Node and the PHP admin (`CARE_POSTS` in `content/care-posts.js`): no adding, no deleting, the address stays (`/leistungen/<slug>`, `/en/services/<slug>`). Each one opens a form with the current image (replace it, or keep it) and per language title, summary, intro and text. The summary is the card text on the Services page; the title is used on the card, the home page tile and in the "Other Posts" box. Until a service has been saved once it shows the card text and a placeholder photo and is marked "Placeholder" (amber) in the list and the launch check. A replaced uploaded image is deleted.
 - Uploads are served from `/media/<file>` (files added to `public/` after the build are not served by Next.js).
 
 ## SEO
@@ -210,6 +210,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
 - **Home page**
   - The "Ich suche Pflege in …" buttons and map areas link to the other two companies' home pages (`siteUrl` in `config/brands.js`; the `*.localhost` sites until the addresses are set). This company's own map area links to Locations. Each site shows the other two, so Offenbach and Rodgau get a Frankfurt button ("Ich suche Pflege in Frankfurt", not in Figma).
   - Map (`components/LocationsMap`): three grey areas with their names. On hover or keyboard focus an area animates to its town colour, grows about 16% and shows its logo instead of the name, as the Figma prototype does (Smart Animate, ease in and out, 400ms). The outlines are inline SVG (`shapes.js`) so the colour can animate, and only the painted shape reacts to the mouse. Town colours are fixed tokens (`--color-town-*`), not brand colours. Below 1200px (and on touch screens) the coloured version is always shown, as on the Figma tablet and mobile frames. "Animations off" and the OS reduce-motion setting skip the animation.
+  - Service tiles: seven since "Home adaptation" was added. Desktop follows the German PC frame (four tiles, then three wider ones) in both languages, the English PC frame still has six. Phones follow the mobile frame (two per row, the last one full width). The tablet frame still has six: the seventh is full width below them, as on phones.
   - Service tiles: Figma breaks long German words mid-word ("Hauswirtscha-ftshilfe"). The labels in `content/home.js` carry soft hyphens (`\u00AD`) at syllable breaks; the browser uses the last one that fits and shows a hyphen only there.
   - Tablet call-to-action buttons: Figma pads them 24px, but browsers render "Book Consultation" about 5px wider than Figma does, so it would wrap at 834px. They use 16px padding to stay on one line.
   - Photos have empty `alt` (decorative). Add real descriptions if the photos carry meaning.
@@ -231,11 +232,12 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - The red dashed border around the team photo is left out (see below).
   - Photos have empty `alt` (decorative).
 - **Services page**
-  - The six services are in a fixed-height box that scrolls, as in Figma ("Frame 155": 460px desktop, 484px tablet, 396px mobile; only the first one or two cards show). Same concern as on the Mission page: showing all six is recommended.
+  - The services are in a fixed-height box that scrolls, as in Figma ("Frame 155": 470px desktop, 538px in German, 502px tablet, 401px mobile; only the first one or two cards show). Same concern as on the Mission page: showing all of them is recommended.
+  - Home adaptation (Wohnraumanpassung): Figma writes "Home adaptation" with a small "a", unlike the other services; kept. Its German text has a comma where Figma has a dash. Its page has no design yet: it uses the same layout as the other services, with the card text, a photo from the care rights section and a short "more to follow" text as a placeholder.
   - "Read More" on each service opens its care post (`/leistungen/<slug>`, edited in `/admin/care`). Figma has no design for these pages, so they use the news post layout (photo, title, intro, text, "Other Posts" box, two more services, the services banner) without author and date. Screen readers hear the service name with each button. The home page service tiles link to the same posts.
   - "Discover your care rights" links to `/care-taker-rights` and `/care-receiver-rights` (German `/rechte-pflegepersonen`, `/rechte-pflegebeduerftige`), the Figma "care taker post" / "care receiver post" pages.
   - Figma tablet frame: the "I am a Care Receiver" card has no button and a tiny icon (looks collapsed by accident). Built like the "Care Taker" card beside it, so that section is 64px taller than the frame.
-  - Figma tablet and mobile: only the first two service cards use the mobile type sizes (20px titles, 18px text); the other four (hidden in the scroll box) still have desktop sizes. The mobile sizes are used for all six.
+  - Figma tablet and mobile: only the first two service cards use the mobile type sizes (20px titles, 18px text); the others (hidden in the scroll box) still have desktop sizes. The mobile sizes are used for all.
   - The closing banner is taller here than on About (466px tablet, 553px mobile) and its text is Bold; built per frame.
   - Photos have empty `alt` (decorative).
 - **Care for myself** (and Care for a loved one, same layout in `components/CareGuide`)
@@ -262,7 +264,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - Author ("John Doe") and date (22 September 2025) are Figma placeholders. Dates are stored as `2025-09-22` and written per language ("September 22, 2025" / "22. September 2025"); Figma shows the English format on the German page too.
   - Fixes to Figma text: leading space in " Caregiver Support Initiative Introduced" removed; missing full stop added to the "Support for Family Caregivers" summary; German post text: "eines Wochenend-Tagespflegeprogramm" fixed to "…programms".
   - Post page "Read More" shows the two newest other posts (Figma shows the first two posts, including the one being read).
-  - "Other Posts" box: the 4 newest posts, the two rights pages and the six care service posts, under their titles from `/admin/care` (Figma's box had its own German labels, "Häusliche Pflege", "Vorsorgepflege" …, that differed from the Services page).
+  - "Other Posts" box: the 4 newest posts, the two rights pages and the care service posts, under their titles from `/admin/care` (Figma's box had its own German labels, "Häusliche Pflege", "Vorsorgepflege" …, that differed from the Services page).
   - The Figma tablet and mobile post frames have no consultation banner (desktop has one), so it's hidden below 1200px. Remove the `.banner { display: none }` rule in the post page CSS to show it everywhere.
   - Vertical post cards: the title box is a fixed two-line height in Figma, kept (`min-height`) so cards side by side line up; the fixed four-line summary box isn't (longer summaries would be cut off).
   - The post page opts out of the dev-only instant-navigation check (`export const instant = false`): every post is prerendered, so there is nothing to stream.
@@ -343,7 +345,7 @@ Missing designs:
 - [x] Careers and job post (DE/EN, desktop / tablet / mobile; form not connected)
 - [x] Care rights posts (DE/EN, desktop / tablet / mobile)
 - [x] SEO basics (metadata, hreflang, sitemap, robots, structured data; domain to be set)
-- [x] `/admin` for news posts and jobs (add, edit, hide, delete, text formatting) and the six care service posts (edit); login to be changed; needs a host with a lasting disk
+- [x] `/admin` for news posts and jobs (add, edit, hide, delete, text formatting) and the care service posts (edit); login to be changed; needs a host with a lasting disk
 - [x] Offenbach and Rodgau domains (colours, gradient, logos; contact details, names and final logos to come)
 - [x] Empty states for news and careers (not in Figma)
 - [x] Site map page (not in Figma)

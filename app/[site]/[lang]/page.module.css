@@ -146,23 +146,36 @@
   text-align: center;
 }
 
-/* Figma: six 160px tiles, 16px apart; they shrink a little rather than wrap early */
+/* Figma (German PC frame): four tiles, then three wider ones, 16px apart */
 .tiles {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 10rem));
-  justify-content: space-between;
-  /* every row as tall as the tallest tile: a label that needs an extra line
-     (Behandlungspflege on a phone) doesn't make its card bigger than the rest */
-  grid-auto-rows: 1fr;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--space-s);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.tile {
+.tiles > li {
+  grid-column: span 3;
+}
+
+.tiles > li:nth-child(n + 5) {
+  grid-column: span 4;
+}
+
+/* with .tiles, so it wins over ServiceTile.module.css in any order */
+.tiles .tile {
   width: 100%;
   height: 100%;
+}
+
+/* labels on one line: the tile is as tall as its content (Figma: 140px) */
+@media (min-width: 1200px) {
+  .tile {
+    --tile-min-height: 140px;
+    --tile-label-min-height: 0;
+  }
 }
 
 /* ---------- Call-to-action cards ---------- */
@@ -235,9 +248,27 @@
     padding-block: var(--space-xl);
   }
 
+  /* the Figma tablet frame still has six tiles (3 x 2); the seventh is placed as
+     on the mobile frame: full width, in a lower row of its own */
   .tiles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* equal rows: a label that needs an extra line (Behandlungspflege on a
+       phone) doesn't make its card bigger than the rest */
+    grid-template-rows: repeat(2, 1fr) auto;
     gap: var(--space-m);
+  }
+
+  .tiles > li:nth-child(n) {
+    grid-column: auto;
+  }
+
+  .tiles > li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .tiles > li:last-child .tile {
+    --tile-min-height: 140px;
+    --tile-label-min-height: 0;
   }
 
   .cta {
@@ -293,10 +324,18 @@
 
   .tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 1fr) auto;
     gap: var(--space-xs);
   }
 
   .cta {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* the smallest phones: the three logos and the lines beside them fit the width */
+@media (max-width: 359px) {
+  .logoDivider {
+    gap: var(--space-s);
   }
 }

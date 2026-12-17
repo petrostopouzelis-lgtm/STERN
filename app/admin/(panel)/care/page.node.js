@@ -14,7 +14,7 @@ export async function generateMetadata() {
   return { title: t.care.title };
 }
 
-/* /admin/care. The six care service posts, in the order of the cards on the
+/* /admin/care. The care service posts, in the order of the cards on the
    Services page. Fixed set: each row can be edited and viewed, none added or
    deleted. "Placeholder" until a post has been saved here once. */
 export default async function CareListPage({ searchParams }) {

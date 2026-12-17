@@ -8,22 +8,73 @@ const TYPES = ['news', 'jobs', 'care'];
 
 /** Columns the admin and the installer write (updated_at and id are the database's). */
 const ITEM_COLUMNS = [
-    'type', 'slug', 'image', 'hidden', 'mock', 'author', 'item_date', 'icon', 'position',
+    'type', 'slug', 'image', 'hidden', 'mock', 'author', 'item_date',
     'contact_name', 'contact_phone', 'contact_email',
     'de_title', 'de_excerpt', 'de_lead', 'de_body', 'en_title', 'en_excerpt', 'en_lead', 'en_body',
 ];
 
-/** Rows of one kind as the site lists them: care services by position, the others newest first. */
+/** Rows of one kind as the site lists them: newest first, care services in the order of the build. */
 function list_items(string $type, bool $withHidden = false): array
 {
-    $order = $type === 'care' ? 'position, id' : 'item_date DESC, id DESC';
+    if ($type === 'care') {
+        return care_items();
+    }
     $visible = $withHidden ? '' : ' AND hidden = 0';
-    return query('SELECT * FROM ' . table('items') . " WHERE type = ?$visible ORDER BY $order", [$type])->fetchAll();
+    return query('SELECT * FROM ' . table('items') . " WHERE type = ?$visible ORDER BY item_date DESC, id DESC", [$type])->fetchAll();
 }
 
 function find_item(string $type, string $slug): ?array
 {
+    if ($type === 'care') {
+        return array_column(care_items(), null, 'slug')[$slug] ?? null;
+    }
     return query('SELECT * FROM ' . table('items') . ' WHERE type = ? AND slug = ?', [$type, $slug])->fetch() ?: null;
+}
+
+/**
+ * The care services, as getCareEntries() in content/care-posts.js: the fixed set
+ * of the build, each with its text from the database once it has been edited and
+ * the build's start text until then. So a service that is new in the build shows
+ * up by itself. Its row has no id, which makes save_item() add it.
+ */
+function care_items(): array
+{
+    $rows = array_column(query('SELECT * FROM ' . table('items') . " WHERE type = 'care'")->fetchAll(), null, 'slug');
+    return array_map(function (array $item) use ($rows): array {
+        $row = $rows[$item['slug']] ?? ['id' => null, 'updated_at' => null] + seed_row('care', $item);
+        return ['hidden' => 0] + $row; // always shown, the home page links to each of them
+    }, seed('care'));
+}
+
+/** The build's start content of one kind, in the item shape of lib/store.js. */
+function seed(string $type): array
+{
+    static $seed = null;
+    $seed ??= json_decode((string) file_get_contents(__DIR__ . '/seed.json'), true, 512, JSON_THROW_ON_ERROR);
+    return $seed[$type];
+}
+
+/** An item of the start content as a row. */
+function seed_row(string $type, array $item): array
+{
+    $row = [
+        'type' => $type,
+        'slug' => $item['slug'],
+        'image' => $item['image'],
+        'hidden' => 0,
+        'mock' => 1,
+        'author' => $item['author'] ?? '',
+        'item_date' => $item['date'] ?? null,
+        'contact_name' => $item['contact']['name']['de'] ?? '',
+        'contact_phone' => $item['contact']['mobile']['label'] ?? '',
+        'contact_email' => $item['contact']['email'] ?? '',
+    ];
+    foreach (['de', 'en'] as $lang) {
+        foreach (['title', 'excerpt', 'lead', 'body'] as $field) {
+            $row["{$lang}_$field"] = $item[$lang][$field] ?? '';
+        }
+    }
+    return $row;
 }
 
 /** Adds a row ($id null) or changes one. $values: column => value, only names from ITEM_COLUMNS. */
@@ -67,9 +118,7 @@ function public_item(array $row): array
     ], fn ($text) => $text !== '');
 
     $item = ['slug' => $row['slug'], 'image' => image_url($row['image'])];
-    if ($row['type'] === 'care') {
-        $item['icon'] = $row['icon'] ?: $row['slug'];
-    } else {
+    if ($row['type'] !== 'care') {
         $item += ['author' => $row['author'], 'date' => $row['item_date']];
     }
     if ($row['contact_name'] . $row['contact_phone'] . $row['contact_email'] !== '') {

@@ -39,6 +39,7 @@ export const ICON_SIZES = {
   "domestic-help": [54, 56],
   consultation: [59, 59],
   "preventative-care": [47, 56],
+  "home-adaptation": [63, 58],
   "additional-services": [55, 56],
   news: [63, 56],
   home: [56, 53],

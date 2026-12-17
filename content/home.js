@@ -47,6 +47,7 @@ const home = {
         homeCare: "Häusliche Pflege",
         domesticHelp: "Haus\u00ADwirt\u00ADschafts\u00ADhilfe",
         preventativeCare: "Vorsorge\u00ADpflege",
+        homeAdaptation: "Wohn\u00ADraum\u00ADanpassung",
         additionalServices: "Zusätz\u00ADliche Leistungen", // Figma: "Zusätzliche Leistungenv" (typo)
       },
     },
@@ -102,6 +103,7 @@ const home = {
         homeCare: "Home Care",
         domesticHelp: "Domestic Help",
         preventativeCare: "Preven\u00ADtative Care", // soft hyphen, as in the German tiles
+        homeAdaptation: "Home adaptation",
         additionalServices: "Additional Services",
       },
     },

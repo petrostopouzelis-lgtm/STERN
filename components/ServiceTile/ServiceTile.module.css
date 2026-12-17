@@ -12,7 +12,7 @@
   justify-content: center;
   gap: var(--space-s);
   width: 160px;
-  min-height: 168px;
+  min-height: var(--tile-min-height, 168px);
   padding: var(--space-s); /* 16px including the 4px hover border, as in Figma */
   border-radius: var(--radius-standard);
   background: var(--color-primary);
@@ -59,7 +59,7 @@
 .label {
   display: flex;
   align-items: center;
-  min-height: 56px;
+  min-height: var(--tile-label-min-height, 56px);
   font-size: var(--type-pc-content-main-size); /* 20px in every Figma frame, phone included */
   line-height: var(--line-height-content);
   font-weight: 400;
@@ -79,5 +79,12 @@
 @media (max-width: 479px) {
   .tile {
     padding-inline: 4px;
+  }
+}
+
+/* the smallest phones: 18px, so "anpassung" fits on one line */
+@media (max-width: 359px) {
+  .label {
+    font-size: var(--type-content-main-size);
   }
 }

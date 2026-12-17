@@ -31,7 +31,7 @@ function initialValues(entry) {
 }
 
 /**
- * Edits one of the six care service posts (fixed: no address, date or author
+ * Edits one of the care service posts (fixed: no address, date or author
  * to set, nothing to add or delete). The current image stays unless a new one
  * is chosen. Text per language in tabs, the preview beside it, the save bar
  * at the bottom. Checked here first and again on the server.

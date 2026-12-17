@@ -11,7 +11,7 @@ import CarePost from "./CarePost";
 import styles from "../../news/[slug]/page.module.css";
 
 /* Care service post (one per card on the Services page). Text: /admin, seeded
-   from content/care-posts.js. The six slugs are fixed, all prerendered; any other
+   from content/care-posts.js. The slugs are fixed, all prerendered; any other
    slug shows the 404 page. */
 
 export const instant = false;

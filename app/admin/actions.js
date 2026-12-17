@@ -86,7 +86,7 @@ export async function setHidden(formData) {
   redirect(`${back}?${hide ? "hid" : "shown"}=${titleParam(current.de.title)}`);
 }
 
-/** Every Figma mockup, news and jobs (the six care posts are fixed: edited, never deleted). */
+/** Every Figma mockup, news and jobs (the care posts are fixed: edited, never deleted). */
 export async function deleteMockups(formData) {
   await requireAdmin();
   const removed = (await removeMockups("news")) + (await removeMockups("jobs"));
@@ -274,7 +274,7 @@ export async function updateJob(previous, formData) {
 }
 
 /**
- * Saves one of the six care service posts. They are fixed (CARE_POSTS): the
+ * Saves one of the care service posts. They are fixed (CARE_POSTS): the
  * address stays, only the image and the text change. Without a new image the
  * current one stays. Form: slug, image (optional), de_/en_ title, excerpt, lead, body
  */
