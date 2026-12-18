@@ -1,4 +1,4 @@
-/* Three to a row, centred. No border: the bordered cards on this page are links. */
+/* Three to a row, centred, in the company's colour. */
 .benefits {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -15,22 +15,18 @@
   gap: var(--space-s);
   padding: var(--space-m);
   border-radius: var(--radius-standard);
-  background: var(--color-white);
+  /* the text shade: white on it is readable for all three companies */
+  background: var(--color-primary-text);
+  color: var(--color-white);
   box-shadow: var(--shadow-downwards);
   text-align: center;
 }
 
-/* a light tint of the company's colour */
-.circle {
+.icon {
   display: flex;
   flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--color-primary) 12%, white);
-  color: var(--color-primary-text);
+  width: 56px;
+  height: 56px;
 }
 
 .body {
@@ -47,7 +43,6 @@
   line-height: var(--line-height-content);
   overflow-wrap: break-word;
   hyphens: auto;
-  color: var(--color-primary-text);
 }
 
 .text {
@@ -78,13 +73,8 @@
     text-align: start;
   }
 
-  .circle {
-    width: 56px;
-    height: 56px;
-  }
-
-  .circle > span {
-    width: 28px !important;
-    height: 28px !important;
+  .icon {
+    width: 48px;
+    height: 48px;
   }
 }

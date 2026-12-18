@@ -7,8 +7,8 @@ export default function Benefits({ items }) {
     <ul className={styles.benefits}>
       {items.map((item) => (
         <li key={item.title} className={styles.benefit}>
-          <span className={styles.circle}>
-            <Icon name={item.icon} size={36} color="current" />
+          <span className={styles.icon}>
+            <Icon name={item.icon} color="current" width="100%" height="100%" />
           </span>
           <div className={styles.body}>
             <p className={styles.title}>{item.title}</p>
