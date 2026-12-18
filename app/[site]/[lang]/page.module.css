@@ -338,4 +338,9 @@
   .logoDivider {
     gap: var(--space-s);
   }
+
+  /* the logos themselves closer together too (Divider's content box) */
+  .logoDivider > :nth-child(2) {
+    gap: var(--space-s);
+  }
 }
