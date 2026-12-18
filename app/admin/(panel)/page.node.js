@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { usingDefaultLogin } from "@/lib/admin-auth";
+import { requireAdmin, usingDefaultLogin } from "@/lib/admin-auth";
 import { href } from "@/lib/routes";
 import { getCollection } from "@/lib/store";
 import { getCareEntries } from "@/content/care-posts";
@@ -25,20 +25,23 @@ const OVERVIEW_ROWS = 5;
    Main column: the newest news posts and the jobs; rail: the launch check
    (which also counts the care service posts still showing the design text). */
 export default async function AdminOverview({ searchParams }) {
-  const [{ lang, t }, params, news, jobs, care] = await Promise.all([
+  await requireAdmin(); // here too: the layout's redirect doesn't keep the page's data from being sent
+  const [{ lang, t }, params, news, jobs, internships, care] = await Promise.all([
     getAdminText(),
     searchParams,
     getCollection("news"),
     getCollection("jobs"),
+    getCollection("internships"),
     getCareEntries(),
   ]);
-  const mocks = [...news, ...jobs].filter((item) => item.mock);
+  const live = (items) => items.filter((item) => !item.hidden).length;
+  const mocks = [...news, ...jobs, ...internships].filter((item) => item.mock);
   const sub =
     mocks.length > 1
       ? fill(t.overview.findingMocks, { n: mocks.length })
       : mocks.length === 1
         ? t.overview.findingMock
-        : fill(t.overview.findingReady, { news: news.filter((item) => !item.hidden).length, jobs: jobs.filter((item) => !item.hidden).length });
+        : fill(t.overview.findingReady, { news: live(news), jobs: live(jobs), internships: live(internships) });
 
   return (
     <>
@@ -84,6 +87,24 @@ export default async function AdminOverview({ searchParams }) {
               </Link>
             </div>
             <ItemTable rows={toRows(jobs.slice(0, OVERVIEW_ROWS), "careers", lang)} collection="jobs" back="/admin" t={t} empty={t.list.emptyJobs} />
+          </section>
+
+          <section className="ad-panel" aria-labelledby="ov-internships">
+            <div className="ad-panel-head">
+              <h2 id="ov-internships" className="ad-panel-title">
+                {t.nav.internships} <span className="ad-panel-count">{internships.length}</span>
+              </h2>
+              <Link href="/admin/internships" className="ad-link">
+                {t.overview.viewAll}
+              </Link>
+            </div>
+            <ItemTable
+              rows={toRows(internships.slice(0, OVERVIEW_ROWS), "careers", lang, "/admin/internships")}
+              collection="internships"
+              back="/admin"
+              t={t}
+              empty={t.list.emptyInternships}
+            />
           </section>
         </div>
 

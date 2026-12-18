@@ -1,0 +1,75 @@
+/* Forms and downloads. Figma has no design for it: built from the site's parts */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  padding-block: var(--space-2xl) var(--space-3xl);
+}
+
+.forms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* cards in a row share the tallest height; buttons line up */
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-m);
+  height: 100%;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 100%;
+}
+
+.title {
+  font-size: var(--type-header-secondary-size);
+  font-weight: 500;
+  line-height: var(--line-height-heading);
+  color: var(--color-primary-text);
+  hyphens: auto;
+}
+
+.meta {
+  font-size: var(--type-content-small-size);
+  font-weight: 700;
+  line-height: var(--line-height-content);
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-m);
+  max-width: 50rem;
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+@media (max-width: 1199px) {
+  .forms {
+    gap: var(--space-m);
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    gap: var(--space-l);
+  }
+
+  .forms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

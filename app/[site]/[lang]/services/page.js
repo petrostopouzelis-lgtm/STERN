@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { brandText } from "@/config/brands";
+import { getBrand } from "@/lib/brand";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { isStaticExport } from "@/lib/static-export";
@@ -18,19 +20,19 @@ import styles from "./page.module.css";
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  const t = getServicesContent(lang);
+  const t = brandText(getServicesContent(lang), await getBrand());
   return pageMetadata({ route: "services", lang, title: t.metaTitle, description: t.hero.text, image: "/images/services/hero.png" });
 }
 
 export default async function ServicesPage({ params }) {
   const { lang } = await params;
-  const t = getServicesContent(lang);
+  const t = brandText(getServicesContent(lang), await getBrand());
   /* the care service posts (edited in /admin), in Figma order */
   const posts = await getCarePosts(lang);
 
   return (
     <>
-      <Hero variant="page" image="/images/services/hero.png" title={[t.hero.title]} text={t.hero.text} className={styles.hero} />
+      <Hero variant="page" image="/images/services/hero.png" title={[t.hero.title]} lead={t.hero.lead} text={t.hero.text} className={styles.hero} />
 
       {/* How we care: the services in a fixed-height scroll box, as in Figma.
           Each card shows its post's title and summary and links to the post;
@@ -65,8 +67,24 @@ export default async function ServicesPage({ params }) {
                 <h2 id="services-consultation" className="title-secondary">
                   {t.consultation.title}
                 </h2>
+                <p className={styles.lead}>{t.consultation.lead}</p>
               </div>
-              <p className={`content-main ${styles.consultationText}`}>{t.consultation.text}</p>
+              <div className={styles.consultationText}>
+                {t.consultation.text.map((text) => (
+                  <p key={text.slice(0, 20)} className="content-main">
+                    {text}
+                  </p>
+                ))}
+              </div>
+              {/* not in Figma: the client's three kinds of counselling */}
+              <ul className={styles.topics}>
+                {t.consultation.topics.map((topic) => (
+                  <li key={topic.title} className={styles.topic}>
+                    <h3 className="header-secondary">{topic.title}</h3>
+                    <p className="content-main">{topic.text}</p>
+                  </li>
+                ))}
+              </ul>
               <div className={styles.rights}>
                 <h3 className="header-secondary">{t.consultation.rightsTitle}</h3>
                 <p className="content-main">{t.consultation.rightsText}</p>
@@ -76,6 +94,7 @@ export default async function ServicesPage({ params }) {
                   tone="pale"
                   icon="additional-services"
                   title={t.consultation.careTaker}
+                  text={t.consultation.careTakerText}
                   buttonLabel={t.consultation.rightsButton}
                   href={href("careTakerRights", lang)}
                 />
@@ -83,6 +102,7 @@ export default async function ServicesPage({ params }) {
                   tone="blue"
                   icon="treatment-care"
                   title={t.consultation.careReceiver}
+                  text={t.consultation.careReceiverText}
                   buttonLabel={t.consultation.rightsButton}
                   href={href("careReceiverRights", lang)}
                 />

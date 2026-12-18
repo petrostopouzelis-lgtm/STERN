@@ -1,10 +1,13 @@
 <?php
-/** News posts, jobs and care services in the database. */
+/** News posts, jobs, internships and care services in the database. */
 declare(strict_types=1);
 
 require_once __DIR__ . '/core.php';
 
-const TYPES = ['news', 'jobs', 'care'];
+const TYPES = ['news', 'jobs', 'internships', 'care'];
+
+/** Both are on the Careers page and share its addresses (/karriere/…). */
+const OPENINGS = ['jobs', 'internships'];
 
 /** Columns the admin and the installer write (updated_at and id are the database's). */
 const ITEM_COLUMNS = [
@@ -29,6 +32,17 @@ function find_item(string $type, string $slug): ?array
         return array_column(care_items(), null, 'slug')[$slug] ?? null;
     }
     return query('SELECT * FROM ' . table('items') . ' WHERE type = ? AND slug = ?', [$type, $slug])->fetch() ?: null;
+}
+
+/** The item at a public address: for a job also among the internships, and the other way round. */
+function find_at_address(string $type, string $slug): ?array
+{
+    foreach (in_array($type, OPENINGS, true) ? OPENINGS : [$type] as $one) {
+        if ($row = find_item($one, $slug)) {
+            return $row;
+        }
+    }
+    return null;
 }
 
 /**
@@ -62,7 +76,7 @@ function seed_row(string $type, array $item): array
         'slug' => $item['slug'],
         'image' => $item['image'],
         'hidden' => 0,
-        'mock' => 1,
+        'mock' => $type === 'care' || !empty($item['mock']) ? 1 : 0,
         'author' => $item['author'] ?? '',
         'item_date' => $item['date'] ?? null,
         'contact_name' => $item['contact']['name']['de'] ?? '',
@@ -131,7 +145,7 @@ function public_item(array $row): array
     return $item + ['de' => $language('de'), 'en' => $language('en')];
 }
 
-/** Everything the website shows: { news, jobs, care } */
+/** Everything the website shows: { news, jobs, internships, care } */
 function public_content(): array
 {
     $content = [];

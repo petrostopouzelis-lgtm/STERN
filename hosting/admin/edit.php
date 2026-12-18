@@ -1,6 +1,6 @@
 <?php
 /**
- * The form for a news post, job or care service: /admin/edit.php?type=…, with
+ * The form for a news post, job, internship or care service: /admin/edit.php?type=…, with
  * &slug=… for an existing one. The care services are a fixed set: only edited.
  */
 declare(strict_types=1);
@@ -49,9 +49,14 @@ function empty_item(string $type): array
 {
     $values = array_fill_keys(ITEM_COLUMNS, '');
     $values['item_date'] = date('Y-m-d');
-    if ($type === 'jobs') { // the two headings of the design's job post
-        $values['de_body'] = "## Ihr Profil\n\n## Ihre Aufgaben";
+    // the headings a new text starts with, as in app/admin/_components/EntryForm.js
+    if ($type === 'jobs') {
+        $values['de_body'] = "## Dein Profil\n\n## Deine Aufgaben";
         $values['en_body'] = "## Your profile\n\n## Your tasks";
+    }
+    if ($type === 'internships') {
+        $values['de_body'] = "## Deine Ausbildung auf einen Blick\n\n## Das bringst du mit";
+        $values['en_body'] = "## Your training at a glance\n\n## What you bring";
     }
     return $values;
 }
@@ -73,7 +78,7 @@ function read_form(string $type, ?array $existing): array
     foreach (['de', 'en'] as $lang) {
         $text("{$lang}_title", 'title', true);
         $text("{$lang}_excerpt", 'excerpt', true);
-        $text("{$lang}_lead", 'lead'); // jobs have no such field: empty
+        $text("{$lang}_lead", 'lead'); // jobs and internships have no such field: empty
         $text("{$lang}_body", 'body');
     }
 
@@ -85,7 +90,7 @@ function read_form(string $type, ?array $existing): array
             $errors['date'] = 'date';
         }
     }
-    if ($type === 'jobs') {
+    if (in_array($type, OPENINGS, true)) {
         foreach (['contact_name', 'contact_phone', 'contact_email'] as $name) {
             $text($name, $name);
         }
@@ -98,7 +103,7 @@ function read_form(string $type, ?array $existing): array
     $values['slug'] = $existing['slug'] ?? slugify(posted('slug') ?: (posted('en_title') ?: posted('de_title')));
     if ($values['slug'] === '') {
         $errors['slug'] = 'slug';
-    } elseif (!$existing && find_item($type, $values['slug'])) {
+    } elseif (!$existing && find_at_address($type, $values['slug'])) {
         $errors['slug'] = 'slugTaken';
     }
     return [$values, $errors];
@@ -148,9 +153,11 @@ function show_form(string $type, ?array $existing, array $values, array $errors)
 {
     $options = fn (string $name, array $more = []): array => $more + ['error' => $errors[$name] ?? null];
     $paths = site('paths')[$type];
+    $opening = in_array($type, OPENINGS, true);
     [$new, $newSub, $list] = [
         'news' => [t('form.newsTitle'), t('form.newsSub'), t('list.newsTitle')],
         'jobs' => [t('form.jobsTitle'), t('form.jobsSub'), t('list.jobsTitle')],
+        'internships' => [t('form.internshipsTitle'), t('form.internshipsSub'), t('list.internshipsTitle')],
         'care' => ['', '', t('care.title')],
     ][$type];
     $title = $existing ? $existing['de_title'] : $new;
@@ -183,7 +190,7 @@ function show_form(string $type, ?array $existing, array $values, array $errors)
     }
     echo '</div></div></section>';
 
-    if ($type === 'jobs') {
+    if ($opening) {
         echo '<section class="ad-panel ad-formsec"><div class="ad-formsec-head"><h2 class="ad-panel-title">' . h(t('form.contact')) . '</h2><p class="ad-hint">' . h(t('form.contactHint')) . '</p></div><div class="ad-grid-3">'
             . text_input('contact_name', t('form.contactName'), $values['contact_name'], $options('contact_name', ['hint' => t('form.contactNameHint')]))
             . text_input('contact_phone', t('form.contactPhone'), $values['contact_phone'], $options('contact_phone', ['type' => 'tel', 'hint' => '0176 …']))
@@ -194,10 +201,10 @@ function show_form(string $type, ?array $existing, array $values, array $errors)
     // the text per language; admin.js turns the two parts into tabs and the long text into the editor
     foreach (['de' => t('form.langDe'), 'en' => t('form.langEn')] as $lang => $name) {
         echo "<section class=\"ad-panel ad-formsec\" data-lang=\"$lang\" data-lang-name=\"" . h($name) . '"><h2 class="ad-panel-title">' . h(t('form.text') . ": $name") . "</h2><div class=\"ad-textfields\" lang=\"$lang\">"
-            . text_input("{$lang}_title", $type === 'jobs' ? t('form.jobTitle') : t('form.title'), $values["{$lang}_title"], $options("{$lang}_title", ['hint' => $type === 'jobs' ? t('form.jobTitleHint') : null, 'attributes' => 'maxlength="200" data-title']))
+            . text_input("{$lang}_title", $opening ? t("form.{$type}Name") : t('form.title'), $values["{$lang}_title"], $options("{$lang}_title", ['hint' => $opening ? t("form.{$type}NameHint") : null, 'attributes' => 'maxlength="200" data-title']))
             . text_area("{$lang}_excerpt", t('form.excerpt'), $values["{$lang}_excerpt"], $options("{$lang}_excerpt", ['hint' => $type === 'care' ? t('care.excerptHint') : t('form.excerptHint')]))
-            . ($type === 'jobs' ? '' : text_area("{$lang}_lead", t('form.lead'), $values["{$lang}_lead"], $options("{$lang}_lead", ['hint' => $type === 'care' ? t('care.leadHint') : t('form.leadHint'), 'optional' => true])))
-            . text_area("{$lang}_body", t('form.body'), $values["{$lang}_body"], $options("{$lang}_body", ['hint' => $type === 'jobs' ? t('form.jobBodyHint') : t('form.bodyHint'), 'optional' => true, 'rows' => 12, 'attributes' => rich_attributes()]))
+            . ($opening ? '' : text_area("{$lang}_lead", t('form.lead'), $values["{$lang}_lead"], $options("{$lang}_lead", ['hint' => $type === 'care' ? t('care.leadHint') : t('form.leadHint'), 'optional' => true])))
+            . text_area("{$lang}_body", t('form.body'), $values["{$lang}_body"], $options("{$lang}_body", ['hint' => $opening ? t("form.{$type}BodyHint") : t('form.bodyHint'), 'optional' => true, 'rows' => 12, 'attributes' => rich_attributes()]))
             . '</div></section>';
     }
 

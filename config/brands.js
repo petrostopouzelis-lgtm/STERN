@@ -15,15 +15,17 @@
  * Everything marked TODO is listed in the "missing to finalise" document.
  */
 
-// Frankfurt's contact details. Offenbach and Rodgau use them as placeholders
-// until their own are supplied (TODO: replace before those sites go live).
+// Frankfurt's contact details, from the client's list of 18 December 2026.
 const frankfurtContact = {
   street: "Große Eschenheimer Straße 9",
   city: "60313 Frankfurt am Main",
-  email: "info@medicare-frankfurt.de", // TODO confirm: the domain looks like another company's
-  phone: { label: "069 / 92 03 80 70", href: "tel:+496992038070" },
-  fax: "069 / 92 03 80 72",
-  emergency: { label: "0176 723 376 26", href: "tel:+4917672337626" },
+  email: "kontakt@pflegedienst-stern.de",
+  feedbackEmail: "beschwerde@pflegedienst-stern.de", // Feedback page; without one it uses `email`
+  phone: { label: "069 920 380 70", href: "tel:+496992038070" },
+  phone2: { label: "069 920 380 71", href: "tel:+496992038071" },
+  fax: "069 920 380 72",
+  mobile: { label: "0176 845 34310", href: "tel:+4917684534310" },
+  emergency: { label: "0176 845 34310", href: "tel:+4917684534310" },
   management: "Natalia Sadetskaya",
 };
 
@@ -45,7 +47,7 @@ const rodgauContact = {
   email: "info@medicare-rodgau.de",
   phone: { label: "06106 / 259 21 67", href: "tel:+4961062592167" },
   fax: "06106 / 259 21 66",
-  emergency: frankfurtContact.emergency, // the same number on medicare-rodgau.de
+  emergency: frankfurtContact.emergency, // TODO confirm: medicare-rodgau.de still shows the old number, 0176 723 376 26
   management: null,
 };
 
@@ -60,6 +62,8 @@ export const brands = {
     town: "Frankfurt am Main",
     shortName: "STERN", // browser tab: "Kontakt | STERN"
     nameInText: "STERN", // page text: "Updates von STERN" (content/*.js, {company})
+    careName: "Pflegedienst Stern", // page text where the client uses the longer name ({careName})
+    careNameThe: "Der Pflegedienst Stern", // the same at the start of a German sentence ({theCareName})
     companyName: "Ambulante Alten- und Krankenpflege Stern GmbH",
     companyNameEn: "Outpatient geriatric and nursing care Stern GmbH", // footer of the English pages, as in Figma
     siteUrl: siteUrl(process.env.NEXT_PUBLIC_SITE_URL),
@@ -87,6 +91,8 @@ export const brands = {
     town: "Offenbach am Main",
     shortName: "Offenbach", // browser tab; the town until the company has a short name
     nameInText: "Ambulante Kranken- und Altenpflege am Main GmbH", // page text ({company}); TODO a shorter name
+    careName: "Ambulante Kranken- und Altenpflege am Main GmbH",
+    careNameThe: "Die Ambulante Kranken- und Altenpflege am Main GmbH",
     companyName: "Ambulante Kranken- und Altenpflege am Main GmbH", // as written in the logo; TODO confirm
     siteUrl: siteUrl(process.env.NEXT_PUBLIC_SITE_URL_OFFENBACH),
     contact: offenbachContact,
@@ -116,6 +122,8 @@ export const brands = {
     town: "Rodgau",
     shortName: "Rodgau", // browser tab; the town until the company has a short name
     nameInText: "Ambulanter Pflegedienst Rodgau", // page text ({company}); TODO the real name
+    careName: "Ambulanter Pflegedienst Rodgau",
+    careNameThe: "Der Ambulante Pflegedienst Rodgau",
     companyName: "Ambulanter Pflegedienst Rodgau", // TODO: the company's real name (not in Figma)
     siteUrl: siteUrl(process.env.NEXT_PUBLIC_SITE_URL_RODGAU),
     contact: rodgauContact,
@@ -169,10 +177,14 @@ export function partnersOf(brand) {
 /* "Frankfurt am Main" -> "Frankfurt", as the page text names the towns */
 const townName = (brand) => brand.town.replace(/ am Main$/, "");
 
+/* Applications for all three companies go to one address (client, December 2026) */
+const CAREERS_EMAIL = "bewerbung@pflegedienst-stern.de";
+
 /**
  * Fills the company placeholders in page text (content/*.js) for one brand:
- * {company} -> "STERN" / the company's name, {town} -> its town, {partner1} and
- * {partner2} -> the other two towns. Takes a string, or an object or array of
+ * {company} -> "STERN" / the company's name, {careName} and {theCareName} -> the
+ * longer name, {careersEmail} -> where applications go, {town} -> its town, {fullTown} -> "Frankfurt am Main", {partner1}
+ * and {partner2} -> the other two towns. Takes a string, or an object or array of
  * them (a page's whole text), and returns a copy.
  */
 export function brandText(value, brand) {
@@ -181,7 +193,11 @@ export function brandText(value, brand) {
     const [p1, p2] = partnersOf(brand);
     return value
       .replaceAll("{company}", brand.nameInText)
+      .replaceAll("{careName}", brand.careName)
+      .replaceAll("{theCareName}", brand.careNameThe)
       .replaceAll("{town}", townName(brand))
+      .replaceAll("{fullTown}", brand.town)
+      .replaceAll("{careersEmail}", CAREERS_EMAIL)
       .replaceAll("{partner1}", townName(p1))
       .replaceAll("{partner2}", townName(p2));
   }

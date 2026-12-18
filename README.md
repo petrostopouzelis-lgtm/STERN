@@ -37,7 +37,7 @@ app/[site]/[lang]/            all pages; [lang] is "de" or "en"
   page.js              home page (+ page.module.css)
   design-system/       component overview for design review
   services/[slug]/     care service posts (/leistungen/<slug>), one per service card
-app/admin/             /admin: login, overview, lists, add / edit / hide / delete news posts and jobs, edit care posts
+app/admin/             /admin: login, overview, lists, add / edit / hide / delete news posts, jobs and internships, edit care posts
   (panel)/             pages behind the login (sidebar layout)
   _components/         admin UI (form, live preview, tables, launch check)
   _lib/                admin UI text (DE/EN dictionary), language cookie
@@ -54,7 +54,7 @@ lib/i18n.js            locales
 lib/a11y.js            accessibility settings (storage key + boot script)
 lib/seo.js             site address, page metadata (canonical, hreflang, previews)
 lib/structured-data.js schema.org data (business, articles, jobs, breadcrumbs)
-lib/store.js           news posts, jobs, care posts (JSON files in data/, cached, seeded from content/)
+lib/store.js           news posts, jobs, internships, care posts (JSON files in data/, cached, seeded from content/)
 lib/admin-auth.js      /admin login (signed cookie)
 lib/slug.js            post addresses from titles (shared by the admin form and the server)
 lib/rich-text.js       post text format (headings, lists, highlights) shared by the admin editor and the site
@@ -64,7 +64,7 @@ styles/base.css        reset, base typography, .container, utilities
 public/brand/          logos (Frankfurt, Offenbach, Rodgau)
 public/icons/          SVG icons exported from Figma
 public/images/         photos, one folder per page
-data/                  created at run time, not in git: news.json, jobs.json, care.json, uploads/
+data/                  created at run time, not in git: news.json, jobs.json, internships.json, care.json, uploads/
 ```
 
 ## Languages and URLs
@@ -118,20 +118,21 @@ a darker primary for high contrast mode, and the logo files.
   logo). News, jobs and care services are shared by all three sites, with one admin. The sitemap, `robots.txt` and
   admin previews use Frankfurt's address.
 
-## Admin (news, jobs, care services)
+## Admin (news, jobs, internships, care services)
 
 **<http://localhost:3000/admin>** (on the live site: `/admin`). An overview with the newest posts and jobs and a launch check, a list page each for news and jobs (search, and tabs for all / own / mockups), and a form for adding and editing. The care services can only be edited (see **Care services** below); the care rights pages can't be edited at all (see **Custom pages**).
 
 - **Language:** the admin itself is in German or English (switch at the bottom of the sidebar or on the login page; remembered in a cookie). Posts are always written in both languages.
 - **Launch check:** on the overview, the steps left before going live: delete the Figma mockups (one button deletes all of them, after a confirmation), add your own posts, give the care services their own text, change the login, set the site address (`NEXT_PUBLIC_SITE_URL`).
 - **Login:** username `123`, password `123` for now. **Change it before launch** with the environment variables `ADMIN_USERNAME` and `ADMIN_PASSWORD` (see `.env.example`); the admin shows a warning in the sidebar and the launch check while the default is in use. Optional `ADMIN_SESSION_SECRET` signs the login cookie (by default it is derived from the login, so changing the password logs everyone out). A login lasts 8 hours. `/admin` is `noindex` and blocked in `robots.txt`.
-- **Figma mockups:** the 6 news posts and 2 jobs from Figma are marked as mockups: amber rows with a "Mockup" label, counted at the top of the overview and in the launch check. Delete them (one by one or all at once) before the site goes live.
+- **Jobs and internships:** two lists in the admin, one list on the Careers page: jobs first, then internships, each card with a tag ("Job", "Ausbildung" / "Internship"; `components/Tag`, not in Figma). Both use the address `/karriere/<slug>`, so an address can be used once among both. The client's three jobs and two internships are in `content/job-listings.js` (English: our translation).
+- **Figma mockups:** the 6 news posts from Figma are marked as mockups: amber rows with a "Mockup" label, counted at the top of the overview and in the launch check. Delete them (one by one or all at once) before the site goes live.
 - **Adding:** image (JPG, PNG, WebP or AVIF, max 8 MB, landscape), date (older dates are fine, the lists are sorted by date), author, and per language title, summary (card and search engines) and text. The URL is made from the English title unless you type one. News: optional intro under the title (otherwise the summary), text with an empty line between paragraphs. Jobs: text that starts with the headings "Ihr Profil" / "Ihre Aufgaben" (points as bullets under them, drawn as on the Figma job post) and a contact person (name, phone, email; company and address come from the brand). German and English title and summary are required. The form checks the fields before sending, shows how many are missing per language, keeps everything you typed if something is wrong, and warns before leaving with unsaved changes. A live preview shows the post's card as it will look on the site and its Google result, in the language being edited. The contact box heading on job posts is "Ihre Ansprechpartnerin" (feminine, from Figma): change it in `content/careers.js` if the contact is a man.
 - **Publishing:** saving or deleting updates the lists, the "Other Posts" boxes, the post pages and the sitemap straight away, no new build needed. One known gap: a deleted post that was already there at build time (e.g. a mockup) can still open once more at its own address; the next visit shows the 404 page. Nothing links to it anymore.
-- **Storage:** `data/news.json`, `data/jobs.json`, `data/care.json` and `data/uploads/` (set `DATA_DIR` to keep them elsewhere). They are filled from `content/news.js`, `content/careers.js` and `content/care-posts.js` until the first change in the admin. This needs a host with a normal, lasting disk (a VPS or a Node server, e.g. with a mounted volume) and **one** server instance; the folder must survive deploys and should be backed up. Serverless hosting (e.g. Vercel) does not keep files, so there the store would have to move to a database and the images to file storage (only `lib/store.js` and `app/media` change).
+- **Storage:** `data/news.json`, `data/jobs.json`, `data/internships.json`, `data/care.json` and `data/uploads/` (set `DATA_DIR` to keep them elsewhere). They are filled from `content/news.js`, `content/job-listings.js` and `content/care-posts.js` until the first change in the admin. This needs a host with a normal, lasting disk (a VPS or a Node server, e.g. with a mounted volume) and **one** server instance; the folder must survive deploys and should be backed up. Serverless hosting (e.g. Vercel) does not keep files, so there the store would have to move to a database and the images to file storage (only `lib/store.js` and `app/media` change).
 - **Editing:** click a title (or the pencil) in a list. Same form as for adding, filled in; the address stays the same, so links keep working, and the image stays unless you choose a new one. Saving a Figma mockup makes it your own post (it is no longer marked or deleted with the mockups).
-- **Text formatting:** the post text (news, care services and jobs) has a small editor: select text and press **Heading** (a green subheading, the rights pages' topic title style), **Bullets** (a list with the site's round gradient bullet) or **Highlight** (green, semibold: pc/content/highlighted; also Ctrl/Cmd+B). Press again to undo. Pasted text loses its formatting. Stored as plain text in `data/*.json` (`## heading`, `- item`, `==highlight==`, blocks separated by a blank line; `lib/rich-text.js`) and drawn by `components/RichText`.
-- **Hiding:** the eye button in a list hides a news post or job from the website (lists, "Other Posts" boxes, sitemap; its page shows the 404 page) without deleting it. It stays in the admin, greyed out and marked "Hidden", and the same button shows it again. Hidden posts can still be edited.
+- **Text formatting:** the post text (news, care services, jobs and internships) has a small editor: select text and press **Heading** (a green subheading, the rights pages' topic title style), **Bullets** (a list with the site's round gradient bullet) or **Highlight** (green, semibold: pc/content/highlighted; also Ctrl/Cmd+B). Press again to undo. Pasted text loses its formatting. Stored as plain text in `data/*.json` (`## heading`, `- item`, `==highlight==`, blocks separated by a blank line; `lib/rich-text.js`) and drawn by `components/RichText`.
+- **Hiding:** the eye button in a list hides a news post, job or internship from the website (lists, "Other Posts" boxes, sitemap; its page shows the 404 page) without deleting it. It stays in the admin, greyed out and marked "Hidden", and the same button shows it again. Hidden posts can still be edited.
 - **Custom pages:** `/admin/pages` lists the two care rights pages (with their accordions). They are custom built and marked "Code only": their text lives in `content/rights.js` and is changed by the developers.
 - **Care services:** `/admin/care` lists the seven services of the Services page (Behandlungspflege, Grundpflege, Häusliche Betreuung, Hauswirtschaftshilfe, Verhinderungspflege, Wohnraumanpassung, Zusätzliche Leistungen). The set is fixed, in the Node and the PHP admin (`CARE_POSTS` in `content/care-posts.js`): no adding, no deleting, the address stays (`/leistungen/<slug>`, `/en/services/<slug>`). Each one opens a form with the current image (replace it, or keep it) and per language title, summary, intro and text. The summary is the card text on the Services page; the title is used on the card, the home page tile and in the "Other Posts" box. Until a service has been saved once it shows the card text and a placeholder photo and is marked "Placeholder" (amber) in the list and the launch check. A replaced uploaded image is deleted.
 - Uploads are served from `/media/<file>` (files added to `public/` after the build are not served by Next.js).
@@ -258,7 +259,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - Cards: the Figma background blur on the white cards has no visible effect and is left out; buttons are pushed to the bottom so they line up when the texts differ in length.
   - Figma has a background blur on the intro text box with only the page colour behind it; left out (no visible effect).
 - **News**
-  - **No posts:** with nothing published the list is replaced by an empty state (`components/EmptyState`, not in Figma): news icon, "Bald gibt es hier Neuigkeiten" / "News is on its way", a short text and a contact button. Text in `content/news.js` (`empty`).
+  - **No posts:** with nothing published the list is replaced by an empty state (`components/EmptyState`, not in Figma): news icon, "Bald gibt es hier Neuigkeiten" / "News is on its way", a short text and a contact button, and under it three cards leading on to the services, the forms and the careers page. To look at it while there are posts: `/design-system#news-empty`. Text in `content/news.js` (`empty`).
   - Posts are managed in `/admin` (stored in `data/news.json`, first filled from `content/news.js`), one slug per post for both languages (`/aktuelles/<slug>`, `/en/news/<slug>`), so the language switcher keeps the post. Posts are prerendered and rebuilt when something changes in the admin.
   - Only the first post has a full text in Figma. The other post pages show the summary under the title and no text yet; add `body` when the texts exist.
   - Author ("John Doe") and date (22 September 2025) are Figma placeholders. Dates are stored as `2025-09-22` and written per language ("September 22, 2025" / "22. September 2025"); Figma shows the English format on the German page too.
@@ -281,7 +282,8 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - Photos are decorative (empty `alt`). The hero photo from Figma is 1024px wide; it sits behind a blur, so the size doesn't show.
 - **Careers**
   - **No open jobs:** the openings list is replaced by an empty state (`components/EmptyState`, not in Figma): "Zurzeit keine offenen Stellen" / "No open positions right now" and a button to the application form below for an unsolicited application. Text in `content/careers.js` (`openings.empty`).
-  - Jobs are managed in `/admin` (stored in `data/jobs.json`, first filled from `content/careers.js`), one slug per job for both languages (`/karriere/<slug>`, `/en/careers/<slug>`), all prerendered. Only the nursing job has a full text in Figma; the accountant page shows the summary until `body` is added. Author and date are the same placeholders as on the news posts.
+  - Jobs and internships are managed in `/admin` (stored in `data/jobs.json` and `data/internships.json`, first filled from `content/job-listings.js`), one slug per job for both languages (`/karriere/<slug>`, `/en/careers/<slug>`), all prerendered. Their photos are photos the site already had.
+  - **Benefits and trainings** (client, December 2026, sent as images; not in Figma): what we offer employees and trainees (`careers/Benefits.js`) and the two trainings compared (`careers/TrainingTable.js`), between the openings and the form. Text in `content/careers.js`.
   - German page: Figma has "Karriere" as both the eyebrow and the title (English: "Careers" / "Grow with us"). Built as in Figma; a German title is needed.
   - The application form has no backend yet (same as the contact form): connect it in `components/ApplicationForm/ApplicationForm.js`. Figma has no success or error messages.
   - "Keep my application for future roles" starts switched off, although Figma shows it on: keeping applications for later needs the applicant's active consent (GDPR).
@@ -290,7 +292,6 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - "Meet our team" links to `/team` (no design yet, 404), like the About page. The red dashed border around the team photo is left out.
   - Job post "Apply Now" goes to the form on the Careers page (`#apply`). "Our Job Openings" lists all jobs; "Other Posts" starts closed, as in Figma.
   - Text fixes: English "(12 months, You can …)" written with a lower-case "you"; German job text "motivated" written "motivierte"; the empty last bullet under "Your tasks" is left out. "Your contact person" is plain text in Figma (not a heading like "Your profile"); kept.
-  - The contact person's email in the job text is a Gmail address (see the open issues below).
 - **Care rights posts** (`/rechte-pflegebeduerftige`, `/rechte-pflegepersonen`, `/en/care-receiver-rights`, `/en/care-taker-rights`)
   - Both posts share `components/RightsPost`; the text is in `content/rights.js` (generated once from the Figma text, edit it there). Author and date are the same placeholders as on the news posts. The header photos are the ones from the two Care pages (same files in Figma).
   - Tablet and mobile have the Figma "Navigate To" box under the header: closed at first, a grid of links to each topic when open (four columns on tablets, two on phones). Desktop has none, as in Figma.
@@ -301,6 +302,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - Taker post, "Job-protected leave": Figma repeats the "Accident insurance" note from "Social security" (English and German); the copy is left out.
   - Receiver post, "Day & Night Care": its paragraph in Figma is the same as the one under "Short-Term Care" (English and German). Kept as in Figma; **the real text is needed.**
   - The banner keeps the Figma size per frame (370 / 466 / 553px). Figma uses 20px banner text on the tablet frame; the shared banner uses 18px below 1200px, as on the other pages.
+- **Resources menu** (client, December 2026; not in Figma): the header's "Ressourcen" / "Resources" opens a list with the news, the page "Formulare und Downloads" (`/ressourcen`, `/en/resources`) and the forms, which stay on the insurers' own sites. Looks like the top bar's language dropdown; in the mobile menu it opens inside the panel (`components/Header/NavMenu.js`). Forms and texts: `content/resources.js`.
 - **Header menu** keeps the Figma hover (bold, slightly larger) without shifting neighbouring items. At large text sizes the menu wraps to two lines instead of overflowing.
 - **404 page** (`app/[site]/[lang]/not-found.js`, `NotFoundContent.js`): **not in Figma**, built from the site's own parts: the monogram divider, a large "404" in DM Serif in the brand green, the title and text styles, four of the home page's service tiles (Home, Services, News, Contact) and the emergency number. German and English, "Seite nicht gefunden | STERN" / "Page not found | STERN" in the tab (the company's short name on the other sites). It shows for a missing or hidden post and for any address that matches no page (`app/[site]/[lang]/[...missing]/page.js`, so these get the site's header and footer instead of the framework's plain page). Please review.
   - Next.js limitation: because the root layout sits under `[lang]`, Next sends 404s as an empty shell and the browser draws the page (it needs JavaScript; search engines get "noindex" either way). Unknown addresses answer with status 404; a missing post answers with 200 (the page around it is already streaming). Server-rendered 404s would need a root layout outside `[lang]`.
@@ -318,7 +320,7 @@ Accessibility (WCAG 2.2 AA / BFSG):
 - Justified body text (used in several Figma sections and the horizontal post card) creates uneven gaps, especially on phones and in German; left-aligned is recommended. Built as designed (justified).
 
 Placeholder content still in Figma:
-- Contact email `info@medicare-frankfurt.de` and a Gmail address on the contact page: please confirm the real address.
+- Forms (`content/resources.js`): the client named an application for home adaptation without a link; the Barmer's is used, please confirm. The file name of the AOK's assignment form starts with "rh", which may stand for the AOK Rheinland/Hamburg: please check it is the right one for clients in Hesse.
 - Home (English): the divider between the two partner logos uses the Rodgau logo where the German page has the STERN logo. The STERN logo is used in both.
 - Home (German): "Zusätzliche Leistungenv" typo (fixed in the build).
 - Mission: the list title "We offer you support for a self-determined life in old age" is English on the German page in Figma; the site shows our translation "Wir bieten Ihnen Unterstützung für ein selbstbestimmtes Leben im Alter" (please confirm). The list names the "Medicare Group"; please confirm.

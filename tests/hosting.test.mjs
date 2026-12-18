@@ -121,7 +121,7 @@ test("before the setup the site works and the API says so without details", asyn
 });
 
 test("setup needs the key and works once", async () => {
-  const fields = { username: USER, password: PASSWORD, again: PASSWORD, samples: "1" };
+  const fields = { username: USER, password: PASSWORD, again: PASSWORD, openings: "1", samples: "1" };
   keep("install.html", (await admin.get("/admin/install.php")).text);
   assert.equal((await admin.post("/admin/install.php", { ...fields, setup_key: "wrong" })).status, 422);
   assert.equal((await admin.post("/admin/install.php", { ...fields, setup_key: SETUP_KEY, password: "kurz", again: "kurz" })).status, 422);
@@ -129,8 +129,10 @@ test("setup needs the key and works once", async () => {
   assert.equal(done.status, 303, done.text);
   assert.equal((await admin.get("/admin/install.php")).location, "/admin/login.php");
 
-  const { news, jobs, care } = await api();
-  assert.ok(news.length > 0 && jobs.length > 0);
+  const { news, jobs, internships, care } = await api();
+  assert.ok(news.length > 0);
+  assert.deepEqual(jobs.map((one) => one.slug), ["pflegefachkraft", "pflegefachassistenz", "pflegehilfskraft"]);
+  assert.deepEqual(internships.map((one) => one.slug), ["ausbildung-pflegefachfrau-pflegefachmann", "ausbildung-pflegefachassistenz"]);
   assert.equal(care.length, 7);
   assert.equal(care[0].slug, "treatment-care");
   assert.match(jobs[0].contact.mobile.href, /^tel:\+49/);
@@ -221,7 +223,9 @@ test("a browser draws lists and posts from the database", { skip: !CHROME }, asy
   const page = await draw("/aktuelles/own-post");
   assert.match(page, /<h1[^>]*>Größe &amp; "Ä" &lt;\/script&gt;&lt;b&gt;<\/h1>/);
   assert.match(page, /<title>Größe &amp; "Ä"|<title>Größe &amp; &quot;Ä/);
-  assert.match(await draw("/en/careers"), /Nursing Assistant/);
+  const careers = await draw("/en/careers");
+  for (const text of ["Nursing Assistant", ">Job</span>", ">Internship</span>"]) assert.ok(careers.includes(text), text);
+  assert.match(await draw("/karriere/ausbildung-pflegefachassistenz"), /<h1[^>]*>Ausbildung/);
   assert.match(await draw("/sitemap"), /href="\/aktuelles\/own-post"/);
 });
 
@@ -282,6 +286,22 @@ test("jobs", async () => {
   const created = (await api()).jobs.find((one) => one.slug === "pflegekraft");
   assert.deepEqual(created.contact, { name: { de: "Frau A", en: "Frau A" }, mobile: { label: "0176 / 12 34", href: "tel:+491761234" }, email: "a@example.com" });
   assert.equal((await visitor.get("/karriere/pflegekraft")).status, 200);
+});
+
+test("internships: their own list, the jobs' addresses", async () => {
+  const list = "/admin/?type=internships";
+  const form = "/admin/edit.php?type=internships";
+  keep("list-internships.html", (await admin.get(list)).text);
+  keep("edit-internship.html", (await admin.get(form)).text);
+  assert.match((await admin.post(form, entry({ slug: "pflegefachkraft" }))).text, /id="slug-error"/, "a job has this address");
+  assert.match((await admin.post("/admin/edit.php?type=jobs", entry({ slug: "ausbildung-pflegefachassistenz" }))).text, /id="slug-error"/, "an internship has this address");
+  assert.equal((await admin.post(form, entry({ slug: "praktikum", contact_email: "a@example.com" }))).status, 303);
+  const { jobs, internships } = await api();
+  assert.ok(internships.some((one) => one.slug === "praktikum") && !jobs.some((one) => one.slug === "praktikum"));
+  for (const address of ["/karriere/praktikum", "/en/careers/praktikum", "/karriere/ausbildung-pflegefachassistenz"]) assert.equal((await visitor.get(address)).status, 200, address);
+  assert.match((await visitor.get("/sitemap.xml")).text, /\/karriere\/praktikum<\/loc>/);
+  await admin.post(list, { action: "delete", slug: "praktikum" });
+  assert.equal((await visitor.get("/karriere/praktikum")).status, 404);
 });
 
 test("care services are a fixed set: edited, never added, hidden or deleted", async () => {

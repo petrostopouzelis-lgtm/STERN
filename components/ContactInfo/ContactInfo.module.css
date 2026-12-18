@@ -6,6 +6,12 @@
   line-height: var(--line-height-content);
 }
 
+/* a long email address breaks on the smallest phones instead of widening the page */
+.text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .brand {
   color: var(--color-primary-text);
 }

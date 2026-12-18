@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { requireAdmin } from "@/lib/admin-auth";
 import { href } from "@/lib/routes";
 import { getCareEntries } from "@/content/care-posts";
 import { fill } from "../../_lib/dictionary";
@@ -18,6 +19,7 @@ export async function generateMetadata() {
    Services page. Fixed set: each row can be edited and viewed, none added or
    deleted. "Placeholder" until a post has been saved here once. */
 export default async function CareListPage({ searchParams }) {
+  await requireAdmin(); // here too: the layout's redirect doesn't keep the page's data from being sent
   const [{ t }, params, entries] = await Promise.all([getAdminText(), searchParams, getCareEntries()]);
   const tl = t.list;
   const tc = t.care;

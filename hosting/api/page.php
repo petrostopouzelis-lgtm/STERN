@@ -25,7 +25,7 @@ if (!in_array($type, TYPES, true)) {
 }
 
 try {
-    $row = find_item($type, $slug);
+    $row = find_at_address($type, $slug);
     if (!$row || $row['hidden']) {
         not_found($lang);
     }
@@ -65,7 +65,8 @@ function post_page(array $row, string $lang): string
         '__BODY_HTML__' => rich_text_html($body ?: $excerpt),
     ];
 
-    $html = (string) file_get_contents(__DIR__ . "/templates/{$row['type']}-$lang.html");
+    $template = in_array($row['type'], OPENINGS, true) ? 'jobs' : $row['type'];
+    $html = (string) file_get_contents(__DIR__ . "/templates/$template-$lang.html");
     $parts = preg_split('~(<script\b[^>]*>.*?</script>)~s', $html, -1, PREG_SPLIT_DELIM_CAPTURE);
     foreach ($parts as &$part) {
         if (!str_starts_with($part, '<script')) {

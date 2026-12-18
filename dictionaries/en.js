@@ -9,6 +9,7 @@ const en = {
   nav: {
     about: "About Us",
     services: "Our Services",
+    resources: "Resources",
     news: "News",
     contact: "Contact Us",
     careers: "Careers",

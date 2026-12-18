@@ -7,10 +7,11 @@ import styles from "./CareRightsCard.module.css";
  * (Figma Services page, "News" / "Services" cards in the Consultation box).
  *
  * tone  "pale" (pink) | "blue" (navy)
+ * text  optional line between title and button
  *
  *   <CareRightsCard tone="pale" icon="additional-services" title="…" buttonLabel="…" href="…" />
  */
-export default function CareRightsCard({ icon, title, buttonLabel, href, tone = "pale", headingLevel = 3 }) {
+export default function CareRightsCard({ icon, title, text, buttonLabel, href, tone = "pale", headingLevel = 3 }) {
   const Heading = `h${headingLevel}`;
   return (
     <div className={`${styles.card} ${styles[tone]}`}>
@@ -20,6 +21,7 @@ export default function CareRightsCard({ icon, title, buttonLabel, href, tone = 
         </span>
         <Heading className={styles.title}>{title}</Heading>
       </div>
+      {text && <p className={styles.text}>{text}</p>}
       <Button href={href} variant="light" fullWidth className={styles.button}>
         {buttonLabel}
       </Button>

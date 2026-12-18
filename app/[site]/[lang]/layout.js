@@ -7,6 +7,7 @@ import { locales, hasLocale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import { isStaticExport } from "@/lib/static-export";
 import { a11yBootScript } from "@/lib/a11y";
+import { getResourcesContent } from "@/content/resources";
 import { getDictionary } from "@/dictionaries";
 import { getHomeContent } from "@/content/home";
 import { siteUrlFor, describe } from "@/lib/seo";
@@ -70,10 +71,18 @@ export default async function RootLayout({ children, params }) {
   const dict = getDictionary(lang);
   const brand = await getBrand();
 
+  const resources = getResourcesContent(lang);
   const navItems = [
     { label: dict.nav.about, href: href("about", lang) },
     { label: dict.nav.services, href: href("services", lang) },
-    { label: dict.nav.news, href: href("news", lang) },
+    {
+      label: dict.nav.resources,
+      children: [
+        { label: dict.nav.news, href: href("news", lang) },
+        { label: resources.metaTitle, href: href("resources", lang) },
+        ...resources.forms.map((form) => ({ label: form.menu, note: `${form.issuer}, ${form.pdf ? "PDF" : resources.website}`, href: form.href, external: resources.newTab })),
+      ],
+    },
     { label: dict.nav.contact, href: href("contact", lang) },
     { label: dict.nav.careers, href: href("careers", lang) },
   ];

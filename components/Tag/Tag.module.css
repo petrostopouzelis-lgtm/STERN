@@ -1,0 +1,18 @@
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: var(--type-content-small-size);
+  font-weight: 700;
+  line-height: var(--line-height-content);
+  color: var(--color-white);
+}
+
+/* the text shade of the brand colour: white on it is readable for all three companies */
+.brand {
+  background: var(--color-primary-text);
+}
+
+.blue {
+  background: var(--color-accent-blue);
+}

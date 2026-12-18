@@ -2,14 +2,12 @@
  * Careers page and job posts, German and English, copied from the Figma pages
  * "pc pages german" / "pc pages" (STERN Careers, STERN career post).
  *
- * Jobs are listed in `jobs` (one slug for both languages:
- * /karriere/<slug>, /en/careers/<slug>). Only the nursing job has a full text
- * in Figma; the other job page shows its summary until `body` is added.
- * Author and date are Figma placeholders (see README).
+ * The jobs and internships themselves: content/job-listings.js (start content)
+ * and /admin. {careersEmail} is filled in by brandText() (config/brands.js).
  */
 
 import { getCollection } from "@/lib/store";
-import { localizeJobs } from "@/lib/localize";
+import { localizeOpenings } from "@/lib/localize";
 
 const pages = {
   de: {
@@ -23,7 +21,7 @@ const pages = {
     },
     openings: {
       title: "Unsere aktuellen Stellenangebote",
-      text: "Hier finden Sie unsere offenen Stellen in den Bereichen Pflege, Betreuung und Verwaltung. Jedes Stellenangebot enthält klare Anforderungen und bietet einen unkomplizierten Bewerbungsprozess.",
+      text: "Hier finden Sie unsere offenen Stellen und Ausbildungsplätze in der Pflege. Jedes Angebot enthält klare Anforderungen und bietet einen unkomplizierten Bewerbungsprozess.",
       // shown while no job is published (not in Figma)
       empty: {
         title: "Zurzeit keine offenen Stellen",
@@ -31,14 +29,56 @@ const pages = {
         button: "Initiativ bewerben",
       },
     },
+    // benefits and trainings compared (client, December 2026; not in Figma)
+    benefits: {
+      title: "Das bieten wir unseren Mitarbeitenden",
+      items: [
+        { title: "Fitnesskurse", text: "Gesundheitsförderung durch Kooperationspartner" },
+        { title: "Deutschkurse", text: "Sprachliche und berufliche Förderung" },
+        { title: "Interne Schulungen", text: "Wissen erweitern und Kompetenzen stärken" },
+        { title: "Fachliche Einblicke", text: "Neue Pflegebereiche kennenlernen" },
+        { title: "Mitarbeiter-Goodies", text: "Regelmäßige Zeichen der Wertschätzung" },
+        { title: "Sommerfeste", text: "Gemeinsam den Sommer genießen" },
+        { title: "Winterfeiern", text: "Gemeinsam das Jahr feiern" },
+        { title: "Karriereperspektiven", text: "Persönlich und beruflich wachsen" },
+        { title: "Teamkultur", text: "Menschlichkeit, Vielfalt und Respekt" },
+      ],
+    },
+    training: {
+      title: "Ausbildung in der Pflege",
+      text: "Zwei Wege in den Pflegeberuf im Vergleich.",
+      columns: ["Pflegefachfrau / Pflegefachmann", "Pflegefach\u00adassistentin / Pflegefach\u00adassistent"],
+      rows: [
+        { label: "Ausbildungsdauer", values: ["3 Jahre", "18 Monate"] },
+        { label: "Art der Ausbildung", values: ["Generalistische Pflege\u00adausbildung", "Generalistische Assistenz\u00adausbildung ab 2027"] },
+        { label: "Theoretischer und praktischer Unterricht", values: ["2.100 Stunden", "1.050 Stunden"] },
+        { label: "Praktische Ausbildung", values: ["2.500 Stunden", "1.280 Stunden"] },
+        { label: "Gesamtausbildungsumfang", values: ["4.600 Stunden", "2.330 Stunden"] },
+        { label: "Nach der Ausbildung", values: ["Eigen\u00adverantwortliche Gestaltung und Steuerung von Pflege\u00adprozessen nach erfolgreichem Abschluss.", "Qualifizierte Durchführung pflegerischer Maßnahmen unter Beachtung der Pflegeprozess\u00adverantwortung der Pflegefachkraft."] },
+      ],
+      benefitsTitle: "Das bieten wir unseren Auszubildenden",
+      benefits: [
+        { title: "Praxisanleitung", text: "Persönliche Ausbildungsbegleitung" },
+        { title: "Deutschkurse", text: "Sprachliche und berufliche Förderung" },
+        { title: "Interne Schulungen", text: "Zusätzliches Fachwissen für die Praxis" },
+        { title: "Vielfältige Einblicke", text: "Unterschiedliche Pflegebereiche entdecken" },
+        { title: "Fitnesskurse", text: "Gesundheitsförderung über Kooperationspartner" },
+        { title: "Azubi-Goodies", text: "Regelmäßige kleine Aufmerksamkeiten" },
+        { title: "Sommerfeste", text: "Gemeinsame Erlebnisse" },
+        { title: "Winterfeiern", text: "Gemeinsam das Jahr feiern" },
+        { title: "Zukunftsperspektiven", text: "Persönlich und beruflich wachsen" },
+      ],
+    },
     button: "Mehr erfahren",
     by: "Von",
+    // the tag on each card and post (not in Figma)
+    kinds: { job: "Job", internship: "Ausbildung" },
     apply: {
       title: "Jetzt bewerben",
       howTitle: "So bewerben Sie sich",
       howText: [
         "Die Bewerbung ist ganz unkompliziert: Wählen Sie eine Stelle aus, laden Sie Ihren Lebenslauf und Ihr Anschreiben hoch, und wir melden uns bei Ihnen. Wir begrüßen Bewerbungen von Menschen aller Hintergründe; die Einstellung erfolgt auf Basis von Qualifikation und Bedarf.",
-        "Senden Sie uns Ihre Bewerbung über das Formular oder per E-Mail an info@medicare-frankfurt.de",
+        "Senden Sie uns Ihre Bewerbung über das Formular oder per E-Mail an {careersEmail}",
       ],
       form: {
         firstName: "Vorname",
@@ -64,7 +104,7 @@ const pages = {
       eyebrow: "Unsere aktuellen Stellenangebote",
       jobsTitle: "Unsere Stellenangebote",
       apply: "Jetzt bewerben",
-      contactTitle: "Ihre Ansprechpartnerin",
+      contactTitle: "Ihr Ansprechpartner",
       mobile: "Mobil:",
       email: "E-Mail:",
     },
@@ -79,21 +119,62 @@ const pages = {
     },
     openings: {
       title: "Our Current Job Openings",
-      text: "Here’s where you can explore roles across care, support, and administration. Each position includes clear requirements and a simple application process.",
+      text: "Here’s where you can explore our jobs and internships in care. Each position includes clear requirements and a simple application process.",
       empty: {
         title: "No open positions right now",
         text: "We aren’t advertising any roles at the moment, but we’d still love to hear from you: send us an unsolicited application using the form below.",
         button: "Apply Anyway",
       },
     },
+    // benefits and trainings compared (client, December 2026; not in Figma)
+    benefits: {
+      title: "What We Offer Our Employees",
+      items: [
+        { title: "Fitness courses", text: "Health promotion through partner companies" },
+        { title: "German courses", text: "Support with language and career" },
+        { title: "In-house training", text: "Broaden your knowledge and strengthen your skills" },
+        { title: "Professional insights", text: "Get to know new areas of care" },
+        { title: "Employee goodies", text: "Regular tokens of appreciation" },
+        { title: "Summer parties", text: "Enjoying the summer together" },
+        { title: "Winter celebrations", text: "Celebrating the year together" },
+        { title: "Career prospects", text: "Grow personally and professionally" },
+        { title: "Team culture", text: "Humanity, diversity and respect" },
+      ],
+    },
+    training: {
+      title: "Training in Nursing Care",
+      text: "Two ways into the nursing profession, side by side.",
+      columns: ["Registered Nurse (Pflegefachfrau / Pflegefachmann)", "Nursing Assistant (Pflegefach\u00adassistentin / Pflegefach\u00adassistent)"],
+      rows: [
+        { label: "Length of training", values: ["3 years", "18 months"] },
+        { label: "Type of training", values: ["Generalist nursing training", "Generalist assistant training from 2027"] },
+        { label: "Theoretical and practical lessons", values: ["2,100 hours", "1,050 hours"] },
+        { label: "Practical training", values: ["2,500 hours", "1,280 hours"] },
+        { label: "Total training", values: ["4,600 hours", "2,330 hours"] },
+        { label: "After the training", values: ["Planning and managing care processes on your own responsibility after successfully qualifying.", "Skilled delivery of nursing care, with responsibility for the care process resting with the registered nurse."] },
+      ],
+      benefitsTitle: "What We Offer Our Trainees",
+      benefits: [
+        { title: "Practical guidance", text: "Personal support throughout your training" },
+        { title: "German courses", text: "Support with language and career" },
+        { title: "In-house training", text: "Extra expertise for everyday practice" },
+        { title: "Varied insights", text: "Discover different areas of care" },
+        { title: "Fitness courses", text: "Health promotion through partner companies" },
+        { title: "Trainee goodies", text: "Small treats on a regular basis" },
+        { title: "Summer parties", text: "Shared experiences" },
+        { title: "Winter celebrations", text: "Celebrating the year together" },
+        { title: "Future prospects", text: "Grow personally and professionally" },
+      ],
+    },
     button: "Learn More",
     by: "By",
+    kinds: { job: "Job", internship: "Internship" },
     apply: {
       title: "Apply Now",
       howTitle: "How to apply",
       howText: [
         "Applying is straightforward: pick a role, upload your CV and cover letter, and we’ll get in touch. We welcome applicants of all backgrounds; hiring is based on qualifications and need.",
-        "Submit via our application form or email info@medicare-frankfurt.de",
+        "Submit via our application form or email {careersEmail}",
       ],
       form: {
         firstName: "Your Name",
@@ -126,127 +207,21 @@ const pages = {
     },
   },
 };
-
-/* Newest first. `body` is optional (see the note at the top). */
-/*
- * Seed jobs: the Figma mockups. On first start they are copied into the store
- * (data/jobs.json) and from then on edited in /admin. mock: true marks them in
- * /admin so they are deleted before launch.
- */
-export const seedJobs = [
-  {
-    slug: "registered-nurse",
-    mock: true,
-    image: "/images/careers/job-nurse.jpg",
-    author: "John Doe",
-    date: "2025-09-22",
-    contact: {
-      name: { de: "Frau Renata Gavrylenko", en: "Ms. Renata Gavrylenko" },
-      company: { de: "Ambulante Alten- und Krankenpflege Stern GmbH", en: "Outpatient nursing and geriatric care Stern GmbH" },
-      street: { de: "Große Eschenheimer Straße 9", en: "Grosse Eschenheimer Straße 9" },
-      city: "60313 Frankfurt am Main",
-      mobile: { label: "0176 / 311 93750", href: "tel:+4917631193750" },
-      email: "gavrylenko.renata@gmail.com",
-    },
-    de: {
-      title: "Pflegefachkraft / Pflegeassistent (m/w/d)",
-      excerpt:
-        "Suchen Sie eine neue Herausforderung in der Pflege? Wir suchen qualifizierte Pflegefachkräfte und Pflegeassistenten zur Verstärkung unseres Teams in der ambulanten Pflege.",
-      body: {
-        intro: [
-          "Sie suchen eine neue Herausforderung als Pflegeassistent oder Pflegefachkraft, insbesondere im Bereich der ambulanten Pflege.",
-          // Figma: "motivated"; written "motivierte"
-          "Sie haben bereits erste Erfahrungen in der ambulanten oder stationären Pflege gesammelt und eine Ausbildung zur Pflegefachkraft abgeschlossen. Wir suchen motivierte und engagierte Fachkräfte zur Verstärkung unseres Teams an unserem Standort in Frankfurt am Main. Es erwartet Sie ein zukunftssicherer und familienfreundlicher Arbeitsplatz.",
-        ],
-        sections: [
-          {
-            title: "Ihr Profil",
-            items: [
-              "Abgeschlossene Ausbildung als Pflegefachfrau/-mann, Gesundheits- und Krankenpfleger/in, Altenpfleger/in oder Interesse an einer Karriere im sozialen Bereich",
-              "Erste Berufserfahrung in einer ambulanten/stationären Pflegeeinrichtung oder in einem Krankenhaus",
-              "Teamfähigkeit, Zuverlässigkeit und Freundlichkeit sowie die Bereitschaft zur Übernahme von Verantwortung",
-              "Freude und Bereitschaft an der Arbeit mit Menschen jeden Alters in einem multikulturellen Arbeitsumfeld",
-            ],
-          },
-          {
-            title: "Ihre Aufgaben",
-            items: [
-              "Grundpflege, Betreuungsleistungen und hauswirtschaftliche Versorgung",
-              "Unterstützung bei der medizinischen Behandlungspflege für unsere Kunden",
-              "Eigenständige Erstellung, Führung und Organisation der Pflegedokumentation",
-              "Unterstützung im Bereich des Qualitäts- und Sicherheitsmanagements",
-              "Übernahme von Verantwortung als Medizinprodukte-/Arbeitssicherheitsbeauftragte(r), Ersthelfer/in oder Hygienebeauftragte(r) sowie Datenschutzbeauftragte(r)",
-            ],
-          },
-        ],
-      },
-    },
-    en: {
-      title: "Registered Nurse / Nursing Assistant (m/f/d)",
-      excerpt:
-        "Are you looking for a new challenge in nursing? We are seeking qualified nurses and nursing assistants to strengthen our team in the field of outpatient care.",
-      body: {
-        intro: [
-          "You are looking for a new challenge as a nursing assistant or nurse, particularly in the field of outpatient care.",
-          "You have already gained some experience in outpatient or inpatient care and have completed training as a nurse. We are looking for motivated and dedicated professionals to join our team at our location in Frankfurt am Main. You can expect a future-proof and family-friendly workplace.",
-        ],
-        sections: [
-          {
-            title: "Your profile",
-            items: [
-              "Completed training as a nursing professional, nurse, geriatric nurse or interest in a career in social work",
-              "First professional experience in an outpatient/inpatient care facility or in a hospital",
-              "Teamwork, reliability and friendliness as well as a desire for responsibility",
-              "Enjoyment and willingness to work with people of all ages in a multicultural work environment",
-            ],
-          },
-          {
-            title: "Your tasks",
-            items: [
-              "Basic care, support services and household services",
-              "Assistance with medical care for clients",
-              "Independent creation, maintenance and organization of nursing documentation",
-              "Support in the area of quality/safety management",
-              "Assuming responsibility as a medical device/occupational safety officer, first aid or hygiene officer, and data protection officer",
-            ],
-          },
-        ],
-      },
-    },
-  },
-  {
-    slug: "payroll-accountant",
-    mock: true,
-    image: "/images/careers/job-accountant.jpg",
-    author: "John Doe",
-    date: "2025-09-22",
-    de: {
-      title: "Finanz- und Lohnbuchhalter im Gesundheitswesen (m/w/d)",
-      excerpt:
-        "Haben Sie Erfahrung in der Finanz- und Lohnbuchhaltung? Kommen Sie zu uns und bringen Sie Ihre Fähigkeiten im Gesundheitswesen ein, mit Schwerpunkt auf ambulanten Pflegediensten.",
-    },
-    en: {
-      title: "Financial & Payroll Accountant Healthcare Sector (m/f/d)",
-      excerpt:
-        "Do you have experience in finance and payroll accounting? Join us and apply your skills in the healthcare sector, with a focus on outpatient care services.",
-    },
-  },
-];
-
 export function getCareersContent(lang) {
   return pages[lang] || pages.de;
 }
 
-/** Jobs in one language: { slug, image, author, date, title, excerpt, body (rich text, lib/rich-text.js), contact? } */
+/** Jobs, then internships, in one language: { kind, slug, image, author, date, title, excerpt, body (rich text, lib/rich-text.js), contact? } */
 export async function getJobs(lang) {
-  return localizeJobs(await getCollection("jobs"), lang);
+  const [jobs, internships] = await Promise.all([getCollection("jobs"), getCollection("internships")]);
+  return localizeOpenings({ jobs, internships }, lang);
 }
 
 export async function getJob(slug, lang) {
   return (await getJobs(lang)).find((job) => job.slug === slug) || null;
 }
 
-/** Slugs of all visible jobs (for generateStaticParams and the sitemap). */
+/** Slugs of all visible jobs and internships (for generateStaticParams and the sitemap). */
 export async function getJobSlugs() {
   return (await getJobs("de")).map((job) => ({ slug: job.slug, date: job.date }));
 }

@@ -1,5 +1,5 @@
 <?php
-/** /sitemap.xml: the build's pages plus the visible posts, jobs and care services from the database. */
+/** /sitemap.xml: the build's pages plus the visible posts, jobs, internships and care services from the database. */
 declare(strict_types=1);
 
 require __DIR__ . '/lib/items.php';

@@ -103,7 +103,28 @@
 }
 
 .consultationText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
   text-align: center;
+}
+
+/* the three kinds of counselling (not in Figma): side by side, stacked below 1200px */
+.topics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* titles share a row, so the three texts start on one line */
+.topic {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  gap: var(--space-s);
 }
 
 .rights {
@@ -121,8 +142,18 @@
 /* ---------- Tablet (Figma 834 frame) ---------- */
 
 @media (max-width: 1199px) {
-  .rightsCards {
+  .rightsCards,
+  .topics {
     grid-template-columns: 1fr;
+  }
+
+  .topics {
+    gap: var(--space-m);
+  }
+
+  .topic {
+    display: flex;
+    flex-direction: column;
   }
 
   .consultationLogo {

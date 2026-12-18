@@ -12,22 +12,40 @@
 /* The same for all three, as the sites share a host */
 const shared = {
   reviewed: false,
-  updated: "2026-12-15", // date shown as "Stand" / "Last updated"
+  updated: "2026-12-18", // date shown as "Stand" / "Last updated"
   // Taken from the host's own website; check that this is the contract partner
   host: { name: "united-domains GmbH", address: "Gautinger Straße 10, 82319 Starnberg" },
   logDays: null, // how long the host keeps its server logs, in days
   // Managing director(s), as in the commercial register. The same people sign for the news section (editor).
   representative: null,
+  taxNumber: null, // only shown when it is set
   owner: null, // only for a company that is not a GmbH
   register: null, // { court: "Amtsgericht …", number: "HRB …" }
   vatId: null, // "DE…"; set to false if there is none (the section disappears)
-  editor: null, // a person's full name (§ 18 (2) MStV)
+  businessId: null, // Wirtschafts-Identifikationsnummer, "DE…": only shown when it is set
+  editor: null, // a person's full name (§ 18 (2) MStV); set to false to leave the section out
   dataProtectionOfficer: null, // contact details; set to false if none has to be named
-  supervisor: null, // the local office for "Versorgung und Soziales", with address
+  supervisor: null, // the local office: { name, address, phones: [label], email }
+};
+
+/* From the client's list of 18 December 2026 */
+const frankfurtFacts = {
+  representative: "Nina Gavrilenko, Renata Gavrylenko, Ievgenii Grebeniuk, Selim Arslan",
+  register: { court: "Frankfurt am Main", number: "HRB 119938" },
+  taxNumber: "014 228 33085",
+  vatId: false,
+  businessId: "DE476152714",
+  editor: false, // the client crossed the section out; to be confirmed by the lawyer (docs/legal-review.md)
+  supervisor: {
+    name: "Hessisches Amt für Versorgung und Soziales Frankfurt am Main, Betreuungs- und Pflegeaufsicht (HGBP)",
+    address: "Walter-Möller-Platz 1, 60439 Frankfurt am Main",
+    phones: ["069 1567-1", "0611 327 644 879"],
+    email: "hgbp@havs-fra.hessen.de",
+  },
 };
 
 export const legal = {
-  frankfurt: { ...shared, legalName: "Ambulante Alten- und Krankenpflege Stern GmbH" },
+  frankfurt: { ...shared, ...frankfurtFacts, legalName: "Ambulante Alten- und Krankenpflege Stern GmbH" },
   offenbach: { ...shared, legalName: "Ambulante Kranken- und Altenpflege am Main GmbH" },
   // legalName: the exact name and legal form are not known; owner: from the legal notice of the current site
   rodgau: { ...shared, legalName: null, owner: "Renata Gavrylenko" },
@@ -42,7 +60,11 @@ export const authorities = {
     email: "poststelle@datenschutz.hessen.de",
     url: "https://datenschutz.hessen.de",
   },
-  care: { name: "Hessisches Landesamt für Gesundheit und Pflege (HLfGP)", url: "https://hlfgp.hessen.de" },
+  care: {
+    name: "Hessisches Landesamt für Gesundheit und Pflege (HLfGP)",
+    address: "Heinrich-Hertz-Straße 5, 64295 Darmstadt",
+    url: "https://hlfgp.hessen.de",
+  },
   accessibility: {
     name: "Marktüberwachungsstelle der Länder für die Barrierefreiheit von Produkten und Dienstleistungen (MLBF)",
     address: "Carl-Miller-Straße 6, 39112 Magdeburg",

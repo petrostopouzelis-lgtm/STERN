@@ -1,9 +1,9 @@
 <?php
 /**
- * GET /api/content.php: the visible news posts, jobs and care services, in both
+ * GET /api/content.php: the visible news posts, jobs, internships and care services, in both
  * languages, for the website (lib/live-content.js).
  *
- *   { "news": [...], "jobs": [...], "care": [...] }
+ *   { "news": [...], "jobs": [...], "internships": [...], "care": [...] }
  */
 declare(strict_types=1);
 

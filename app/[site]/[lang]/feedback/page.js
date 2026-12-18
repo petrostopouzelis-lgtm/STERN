@@ -19,6 +19,7 @@ export default async function FeedbackPage({ params }) {
   const { lang } = await params;
   const t = getFeedbackContent(lang);
   const c = (await getBrand()).contact;
+  const email = c.feedbackEmail || c.email;
 
   return (
     <div className={`container ${styles.page}`}>
@@ -28,7 +29,7 @@ export default async function FeedbackPage({ params }) {
         <h2 id="feedback-form" className="title-secondary">
           {t.form.title}
         </h2>
-        <FeedbackForm t={t.form} email={c.email} privacyHref={href("privacy", lang)} />
+        <FeedbackForm t={t.form} email={email} privacyHref={href("privacy", lang)} />
       </section>
 
       <section className={styles.section} aria-labelledby="feedback-other">
@@ -40,8 +41,13 @@ export default async function FeedbackPage({ params }) {
           <ContactInfo type="phone" label={t.other.phone} href={c.phone.href}>
             {c.phone.label}
           </ContactInfo>
-          <ContactInfo type="email" label={t.other.email} href={`mailto:${c.email}`}>
-            {c.email}
+          {c.phone2 && (
+            <ContactInfo type="phone" label={t.other.phone} href={c.phone2.href}>
+              {c.phone2.label}
+            </ContactInfo>
+          )}
+          <ContactInfo type="email" label={t.other.email} href={`mailto:${email}`}>
+            {email}
           </ContactInfo>
           <ContactInfo type="location">
             {c.street}, {c.city}

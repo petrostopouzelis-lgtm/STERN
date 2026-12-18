@@ -13,18 +13,19 @@ have them checked by a lawyer or the data protection officer.
 | | Frankfurt | Offenbach | Rodgau |
 | --- | --- | --- | --- |
 | Exact company name | Confirm: this site says "Ambulante **Alten- und Krankenpflege** Stern GmbH", medicare-group.de says "Ambulante **Kranken- und Altenpflege** Stern GmbH" | Confirm: Ambulante Kranken- und Altenpflege am Main GmbH | **Missing**, with the legal form. The current website says "Pflegedienst Rodgau" with one owner; a file name on medicare-group.de suggests a partnership (GbR) |
-| Managing director or owner | **Missing** | **Missing** | Confirm: Renata Gavrylenko as owner |
-| Register court and number | **Missing** | **Missing** | Only if registered |
+| Managing director or owner | Nina Gavrilenko, Renata Gavrylenko, Ievgenii Grebeniuk, Selim Arslan (client, December 2026) | **Missing** | Confirm: Renata Gavrylenko as owner |
+| Register court and number | Frankfurt am Main, HRB 119938 (client, December 2026) | **Missing** | Only if registered |
 | Address | Große Eschenheimer Straße 9, 60313 Frankfurt | Confirm: Mainstraße 143, 63065 Offenbach | Confirm: Kronberger Straße 11 (own website) or Obere Marktstraße 1–3 (medicare-group.de), 63110 Rodgau |
-| Phone, fax, email | 069 / 92 03 80 70, -72, info@medicare-frankfurt.de | Confirm: 069 / 77 06 75 77, -78, info@medicare-offenbach.de | Confirm: 06106 / 259 21 67, -66, info@medicare-rodgau.de |
-| Emergency number | Confirm: 0176 723 376 26; medicare-group.de says 0176 84 53 43 10 | **Missing**, Frankfurt's is shown | Confirm: 0176 723 376 26 |
+| Phone, fax, email | 069 920 380 70, -71, fax -72, kontakt@pflegedienst-stern.de (client, December 2026) | Confirm: 069 / 77 06 75 77, -78, info@medicare-offenbach.de | Confirm: 06106 / 259 21 67, -66, info@medicare-rodgau.de |
+| Emergency number | 0176 845 34310 (client, December 2026) | **Missing**, Frankfurt's is shown | Confirm: Frankfurt's is shown, its own website says 0176 723 376 26 |
 
 For each company as well:
 
-- VAT ID or business identification number, if there is one.
+- VAT ID or business identification number, if there is one (Frankfurt: DE476152714, supplied). The client also wants the tax number (Steuernummer) in the legal notice: it is not required there, and publishing it can be misused. Please confirm.
+- The client asked for the section "Verantwortlich für den Inhalt" to be removed for Frankfurt. With a news section § 18 (2) MStV may require it. Please confirm.
 - The person responsible for the news section (full name).
 - The data protection officer. If there is none, have it checked whether one is required: companies that process health data on a large scale, or with 20 or more people working on data, usually need one.
-- The local supervisory office (Hessisches Amt für Versorgung und Soziales) with its address.
+- The local supervisory office (Hessisches Amt für Versorgung und Soziales) with its address (Frankfurt: supplied).
 - Photographers and picture agencies of all photos.
 
 ## 2. Statements to confirm

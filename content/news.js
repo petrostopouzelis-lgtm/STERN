@@ -26,6 +26,12 @@ const pages = {
       title: "Bald gibt es hier Neuigkeiten",
       text: "Im Moment ist noch kein Beitrag veröffentlicht. Schauen Sie bald wieder vorbei oder sprechen Sie uns direkt an, wenn Sie Fragen zu unseren Leistungen haben.",
       button: "Kontakt aufnehmen",
+      meanwhile: "Das könnte Sie jetzt schon interessieren",
+      cards: {
+        services: { text: "Entdecken Sie unser gesamtes Angebot an Pflege und Unterstützung.", button: "Leistungen ansehen" },
+        resources: { text: "Finden Sie Anträge und Formulare rund um die Pflege.", button: "Formulare öffnen" },
+        careers: { text: "Werden Sie Teil unseres Teams: alle Stellen und Ausbildungen.", button: "Zur Karriere" },
+      },
     },
     readMore: "Mehr lesen",
     banner: {
@@ -45,6 +51,12 @@ const pages = {
       title: "News is on its way",
       text: "There are no posts yet. Check back soon, or get in touch if you have any questions about our services.",
       button: "Contact Us",
+      meanwhile: "In the Meantime, You Might Like",
+      cards: {
+        services: { text: "Discover our full range of care and support.", button: "View Our Services" },
+        resources: { text: "Find applications and forms for everything to do with care.", button: "Open Forms" },
+        careers: { text: "Join our team: all jobs and internships.", button: "See Careers" },
+      },
     },
     readMore: "Read More",
     banner: {

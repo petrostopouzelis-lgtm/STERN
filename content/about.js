@@ -18,8 +18,8 @@ const about = {
       items: [
         "Die Würde steht an erster Stelle. Eine Pflege, die jeden Menschen als Mensch behandelt und nicht als Fall.",
         "Unabhängigkeit bewahren. Wir konzentrieren uns auf Fähigkeiten, Routinen und das Leben, das Sie sich wünschen.",
-        "Klare, koordinierte Hilfe. Wir übernehmen den Papierkram mit den Kranken- und Pflegekassen und führen Sie durch die nächsten Schritte.",
-        "Für Familien da. Beratung, Entlastung sowie Wochenend- und Tagesbetreuung, wenn Sie eine Pause brauchen.",
+        "Klare, organisierte und koordinierte Hilfe. Wir übernehmen den Papierkram mit den Kranken- und Pflegekassen sowie Sozialämtern und begleiten Sie durch alle Schritte.",
+        "Für Familien und Angehörige da. Beratung, Schulung und Entlastung zu jeder Zeit, wenn Sie eine Pause oder Unterstützung brauchen.",
       ],
     },
     values: {
@@ -32,7 +32,7 @@ const about = {
       title: "Wie wir pflegen",
       expectTitle: "Was Sie erwartet",
       steps: [
-        { title: "Zuhören & einschätzen.", text: ["Eine Pflegekraft besucht Sie, prüft den Bedarf und vereinbart einen Plan mit Ihnen."] },
+        { title: "Kennenlernen, zuhören & einschätzen.", text: ["Eine Pflegefachkraft besucht Sie, ermittelt Ihren Bedarf und vereinbart gemeinsam mit Ihnen einen Versorgungsplan."] },
         { title: "Planen & koordinieren.", text: ["Wir stimmen uns mit Ihrem Arzt und Ihrer Kasse ab (SGB V/XI, wo zutreffend)."] },
         { title: "Pflege zu Hause.", text: ["Behandlungspflege (z. B. Wundversorgung, Injektionen), Grundpflege (Mobilität, Hygiene, Ernährung), Haushaltshilfe und soziale Unterstützung."] },
         { title: "Überprüfen & anpassen.", text: ["Wir überprüfen die Fortschritte und aktualisieren den Plan gemeinsam. Wir decken auch geplante oder ungeplante Ausfälle von pflegenden Angehörigen durch Verhinderungspflege ab."] },
@@ -79,8 +79,8 @@ const about = {
       items: [
         "Dignity first. Care that treats every person as a person, not a case.",
         "Independence, preserved. We focus on abilities, routines, and the life you want.",
-        "Clear, coordinated help. We handle the paperwork with health and care insurers and guide you through next steps.",
-        "Here for families. Advice, respite, and weekend/day support when you need a break.",
+        "Clear, organised, and coordinated help. We handle the paperwork with health and care insurers and social welfare offices, and support you through every step.",
+        "Here for families and relatives. Advice, training, and respite at any time, whenever you need a break or support.",
       ],
     },
     values: {
@@ -93,7 +93,7 @@ const about = {
       title: "How we Care",
       expectTitle: "What to expect",
       steps: [
-        { title: "Listen & assess.", text: ["A nurse visits, reviews needs, and agrees a plan with you."] },
+        { title: "Get to know you, listen & assess.", text: ["A registered nurse visits you, identifies your needs, and agrees a care plan together with you."] },
         { title: "Plan & coordinate.", text: ["We align with your physician and insurer (SGB V/XI where applicable)."] },
         { title: "Care at home.", text: ["Treatment care (e.g., wound care, injections), basic care (mobility, hygiene, nutrition), household help, and social support."] },
         { title: "Review & adjust.", text: ["We check progress and update the plan together.", "We also cover planned or unplanned absences of family caregivers with Verhinderungspflege (relief care)."] },

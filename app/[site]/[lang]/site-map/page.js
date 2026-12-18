@@ -11,6 +11,7 @@ import { getContactContent } from "@/content/contact";
 import { getLocationsContent } from "@/content/locations";
 import { getMissionContent } from "@/content/mission";
 import { getPosts } from "@/content/news";
+import { getResourcesContent } from "@/content/resources";
 import { getServicesContent } from "@/content/services";
 import { getSidebarContent } from "@/content/sidebar";
 import { getSiteMapContent } from "@/content/site-map";
@@ -48,6 +49,7 @@ export default async function SiteMapPage({ params }) {
       careTakerRights: rights.careTakerRights,
       services: getServicesContent(lang).metaTitle,
       news: t.allNews,
+      resources: getResourcesContent(lang).metaTitle,
       careers: t.allJobs,
       contact: getContactContent(lang).metaTitle,
       locations: getLocationsContent(lang).metaTitle,

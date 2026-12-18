@@ -1,7 +1,7 @@
 <?php
 /**
- * The lists: /admin/?type=news | jobs | care. News posts and jobs can be added,
- * hidden, shown and deleted; the care services are a fixed set and only edited.
+ * The lists: /admin/?type=news | jobs | internships | care. News posts, jobs and
+ * internships can be added, hidden, shown and deleted; the care services are a fixed set and only edited.
  */
 declare(strict_types=1);
 
@@ -23,6 +23,7 @@ $live = count(array_filter($rows, fn (array $row): bool => !$row['hidden']));
 [$title, $sub, $add, $column, $empty] = [
     'news' => [t('list.newsTitle'), t('list.newsSub', ['n' => $live]), t('list.newPost'), t('list.colPost'), t('list.emptyNews')],
     'jobs' => [t('list.jobsTitle'), t('list.jobsSub', ['n' => $live]), t('list.newJob'), t('list.colJob'), t('list.emptyJobs')],
+    'internships' => [t('list.internshipsTitle'), t('list.internshipsSub', ['n' => $live]), t('list.newInternship'), t('list.colInternship'), t('list.emptyInternships')],
     'care' => [t('care.title'), t('care.sub', ['n' => $live]), '', t('care.col'), ''],
 ][$type];
 

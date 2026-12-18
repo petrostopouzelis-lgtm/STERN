@@ -35,6 +35,12 @@
   object-fit: cover;
 }
 
+.tag {
+  position: absolute;
+  top: var(--space-s);
+  left: var(--space-s);
+}
+
 .body {
   display: flex;
   flex: 1 1 auto;

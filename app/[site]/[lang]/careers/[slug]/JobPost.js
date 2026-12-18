@@ -5,13 +5,14 @@ import Button from "@/components/Button/Button";
 import Icon from "@/components/Icon/Icon";
 import PostSidebar from "@/components/PostSidebar/PostSidebar";
 import RichText from "@/components/RichText/RichText";
+import Tag from "@/components/Tag/Tag";
 import styles from "./page.module.css";
 
 /**
  * A job post (Figma "STERN career post").
  *   job: in one language (lib/localize.js); jobLinks: all jobs; groups: the sidebar's links
  *   company: { name, street, city } of this site, shown with the job's contact person
- *   t: { post, by } (content/careers.js)
+ *   t: { post, by, kinds } (content/careers.js)
  */
 export default function JobPost({ job, jobLinks, groups, company, t, sidebarTitle, lang }) {
   // the contact person is the job's; company and address are this site's company
@@ -28,6 +29,9 @@ export default function JobPost({ job, jobLinks, groups, company, t, sidebarTitl
           <h1 id="job-title" className="title-secondary">
             {job.title}
           </h1>
+          <div>
+            <Tag tone={job.kind === "internship" ? "blue" : "brand"}>{t.kinds[job.kind]}</Tag>
+          </div>
           <p className={styles.lead}>{job.excerpt}</p>
           <p className={styles.meta}>
             {job.author && (
