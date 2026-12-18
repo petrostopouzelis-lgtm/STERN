@@ -109,14 +109,38 @@
   text-align: center;
 }
 
-/* the three kinds of counselling (not in Figma): accordions, spaced as on the care pages */
+/* the three kinds of counselling (not in Figma): accordions side by side that open
+   independently, spaced as on the care pages; stacked below 1200px */
 .topics {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
   gap: var(--space-m);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.topics .topic h3 {
+  font-size: var(--type-header-secondary-size);
+}
+
+/* narrow columns: justified text would have wide gaps */
+.topics .topic p {
+  text-align: start;
+}
+
+/* room for the longest title (three lines, two on wide screens), so the closed cards are equally tall */
+@media (min-width: 1200px) {
+  .topics .topic > summary {
+    min-height: calc(3 * var(--line-height-heading) * var(--type-header-secondary-size));
+  }
+}
+
+@media (min-width: 1600px) {
+  .topics .topic > summary {
+    min-height: calc(2 * var(--line-height-heading) * var(--type-header-secondary-size));
+  }
 }
 
 .rights {
@@ -134,8 +158,9 @@
 /* ---------- Tablet (Figma 834 frame) ---------- */
 
 @media (max-width: 1199px) {
-  .rightsCards {
-    grid-template-columns: 1fr;
+  .rightsCards,
+  .topics {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .consultationLogo {

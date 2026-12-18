@@ -82,7 +82,7 @@ export default async function ServicesPage({ params }) {
               <ul className={styles.topics}>
                 {t.consultation.topics.map((topic) => (
                   <li key={topic.title}>
-                    <Accordion title={topic.title} headingLevel={3}>
+                    <Accordion title={topic.title} headingLevel={3} className={styles.topic}>
                       <p>{topic.text}</p>
                     </Accordion>
                   </li>
