@@ -1,7 +1,8 @@
+/* Three to a row, centred. No border: the bordered cards on this page are links. */
 .benefits {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-m) var(--space-l);
+  gap: var(--space-m);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -9,31 +10,81 @@
 
 .benefit {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
+  align-items: center;
   gap: var(--space-s);
+  padding: var(--space-m);
+  border-radius: var(--radius-standard);
+  background: var(--color-white);
+  box-shadow: var(--shadow-downwards);
+  text-align: center;
+}
+
+/* a light tint of the company's colour */
+.circle {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-primary) 12%, white);
+  color: var(--color-primary-text);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .title {
   font-size: var(--type-content-main-size);
   font-weight: 700;
   line-height: var(--line-height-content);
+  overflow-wrap: break-word;
+  hyphens: auto;
   color: var(--color-primary-text);
 }
 
 .text {
   font-size: var(--type-content-secondary-size);
   line-height: var(--line-height-content);
+  text-wrap: balance;
 }
 
 @media (max-width: 1199px) {
   .benefits {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-s);
+  }
+
+  .benefit {
+    padding: var(--space-m) var(--space-s);
   }
 }
 
+/* phones: the icon beside the text, so the lists stay short */
 @media (max-width: 767px) {
   .benefits {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-s);
+  }
+
+  .benefit {
+    flex-direction: row;
+    padding: var(--space-s);
+    text-align: start;
+  }
+
+  .circle {
+    width: 56px;
+    height: 56px;
+  }
+
+  .circle > span {
+    width: 28px !important;
+    height: 28px !important;
   }
 }
