@@ -7,7 +7,7 @@ import { brands, defaultBrandId } from "@/config/brands";
 import { checkLogin, endSession, requireAdmin, startSession } from "@/lib/admin-auth";
 import { normalizeRichText } from "@/lib/rich-text";
 import { slugify } from "@/lib/slug";
-import { addItem, getItem, hasItem, removeItem, removeMockups, replaceItem, saveSettings, saveUpload } from "@/lib/store";
+import { addItem, getItem, hasItem, removeItem, replaceItem, saveSettings, saveUpload } from "@/lib/store";
 import { CARE_POSTS, seedCarePosts } from "@/content/care-posts";
 import { ADMIN_LANGS } from "./_lib/dictionary";
 
@@ -96,17 +96,6 @@ export async function setServicePages(formData) {
   await saveSettings({ servicePages: on });
   publish("settings");
   redirect(`${LISTS.care}?pages=${on ? "on" : "off"}`);
-}
-
-/** Every Figma mockup (the care posts are fixed: edited, never deleted). */
-export async function deleteMockups(formData) {
-  await requireAdmin();
-  let removed = 0;
-  for (const collection of DELETABLE) {
-    removed += await removeMockups(collection);
-    publish(collection);
-  }
-  redirect(`${adminPath(formData.get("back"), "/admin")}?deletedMocks=${removed}`);
 }
 
 /* ---------- reading the form ---------- */
