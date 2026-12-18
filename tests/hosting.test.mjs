@@ -122,7 +122,7 @@ test("before the setup the site works and the API says so without details", asyn
 });
 
 test("setup needs the key and works once", async () => {
-  const fields = { username: USER, password: PASSWORD, again: PASSWORD, openings: "1", samples: "1" };
+  const fields = { username: USER, password: PASSWORD, again: PASSWORD, openings: "1" };
   keep("install.html", (await admin.get("/admin/install.php")).text);
   assert.equal((await admin.post("/admin/install.php", { ...fields, setup_key: "wrong" })).status, 422);
   assert.equal((await admin.post("/admin/install.php", { ...fields, setup_key: SETUP_KEY, password: "kurz", again: "kurz" })).status, 422);
@@ -131,13 +131,13 @@ test("setup needs the key and works once", async () => {
   assert.equal((await admin.get("/admin/install.php")).location, "/admin/login.php");
 
   const { news, jobs, internships, care } = await api();
-  assert.ok(news.length > 0);
+  assert.equal(news.length, 0); // no sample news: posts are added in the admin
   assert.deepEqual(jobs.map((one) => one.slug), ["pflegefachkraft", "pflegefachassistenz", "pflegehilfskraft"]);
   assert.deepEqual(internships.map((one) => one.slug), ["ausbildung-pflegefachfrau-pflegefachmann", "ausbildung-pflegefachassistenz"]);
   assert.equal(care.length, 7);
   assert.equal(care[0].slug, "treatment-care");
   assert.match(jobs[0].contact.mobile.href, /^tel:\+49/);
-  assert.ok(!("mock" in news[0]) && !("hidden" in news[0]));
+  assert.ok(!("mock" in jobs[0]) && !("hidden" in jobs[0]));
 });
 
 test("login, its limits and the protection of forms", async () => {
