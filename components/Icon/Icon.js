@@ -42,8 +42,8 @@ export const ICON_SIZES = {
   "home-adaptation": [63, 58],
   "additional-services": [55, 56],
   news: [63, 56],
-  "hand-heart": [48, 48],
-  "heart-pulse": [48, 48],
+  "hand-heart": [64, 64], // Figma icons "caretaker"
+  "heart-pulse": [64, 64], // Figma icons "care receiver"
   home: [56, 53],
   "mobile-service": [56, 39],
 };
