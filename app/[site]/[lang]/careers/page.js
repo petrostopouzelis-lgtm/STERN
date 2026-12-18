@@ -10,7 +10,7 @@ import Button from "@/components/Button/Button";
 import Benefits from "./Benefits";
 import JobList from "./JobList";
 import LiveJobList from "./LiveJobList";
-import TrainingTable from "./TrainingTable";
+import TrainingCards from "./TrainingCards";
 import styles from "./page.module.css";
 
 /* Careers page (Figma "STERN Careers"). Text and jobs: content/careers.js */
@@ -70,7 +70,7 @@ export default async function CareersPage({ params }) {
           </h2>
           <p className={styles.justified}>{t.training.text}</p>
         </div>
-        <TrainingTable caption={t.training.text} columns={t.training.columns} rows={t.training.rows} />
+        <TrainingCards columns={t.training.columns} rows={t.training.rows} />
         <h3 className="header-main">{t.training.benefitsTitle}</h3>
         <Benefits items={t.training.benefits} />
       </section>
