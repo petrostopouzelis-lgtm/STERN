@@ -2,7 +2,7 @@
 .benefits {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-m);
+  gap: var(--space-s);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -53,7 +53,7 @@
 
 @media (max-width: 1199px) {
   .benefits {
-    gap: var(--space-s);
+    gap: 12px;
   }
 
   .benefit {

@@ -44,7 +44,7 @@ export const ICON_SIZES = {
   news: [63, 56],
   "hand-heart": [64, 64], // Figma icons "caretaker"
   "heart-pulse": [64, 64], // Figma icons "care receiver"
-  // careers benefits (not in Figma, drawn after the client's mockup)
+  // careers benefits (Figma icons "dumbell", "langs", "study", "hands heart" …, with their 64px frame)
   dumbbell: [64, 64],
   translate: [64, 64],
   "graduation-cap": [64, 64],
