@@ -234,7 +234,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
   - The red dashed border around the team photo is left out (see below).
   - Photos have empty `alt` (decorative).
 - **Services page**
-  - The header photo (also on a job card) came out of Figma squeezed to 1012 x 675; it was widened back to 1200 x 675 so the people look natural. If the client has the original, replace `public/images/services/hero.png` with it.
+  - The header photo (also on a job card) is the whole photo from Figma darkened as in Figma (for the white text). Figma's own export of it holds only the desktop crop, stretched to the full size: don't use that one.
   - The services are in a fixed-height box that scrolls, as in Figma ("Frame 155": 470px desktop, 538px in German, 502px tablet, 401px mobile; only the first one or two cards show). Same concern as on the Mission page: showing all of them is recommended.
   - Home adaptation (Wohnraumanpassung): Figma writes "Home adaptation" with a small "a", unlike the other services; kept. Its German text has a comma where Figma has a dash. Its page has no design yet: it uses the same layout as the other services, with the card text, a photo from the care rights section and a short "more to follow" text as a placeholder.
   - "Read More" on each service opens its care post (`/leistungen/<slug>`, edited in `/admin/care`). Figma has no design for these pages, so they use the news post layout (photo, title, intro, text, "Other Posts" box, two more services, the services banner) without author and date. Screen readers hear the service name with each button. The home page service tiles link to the same posts. All of this only while the service pages are switched on (`/admin/care`; off for now).
