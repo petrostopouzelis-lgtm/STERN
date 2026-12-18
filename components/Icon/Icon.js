@@ -42,6 +42,8 @@ export const ICON_SIZES = {
   "home-adaptation": [63, 58],
   "additional-services": [55, 56],
   news: [63, 56],
+  "hand-heart": [48, 48],
+  "heart-pulse": [48, 48],
   home: [56, 53],
   "mobile-service": [56, 39],
 };

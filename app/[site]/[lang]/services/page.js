@@ -95,7 +95,7 @@ export default async function ServicesPage({ params }) {
               <div className={styles.rightsCards}>
                 <CareRightsCard
                   tone="pale"
-                  icon="additional-services"
+                  icon="hand-heart"
                   title={t.consultation.careTaker}
                   text={t.consultation.careTakerText}
                   buttonLabel={t.consultation.rightsButton}
@@ -103,7 +103,7 @@ export default async function ServicesPage({ params }) {
                 />
                 <CareRightsCard
                   tone="blue"
-                  icon="treatment-care"
+                  icon="heart-pulse"
                   title={t.consultation.careReceiver}
                   text={t.consultation.careReceiverText}
                   buttonLabel={t.consultation.rightsButton}

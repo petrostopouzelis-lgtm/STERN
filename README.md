@@ -193,7 +193,7 @@ In components, always use the `--type-*-size` tokens for font sizes.
 | `ConsultationBanner` | Frame 67 ("Let's talk through your options") | photo, title, text, white button; tone `dark` (blurred dark overlay, Mission) or `light` (photo fading into the page colour, About, Services). Pages whose frames differ set `--banner-height`, `--banner-photo-height`, `--banner-text-weight`, `--banner-button-padding` |
 | `CareGuide` | Care for myself / a loved one pages | the whole page layout shared by both care pages (same Figma frames, different text and photos) |
 | `ServiceCard` | Services cards (Frame 68 …) | faded icon, title, text, button; icon left or right; icon on top on phones |
-| `CareRightsCard` | "I am a Care Taker / Receiver" | tones `pale`, `blue` |
+| `CareRightsCard` | "I am a Care Taker / Receiver" | tones `pale`, `blue`; layout and icons (`hand-heart`, `heart-pulse`) from the client's reference, not Figma |
 | `LanguagesBox` | languages box | the spoken languages, each marked with its own `lang`; home and About |
 | `ProgressiveBlur` | progressive layer blur | stacked `backdrop-filter` layers with mask gradients, to copy Figma's progressive blur (Figma radius ÷ 2 = CSS blur) |
 | `BulletList` | pointer | |
