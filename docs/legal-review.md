@@ -26,7 +26,7 @@ For each company as well:
 - The person responsible for the news section (full name).
 - The data protection officer. If there is none, have it checked whether one is required: companies that process health data on a large scale, or with 20 or more people working on data, usually need one.
 - The local supervisory office (Hessisches Amt für Versorgung und Soziales) with its address (Frankfurt: supplied).
-- Photographers and picture agencies of all photos.
+- Photographers and picture agencies of all photos: the image credits were removed from the legal notice at the client's request (December 2026). Check that no photo licence requires a credit.
 
 ## 2. Statements to confirm
 
