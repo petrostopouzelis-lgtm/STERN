@@ -219,6 +219,11 @@ const de = {
     error: "Benutzername oder Passwort stimmt nicht.",
     back: "Zur Website",
   },
+  notFound: {
+    title: "Seite nicht gefunden",
+    sub: "Diese Adresse gibt es im Admin nicht. Vielleicht wurde der Eintrag gelöscht oder die Adresse hat sich geändert.",
+    overview: "Zur Übersicht",
+  },
 };
 
 const en = {
@@ -432,6 +437,11 @@ const en = {
     working: "Checking …",
     error: "Username or password is wrong.",
     back: "To the website",
+  },
+  notFound: {
+    title: "Page not found",
+    sub: "This address doesn't exist in the admin. The item may have been deleted, or the address may have changed.",
+    overview: "To the overview",
   },
 };
 
