@@ -26,9 +26,7 @@ export default function Sidebar({ lang, t }) {
             { href: "/admin/news", label: t.nav.news, icon: "news" },
             { href: "/admin/careers", label: t.nav.jobs, icon: "jobs" },
             { href: "/admin/internships", label: t.nav.internships, icon: "internships" },
-            { href: "/admin/care", label: t.nav.care, icon: "care" },
-            { href: "/admin/pages", label: t.nav.pages, icon: "lock" },
-          ]}
+            { href: "/admin/care", label: t.nav.care, icon: "care" },          ]}
         />
         <a href="/" target="_blank" rel="noreferrer" className="ad-nav-link ad-nav-link--quiet">
           <Icon name="globe" size={18} />

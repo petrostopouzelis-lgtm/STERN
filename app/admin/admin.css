@@ -1919,7 +1919,7 @@
   opacity: 0.55;
 }
 
-/* a standing note (custom pages: editable only in code) */
+/* a quiet standing note */
 .ad-notice--info {
   border-color: var(--border);
   background: var(--raised);
