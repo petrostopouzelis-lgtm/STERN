@@ -30,7 +30,7 @@ export default function JobPost({ job, jobLinks, groups, company, t, sidebarTitl
             {job.title}
           </h1>
           <div>
-            <Tag tone={job.kind === "internship" ? "blue" : "brand"}>{t.kinds[job.kind]}</Tag>
+            <Tag tone={job.kind === "internship" ? "light" : "brand"}>{t.kinds[job.kind]}</Tag>
           </div>
           <p className={styles.lead}>{job.excerpt}</p>
           <p className={styles.meta}>

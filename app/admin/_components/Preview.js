@@ -55,7 +55,7 @@ export default function Preview({ kind, lang, title, excerpt, author, date, imag
               </div>
             )}
             {tag && (
-              <Tag tone={kind === "internships" ? "blue" : "brand"} className={card.tag}>
+              <Tag tone={kind === "internships" ? "light" : "brand"} className={card.tag}>
                 {tag}
               </Tag>
             )}

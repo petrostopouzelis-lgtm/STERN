@@ -13,6 +13,12 @@
   background: var(--color-primary-text);
 }
 
-.blue {
-  background: var(--color-accent-blue);
+.light {
+  background: var(--color-primary-light);
+  color: var(--color-black);
+}
+
+/* high contrast: the light colour becomes the dark one (tokens.css) */
+:global(:root[data-contrast="high"]) .light {
+  color: var(--color-white);
 }

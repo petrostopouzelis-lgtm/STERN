@@ -104,6 +104,13 @@
   flex: none;
 }
 
+/* "split": three to a row on desktop, too narrow for justified text */
+@media (min-width: 1200px) {
+  .split .excerpt {
+    text-align: start;
+  }
+}
+
 /* "split": image on the left on tablets (Figma Careers 834 frame) */
 @media (min-width: 768px) and (max-width: 1199px) {
   .split {
