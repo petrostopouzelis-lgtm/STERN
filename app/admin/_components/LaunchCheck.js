@@ -8,7 +8,8 @@ import Icon from "./Icon";
  * What still stands between the site and its launch, worked out from the real
  * state: mockups left, own content, the care services still showing the
  * design text, the default login, the site address.
- *   care: { open, total } care service posts still placeholders, and all
+ *   care: { open, total } care service posts still placeholders, and all; null
+ *     while their pages are switched off (nothing to fill in then)
  */
 export default function LaunchCheck({ t, mocks, defaultLogin, siteUrl, ownPosts, care }) {
   const tl = t.launch;
@@ -44,7 +45,7 @@ export default function LaunchCheck({ t, mocks, defaultLogin, siteUrl, ownPosts,
         </Link>
       ),
     },
-    {
+    care && {
       id: "care",
       done: care.open === 0,
       title: tl.careTitle,
@@ -58,7 +59,7 @@ export default function LaunchCheck({ t, mocks, defaultLogin, siteUrl, ownPosts,
     },
     { id: "login", done: !defaultLogin, title: tl.loginTitle, text: defaultLogin ? tl.loginOpen : tl.loginDone },
     { id: "domain", done: Boolean(siteUrl), title: tl.domainTitle, text: siteUrl ? fill(tl.domainDone, { url: siteUrl }) : tl.domainOpen },
-  ];
+  ].filter(Boolean);
   const done = steps.filter((step) => step.done).length;
 
   return (

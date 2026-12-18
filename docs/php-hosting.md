@@ -153,6 +153,9 @@ Good to know:
 - **Links load full pages** in this version. The Node version changes pages without reloading.
 - **Images** are served as they are in `public/`; there is no server to resize them. Some are 1 to 2 MB and
   should be made smaller before launch. Photos uploaded in the admin are resized to at most 2000 px.
+- **The care services' own pages** can be switched on and off at the top of Care services in the admin. They
+  are off to start with; the switch is stored in the `settings` table, which is created by itself on a site
+  that was set up before there was one.
 - **Care services** are a fixed set (`CARE_POSTS` in `content/care-posts.js`), as in the Node admin: their image
   and text can be edited, none can be added, hidden or deleted. The database only has the edited ones; the
   others show the build's text. A service added in the code therefore appears with the next upload, also on a

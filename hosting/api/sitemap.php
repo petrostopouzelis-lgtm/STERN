@@ -10,6 +10,9 @@ header('Cache-Control: no-cache');
 $entries = '';
 try {
     foreach (TYPES as $type) {
+        if ($type === 'care' && !service_pages_open()) {
+            continue;
+        }
         $paths = site('paths')[$type];
         foreach (list_items($type) as $row) {
             $links = '';

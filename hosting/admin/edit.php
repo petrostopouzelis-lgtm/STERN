@@ -183,7 +183,7 @@ function show_form(string $type, ?array $existing, array $values, array $errors)
         echo text_input('author', t('form.author'), $values['author'], $options('author', ['hint' => t('form.authorHint'), 'optional' => true, 'attributes' => 'maxlength="120"']));
     }
     if ($existing) {
-        echo '<div class="ad-field"><div class="ad-field-label"><span>' . h(t('form.slug')) . '</span></div><p class="ad-hint">' . h(t($type === 'care' ? 'care.addressHint' : 'form.slugFixed')) . '</p>'
+        echo '<div class="ad-field"><div class="ad-field-label"><span>' . h(t('form.slug')) . '</span></div><p class="ad-hint">' . h(t($type !== 'care' ? 'form.slugFixed' : (service_pages_open() ? 'care.addressHint' : 'care.addressHintOff'))) . '</p>'
             . '<p class="ad-readonly">' . h("{$paths['de']}/{$existing['slug']}") . '</p><p class="ad-hint">' . h("{$paths['en']}/{$existing['slug']}") . '</p></div>';
     } else {
         echo text_input('slug', t('form.slug'), $values['slug'], $options('slug', ['hint' => "{$paths['de']}/… " . t('form.slugHint'), 'attributes' => 'maxlength="80" autocomplete="off" spellcheck="false" data-slug']));

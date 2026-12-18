@@ -56,8 +56,39 @@ function care_items(): array
     $rows = array_column(query('SELECT * FROM ' . table('items') . " WHERE type = 'care'")->fetchAll(), null, 'slug');
     return array_map(function (array $item) use ($rows): array {
         $row = $rows[$item['slug']] ?? ['id' => null, 'updated_at' => null] + seed_row('care', $item);
-        return ['hidden' => 0] + $row; // always shown, the home page links to each of them
+        return ['hidden' => 0] + $row; // always shown: each is a card on the Services page
     }, seed('care'));
+}
+
+/**
+ * Do the care services have their own pages? A switch in the admin, off to start
+ * with (servicePages in config/settings.js). Off: no links to them, and their
+ * addresses show the 404 page. The table is missing on a site set up before there were switches.
+ */
+function service_pages_open(): bool
+{
+    try {
+        return query('SELECT value FROM ' . table('settings') . " WHERE name = 'service_pages'")->fetchColumn() === '1';
+    } catch (PDOException $error) {
+        if (table_missing($error)) {
+            return false;
+        }
+        throw $error;
+    }
+}
+
+function save_service_pages(bool $open): void
+{
+    $save = fn () => query('REPLACE INTO ' . table('settings') . " (name, value) VALUES ('service_pages', ?)", [$open ? '1' : '0']);
+    try {
+        $save();
+    } catch (PDOException $error) {
+        if (!table_missing($error)) {
+            throw $error;
+        }
+        create_tables();
+        $save();
+    }
 }
 
 /** The build's start content of one kind, in the item shape of lib/store.js. */
@@ -145,12 +176,12 @@ function public_item(array $row): array
     return $item + ['de' => $language('de'), 'en' => $language('en')];
 }
 
-/** Everything the website shows: { news, jobs, internships, care } */
+/** Everything the website shows: { news, jobs, internships, care, servicePages } */
 function public_content(): array
 {
     $content = [];
     foreach (TYPES as $type) {
         $content[$type] = array_map('public_item', list_items($type));
     }
-    return $content;
+    return $content + ['servicePages' => service_pages_open()];
 }

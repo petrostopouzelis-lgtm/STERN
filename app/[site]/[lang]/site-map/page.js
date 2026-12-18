@@ -5,7 +5,7 @@ import { siteMapGroups } from "@/lib/site-map";
 import { isStaticExport } from "@/lib/static-export";
 import { getAboutContent } from "@/content/about";
 import { getCareContent } from "@/content/care";
-import { getCarePosts } from "@/content/care-posts";
+import { getCareLinks } from "@/content/care-posts";
 import { getJobs } from "@/content/careers";
 import { getContactContent } from "@/content/contact";
 import { getLocationsContent } from "@/content/locations";
@@ -34,7 +34,7 @@ export default async function SiteMapPage({ params }) {
   const t = getSiteMapContent(lang);
   const brand = await getBrand();
   const rights = getSidebarContent(lang);
-  const care = await getCarePosts(lang);
+  const care = await getCareLinks(lang);
   const { footer } = getDictionary(lang);
 
   const pages = {

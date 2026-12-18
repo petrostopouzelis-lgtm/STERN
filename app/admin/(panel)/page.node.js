@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireAdmin, usingDefaultLogin } from "@/lib/admin-auth";
 import { href } from "@/lib/routes";
 import { getCollection } from "@/lib/store";
-import { getCareEntries } from "@/content/care-posts";
+import { getCareEntries, servicePagesOpen } from "@/content/care-posts";
 import { fill } from "../_lib/dictionary";
 import { getAdminText } from "../_lib/lang";
 import { toRows } from "../_lib/rows";
@@ -26,13 +26,14 @@ const OVERVIEW_ROWS = 5;
    (which also counts the care service posts still showing the design text). */
 export default async function AdminOverview({ searchParams }) {
   await requireAdmin(); // here too: the layout's redirect doesn't keep the page's data from being sent
-  const [{ lang, t }, params, news, jobs, internships, care] = await Promise.all([
+  const [{ lang, t }, params, news, jobs, internships, care, pagesOn] = await Promise.all([
     getAdminText(),
     searchParams,
     getCollection("news"),
     getCollection("jobs"),
     getCollection("internships"),
     getCareEntries(),
+    servicePagesOpen(),
   ]);
   const live = (items) => items.filter((item) => !item.hidden).length;
   const mocks = [...news, ...jobs, ...internships].filter((item) => item.mock);
@@ -114,7 +115,7 @@ export default async function AdminOverview({ searchParams }) {
           defaultLogin={usingDefaultLogin}
           siteUrl={process.env.NEXT_PUBLIC_SITE_URL || ""}
           ownPosts={news.filter((item) => !item.mock).length}
-          care={{ open: care.filter((item) => item.mock).length, total: care.length }}
+          care={pagesOn ? { open: care.filter((item) => item.mock).length, total: care.length } : null}
         />
       </div>
     </>

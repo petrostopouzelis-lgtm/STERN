@@ -25,6 +25,12 @@ CREATE TABLE IF NOT EXISTS {prefix}items (
   UNIQUE KEY type_slug (type, slug)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- The website's switches, e.g. service_pages. A missing one has its start value.
+CREATE TABLE IF NOT EXISTS {prefix}settings (
+  name VARCHAR(60) NOT NULL PRIMARY KEY,
+  value VARCHAR(190) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS {prefix}users (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   username VARCHAR(60) NOT NULL,

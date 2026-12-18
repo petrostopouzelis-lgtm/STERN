@@ -7,7 +7,7 @@ import { brands, defaultBrandId } from "@/config/brands";
 import { checkLogin, endSession, requireAdmin, startSession } from "@/lib/admin-auth";
 import { normalizeRichText } from "@/lib/rich-text";
 import { slugify } from "@/lib/slug";
-import { addItem, getItem, hasItem, removeItem, removeMockups, replaceItem, saveUpload } from "@/lib/store";
+import { addItem, getItem, hasItem, removeItem, removeMockups, replaceItem, saveSettings, saveUpload } from "@/lib/store";
 import { CARE_POSTS, seedCarePosts } from "@/content/care-posts";
 import { ADMIN_LANGS } from "./_lib/dictionary";
 
@@ -21,7 +21,7 @@ const LANG_COOKIE = "stern_admin_lang"; // read in _lib/lang.js
    sidebars) rebuilt on its next visit instead of serving one old copy first. */
 function publish(collection) {
   updateTag(collection);
-  revalidatePath("/[lang]", "layout");
+  revalidatePath("/[site]/[lang]", "layout"); // the folders in app/, not the visitor's address
   revalidatePath("/sitemap.xml");
 }
 
@@ -87,6 +87,15 @@ export async function setHidden(formData) {
   await replaceItem(collection, slug, hide ? { ...rest, hidden: true } : rest);
   publish(collection);
   redirect(`${back}?${hide ? "hid" : "shown"}=${titleParam(current.de.title)}`);
+}
+
+/** Switches the care services' own pages on or off (config/settings.js). Form: on ("1" / "0") */
+export async function setServicePages(formData) {
+  await requireAdmin();
+  const on = formData.get("on") === "1";
+  await saveSettings({ servicePages: on });
+  publish("settings");
+  redirect(`${LISTS.care}?pages=${on ? "on" : "off"}`);
 }
 
 /** Every Figma mockup (the care posts are fixed: edited, never deleted). */

@@ -94,18 +94,10 @@ function installed(): bool
     try {
         return (bool) query('SELECT COUNT(*) FROM ' . table('users'))->fetchColumn();
     } catch (PDOException $error) {
-        if ($error->getCode() === '42S02') { // no such table
+        if (table_missing($error)) {
             return false;
         }
         throw $error;
-    }
-}
-
-function create_tables(): void
-{
-    $sql = preg_replace('/^--.*$/m', '', (string) file_get_contents(API_DIR . '/lib/schema.sql'));
-    foreach (array_filter(array_map('trim', explode(';', $sql))) as $statement) {
-        db()->exec(str_replace('{prefix}', table(''), $statement));
     }
 }
 

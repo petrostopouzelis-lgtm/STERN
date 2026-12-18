@@ -72,9 +72,11 @@ export default function Preview({ kind, lang, title, excerpt, author, date, imag
               )}
               <p className={`${card.excerpt} ${excerpt ? "" : "ad-preview-placeholder"}`}>{excerpt || t.form.previewExcerpt}</p>
             </div>
-            <Button type="button" tabIndex={-1} size="secondary" className={card.button}>
-              {cardButton}
-            </Button>
+            {cardButton && (
+              <Button type="button" tabIndex={-1} size="secondary" className={card.button}>
+                {cardButton}
+              </Button>
+            )}
           </div>
         </article>
       </div>

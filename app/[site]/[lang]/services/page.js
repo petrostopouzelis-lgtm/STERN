@@ -5,7 +5,8 @@ import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { isStaticExport } from "@/lib/static-export";
 import { getServicesContent } from "@/content/services";
-import { getCarePosts } from "@/content/care-posts";
+import { getCarePosts, servicePagesOpen } from "@/content/care-posts";
+import Accordion from "@/components/Accordion/Accordion";
 import Hero from "@/components/Hero/Hero";
 import Logo from "@/components/Logo/Logo";
 import Panel from "@/components/Panel/Panel";
@@ -35,7 +36,8 @@ export default async function ServicesPage({ params }) {
       <Hero variant="page" image="/images/services/hero.png" title={[t.hero.title]} lead={t.hero.lead} text={t.hero.text} className={styles.hero} />
 
       {/* How we care: the services in a fixed-height scroll box, as in Figma.
-          Each card shows its post's title and summary and links to the post;
+          Each card shows its post's title and summary and, while the service
+          pages are switched on (/admin/care), links to the post;
           the icon side alternates (left, right, left …). */}
       <section className={`container ${styles.howWeCare}`} aria-labelledby="services-how">
         <div className={styles.head}>
@@ -49,7 +51,7 @@ export default async function ServicesPage({ params }) {
           {isStaticExport ? (
             <LiveServiceCards initial={posts} button={t.howWeCare.button} lang={lang} />
           ) : (
-            <ServiceCards posts={posts} button={t.howWeCare.button} lang={lang} />
+            <ServiceCards posts={posts} button={t.howWeCare.button} linked={await servicePagesOpen()} lang={lang} />
           )}
         </ScrollArea>
       </section>
@@ -76,12 +78,13 @@ export default async function ServicesPage({ params }) {
                   </p>
                 ))}
               </div>
-              {/* not in Figma: the client's three kinds of counselling */}
+              {/* not in Figma: the client's three kinds of counselling, as the care pages' accordions */}
               <ul className={styles.topics}>
                 {t.consultation.topics.map((topic) => (
-                  <li key={topic.title} className={styles.topic}>
-                    <h3 className="header-secondary">{topic.title}</h3>
-                    <p className="content-main">{topic.text}</p>
+                  <li key={topic.title}>
+                    <Accordion title={topic.title} headingLevel={3}>
+                      <p>{topic.text}</p>
+                    </Accordion>
                   </li>
                 ))}
               </ul>

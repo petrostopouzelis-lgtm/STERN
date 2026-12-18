@@ -1,7 +1,7 @@
 "use client";
 
 import { useLiveContent } from "@/lib/live-content";
-import { localizeCare, localizeOpenings, localizePosts } from "@/lib/localize";
+import { localizeCareLinks, localizeOpenings, localizePosts } from "@/lib/localize";
 import { siteMapGroups } from "@/lib/site-map";
 import SiteMap from "./SiteMap";
 
@@ -14,7 +14,7 @@ export default function LiveSiteMap({ care, lang, ...pages }) {
   const live = useLiveContent();
   const content =
     live.status === "ready"
-      ? { news: localizePosts(live.news, lang), jobs: localizeOpenings(live, lang), care: localizeCare(live.care, lang) }
+      ? { news: localizePosts(live.news, lang), jobs: localizeOpenings(live, lang), care: localizeCareLinks(live, lang) }
       : { news: [], jobs: [], care };
   return <SiteMap groups={siteMapGroups({ ...pages, ...content, lang })} />;
 }

@@ -520,6 +520,62 @@
   color: inherit;
 }
 
+/* ---------- switch ---------- */
+
+.ad-switchrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 16px;
+  padding: 16px 20px;
+}
+
+.ad-switch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--control-h);
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ad-switch-track {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--faint);
+  transition: background 0.15s ease;
+}
+
+.ad-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface);
+  transition: transform 0.15s ease;
+}
+
+.ad-switch[aria-checked="true"] .ad-switch-track {
+  background: var(--brand);
+}
+
+.ad-switch[aria-checked="true"] .ad-switch-track::after {
+  transform: translateX(16px);
+}
+
 /* ---------- panels ---------- */
 
 .ad-overview {

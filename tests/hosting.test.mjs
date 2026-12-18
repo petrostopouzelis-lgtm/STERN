@@ -58,6 +58,7 @@ class Client {
 const visitor = new Client();
 const admin = new Client();
 const photo = (name = "photo.jpg", type = "image/jpeg", content = PHOTO) => new File([content], name, { type });
+const draw = async (address) => (await promisify(execFile)(CHROME, ["--headless=new", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=8000", "--dump-dom", BASE + address], { maxBuffer: 1e8 })).stdout;
 const api = async () => JSON.parse((await visitor.get("/api/content.php")).text);
 const keep = (name, html) => {
   if (!PAGES_DIR) return;
@@ -83,7 +84,7 @@ const entry = (more = {}) => ({
 /* ---------- static pages ---------- */
 
 test("pages, redirects and 404 pages", async () => {
-  for (const [address, text] of [["/", '<html lang="de"'], ["/aktuelles", '<html lang="de"'], ["/en", '<html lang="en"'], ["/en/news", '<html lang="en"'], ["/sitemap", 'href="/leistungen/basic-care"'], ["/en/site-map", 'href="/en/services/basic-care"'], ["/datenschutz", "Datenschutzerklärung"], ["/impressum", "DDG"], ["/cookie-richtlinie", "stern-a11y"], ["/barrierefreiheit", "BFSG"], ["/en/feedback", "mailto:"], ["/robots.txt", "Sitemap:"]]) {
+  for (const [address, text] of [["/", '<html lang="de"'], ["/aktuelles", '<html lang="de"'], ["/en", '<html lang="en"'], ["/en/news", '<html lang="en"'], ["/sitemap", 'href="/leistungen"'], ["/en/site-map", 'href="/en/services"'], ["/datenschutz", "Datenschutzerklärung"], ["/impressum", "DDG"], ["/cookie-richtlinie", "stern-a11y"], ["/barrierefreiheit", "BFSG"], ["/en/feedback", "mailto:"], ["/robots.txt", "Sitemap:"]]) {
     const { status, text: body } = await visitor.get(address);
     assert.equal(status, 200, address);
     assert.ok(body.includes(text), address);
@@ -218,7 +219,6 @@ test("the post's page has its own title, preview and structured data", async () 
 });
 
 test("a browser draws lists and posts from the database", { skip: !CHROME }, async () => {
-  const draw = async (address) => (await promisify(execFile)(CHROME, ["--headless=new", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=8000", "--dump-dom", BASE + address], { maxBuffer: 1e8 })).stdout;
   assert.match(await draw("/aktuelles"), /<h2[^>]*>Größe &amp; "Ä" &lt;\/script&gt;&lt;b&gt;/);
   const page = await draw("/aktuelles/own-post");
   assert.match(page, /<h1[^>]*>Größe &amp; "Ä" &lt;\/script&gt;&lt;b&gt;<\/h1>/);
@@ -302,6 +302,31 @@ test("internships: their own list, the jobs' addresses", async () => {
   assert.match((await visitor.get("/sitemap.xml")).text, /\/karriere\/praktikum<\/loc>/);
   await admin.post(list, { action: "delete", slug: "praktikum" });
   assert.equal((await visitor.get("/karriere/praktikum")).status, 404);
+});
+
+test("the care services' own pages are switched on and off together", async () => {
+  const list = "/admin/?type=care";
+  const address = "/leistungen/basic-care";
+  const check = async (open) => {
+    assert.equal((await api()).servicePages, open);
+    assert.equal((await api()).care.length, 7, "the cards stay");
+    for (const one of [address, "/en/services/basic-care"]) assert.equal((await visitor.get(one)).status, open ? 200 : 404, one);
+    assert.equal((await visitor.get("/sitemap.xml")).text.includes(`${address}</loc>`), open);
+    assert.equal((await visitor.get("/leistungen")).status, 200);
+    const page = (await admin.get(list)).text;
+    assert.ok(page.includes(`role="switch" aria-checked="${open}"`));
+    assert.equal(page.includes(`href="${address}"`), open);
+    if (CHROME) for (const one of ["/", "/leistungen", "/sitemap"]) assert.equal((await draw(one)).includes(`href="${address}"`), open, one);
+  };
+  await check(false); // off to start with
+  keep("list-care-off.html", (await admin.get(list)).text);
+  assert.equal((await visitor.post(list, { action: "pages-on" }, { page: "/admin/login.php" })).location, "/admin/login.php", "not without login");
+  await check(false);
+  await admin.post(list, { action: "pages-on" });
+  await check(true);
+  await admin.post(list, { action: "pages-off" });
+  await check(false);
+  await admin.post(list, { action: "pages-on" }); // for the next test
 });
 
 test("care services are a fixed set: edited, never added, hidden or deleted", async () => {

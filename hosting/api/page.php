@@ -26,7 +26,7 @@ if (!in_array($type, TYPES, true)) {
 
 try {
     $row = find_at_address($type, $slug);
-    if (!$row || $row['hidden']) {
+    if (!$row || $row['hidden'] || ($type === 'care' && !service_pages_open())) {
         not_found($lang);
     }
     echo post_page($row, $lang);
