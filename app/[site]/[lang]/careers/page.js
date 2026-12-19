@@ -7,8 +7,10 @@ import { isStaticExport } from "@/lib/static-export";
 import { getCareersContent, getJobs } from "@/content/careers";
 import ApplicationForm from "@/components/ApplicationForm/ApplicationForm";
 import Button from "@/components/Button/Button";
+import Benefits from "./Benefits";
 import JobList from "./JobList";
 import LiveJobList from "./LiveJobList";
+import TrainingCards from "./TrainingCards";
 import styles from "./page.module.css";
 
 /* Careers page (Figma "STERN Careers"). Text and jobs: content/careers.js */
@@ -22,7 +24,7 @@ export async function generateMetadata({ params }) {
 export default async function CareersPage({ params }) {
   const { lang } = await params;
   const t = brandText(getCareersContent(lang), await getBrand());
-  const list = { openings: t.openings, by: t.by, button: t.button };
+  const list = { openings: t.openings, by: t.by, button: t.button, kinds: t.kinds };
 
   return (
     <>
@@ -53,6 +55,25 @@ export default async function CareersPage({ params }) {
 
       {/* Job openings */}
       {isStaticExport ? <LiveJobList t={list} lang={lang} /> : <JobList jobs={await getJobs(lang)} t={list} lang={lang} />}
+
+      {/* Benefits and the two trainings compared (not in Figma) */}
+      <section className={`container ${styles.openings}`} aria-labelledby="careers-benefits">
+        <h2 id="careers-benefits" className="title-secondary">
+          {t.benefits.title}
+        </h2>
+        <Benefits items={t.benefits.items} />
+      </section>
+      <section className={`container ${styles.openings}`} aria-labelledby="careers-training">
+        <div className={styles.sectionHead}>
+          <h2 id="careers-training" className="title-secondary">
+            {t.training.title}
+          </h2>
+          <p className={styles.justified}>{t.training.text}</p>
+        </div>
+        <TrainingCards columns={t.training.columns} rows={t.training.rows} />
+        <h3 className="header-main">{t.training.benefitsTitle}</h3>
+        <Benefits items={t.training.benefits} />
+      </section>
 
       {/* Application */}
       <section id="apply" className={`container ${styles.apply}`} aria-labelledby="careers-apply">

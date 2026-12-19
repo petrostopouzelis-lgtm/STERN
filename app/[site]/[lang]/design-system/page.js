@@ -1,6 +1,8 @@
 import { href } from "@/lib/routes";
 import { partnersOf } from "@/config/brands";
 import { getBrand } from "@/lib/brand";
+import { getNewsContent } from "@/content/news";
+import NewsList from "../news/NewsList";
 import Logo from "@/components/Logo/Logo";
 import Icon, { ICON_SIZES } from "@/components/Icon/Icon";
 import Button from "@/components/Button/Button";
@@ -294,6 +296,10 @@ export default async function DesignSystemPage({ params }) {
             buttonLabel="Learn More"
           />
         </div>
+      </Section>
+
+      <Section title="News page without posts" figma="not in Figma (components/EmptyState, news/NewsList.js)">
+        <NewsList posts={[]} t={getNewsContent(lang)} lang={lang} />
       </Section>
 
       <Section title="Accordions" figma="Frame 131 (care pathway pages), Relief / Read More (care-rights articles)">

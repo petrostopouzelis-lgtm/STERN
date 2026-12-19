@@ -97,7 +97,8 @@
 /* two columns that open independently (as in Figma: two stacks, not rows) */
 .topicColumns {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* minmax(0, ...): a long word in an accordion must not widen its column past the page */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: var(--space-m);
 }
@@ -311,7 +312,7 @@
   }
 
   .topicColumns {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* Figma mobile frame: this title is left-aligned (the text under it is centred) */

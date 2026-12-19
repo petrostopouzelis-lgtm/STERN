@@ -13,7 +13,7 @@ const contact = {
       text: "Egal, ob Sie dringende Unterstützung benötigen, eine Beratung buchen möchten oder einfach eine Frage haben – unser Team ist bereit, Ihnen zuzuhören und Sie zu unterstützen.",
       emergency: "24/7 Notrufnummer:",
     },
-    labels: { email: "Email:", phone: "Telefon:", fax: "Fax:" },
+    labels: { email: "E-Mail:", phone: "Telefon:", fax: "Telefax:", mobile: "Mobil:" },
     form: {
       title: "Senden Sie uns eine Nachricht",
       text: "Schreiben Sie lieber, anstatt anzurufen? Füllen Sie das folgende Formular aus und wir melden uns innerhalb eines Werktages bei Ihnen zurück.",
@@ -54,7 +54,7 @@ const contact = {
       text: "Whether you need urgent support, want to book a consultation, or simply have a question, our team is ready to listen and guide you.",
       emergency: "24/7 Emergency Line:",
     },
-    labels: { email: "Email:", phone: "Phone:", fax: "Fax:" },
+    labels: { email: "Email:", phone: "Phone:", fax: "Fax:", mobile: "Mobile:" },
     form: {
       title: "Send us a Message",
       text: "Prefer writing to calling? Fill out the form below and we’ll get back to you within one working day.",

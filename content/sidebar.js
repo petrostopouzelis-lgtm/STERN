@@ -2,12 +2,13 @@
  * "Other Posts" box next to news, job and care service posts (Figma component
  * "Frame 129"), German and English as in the Figma post pages. The "Care"
  * group lists the care service posts under their own titles (edited in
- * /admin, the same titles as the cards on the Services page).
+ * /admin, the same titles as the cards on the Services page), and is left out
+ * while their pages are switched off.
  */
 
 import { sidebarGroups } from "@/lib/localize";
 import { getPosts } from "@/content/news";
-import { getCarePosts } from "@/content/care-posts";
+import { getCareLinks } from "@/content/care-posts";
 
 const sidebar = {
   de: {
@@ -34,6 +35,6 @@ export function getSidebarContent(lang) {
 
 /** Figma link groups: the 4 newest news posts, the two rights pages and the care service posts. */
 export async function getSidebarGroups(lang) {
-  const [posts, care] = await Promise.all([getPosts(lang), getCarePosts(lang)]);
+  const [posts, care] = await Promise.all([getPosts(lang), getCareLinks(lang)]);
   return sidebarGroups(getSidebarContent(lang), posts, care, lang);
 }

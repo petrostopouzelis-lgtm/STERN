@@ -1,10 +1,13 @@
 <?php
-/** News posts, jobs and care services in the database. */
+/** News posts, jobs, internships and care services in the database. */
 declare(strict_types=1);
 
 require_once __DIR__ . '/core.php';
 
-const TYPES = ['news', 'jobs', 'care'];
+const TYPES = ['news', 'jobs', 'internships', 'care'];
+
+/** Both are on the Careers page and share its addresses (/karriere/…). */
+const OPENINGS = ['jobs', 'internships'];
 
 /** Columns the admin and the installer write (updated_at and id are the database's). */
 const ITEM_COLUMNS = [
@@ -31,6 +34,17 @@ function find_item(string $type, string $slug): ?array
     return query('SELECT * FROM ' . table('items') . ' WHERE type = ? AND slug = ?', [$type, $slug])->fetch() ?: null;
 }
 
+/** The item at a public address: for a job also among the internships, and the other way round. */
+function find_at_address(string $type, string $slug): ?array
+{
+    foreach (in_array($type, OPENINGS, true) ? OPENINGS : [$type] as $one) {
+        if ($row = find_item($one, $slug)) {
+            return $row;
+        }
+    }
+    return null;
+}
+
 /**
  * The care services, as getCareEntries() in content/care-posts.js: the fixed set
  * of the build, each with its text from the database once it has been edited and
@@ -42,8 +56,39 @@ function care_items(): array
     $rows = array_column(query('SELECT * FROM ' . table('items') . " WHERE type = 'care'")->fetchAll(), null, 'slug');
     return array_map(function (array $item) use ($rows): array {
         $row = $rows[$item['slug']] ?? ['id' => null, 'updated_at' => null] + seed_row('care', $item);
-        return ['hidden' => 0] + $row; // always shown, the home page links to each of them
+        return ['hidden' => 0] + $row; // always shown: each is a card on the Services page
     }, seed('care'));
+}
+
+/**
+ * Do the care services have their own pages? A switch in the admin, off to start
+ * with (servicePages in config/settings.js). Off: no links to them, and their
+ * addresses show the 404 page. The table is missing on a site set up before there were switches.
+ */
+function service_pages_open(): bool
+{
+    try {
+        return query('SELECT value FROM ' . table('settings') . " WHERE name = 'service_pages'")->fetchColumn() === '1';
+    } catch (PDOException $error) {
+        if (table_missing($error)) {
+            return false;
+        }
+        throw $error;
+    }
+}
+
+function save_service_pages(bool $open): void
+{
+    $save = fn () => query('REPLACE INTO ' . table('settings') . " (name, value) VALUES ('service_pages', ?)", [$open ? '1' : '0']);
+    try {
+        $save();
+    } catch (PDOException $error) {
+        if (!table_missing($error)) {
+            throw $error;
+        }
+        create_tables();
+        $save();
+    }
 }
 
 /** The build's start content of one kind, in the item shape of lib/store.js. */
@@ -62,7 +107,7 @@ function seed_row(string $type, array $item): array
         'slug' => $item['slug'],
         'image' => $item['image'],
         'hidden' => 0,
-        'mock' => 1,
+        'mock' => $type === 'care' || !empty($item['mock']) ? 1 : 0,
         'author' => $item['author'] ?? '',
         'item_date' => $item['date'] ?? null,
         'contact_name' => $item['contact']['name']['de'] ?? '',
@@ -131,12 +176,12 @@ function public_item(array $row): array
     return $item + ['de' => $language('de'), 'en' => $language('en')];
 }
 
-/** Everything the website shows: { news, jobs, care } */
+/** Everything the website shows: { news, jobs, internships, care, servicePages } */
 function public_content(): array
 {
     $content = [];
     foreach (TYPES as $type) {
         $content[$type] = array_map('public_item', list_items($type));
     }
-    return $content;
+    return $content + ['servicePages' => service_pages_open()];
 }

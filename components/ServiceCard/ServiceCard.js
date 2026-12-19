@@ -8,6 +8,7 @@ import styles from "./ServiceCard.module.css";
  *
  * iconSide  "start" icon left, button left | "end" icon right, button right
  *           Phones always show the icon on top and a full-width button.
+ * href      without it the card has no button
  *
  *   <ServiceCard id="treatment-care" icon="treatment-care" title="…" text="…" buttonLabel="Read More" href="…" />
  */
@@ -25,9 +26,11 @@ export default function ServiceCard({ id, icon, title, text, buttonLabel, href, 
         </Heading>
         <p className={styles.text}>{text}</p>
         {/* "Read More" alone is ambiguous in a list of links, so the title is added for screen readers */}
-        <Button href={href} className={styles.button} aria-describedby={titleId}>
-          {buttonLabel}
-        </Button>
+        {href && (
+          <Button href={href} className={styles.button} aria-describedby={titleId}>
+            {buttonLabel}
+          </Button>
+        )}
       </div>
     </article>
   );

@@ -59,6 +59,20 @@ function query(string $sql, array $values = []): PDOStatement
     return $statement;
 }
 
+function table_missing(PDOException $error): bool
+{
+    return $error->getCode() === '42S02';
+}
+
+/** Creates the tables that aren't there yet. */
+function create_tables(): void
+{
+    $sql = preg_replace('/^--.*$/m', '', (string) file_get_contents(__DIR__ . '/schema.sql'));
+    foreach (array_filter(array_map('trim', explode(';', $sql))) as $statement) {
+        db()->exec(str_replace('{prefix}', table(''), $statement));
+    }
+}
+
 /** Text -> safe in HTML, also inside attributes. */
 function h(mixed $text): string
 {

@@ -16,6 +16,11 @@
 }
 
 /* Figma "Frame 9": 56px top/bottom, 40px between the cards */
+/* linked from the docs (/design-system#news-empty): not hidden by the fixed header */
+.empty {
+  scroll-margin-top: 160px;
+}
+
 .posts {
   display: flex;
   flex-direction: column;
@@ -23,6 +28,25 @@
   margin-block: 0;
   padding: var(--space-xl) 0;
   list-style: none;
+}
+
+/* under the empty state: the home page's three closing cards */
+.meanwhile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-m);
+}
+
+@media (max-width: 767px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 1199px) {

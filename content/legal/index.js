@@ -5,6 +5,11 @@ import { cookies } from "./cookies";
 import { legalNotice } from "./legal-notice";
 import { privacy } from "./privacy";
 
+/* links in the text's own format (see below); telLink: from a German number as printed */
+const phoneLink = (phone) => `[${phone.label}](${phone.href})`;
+const mailLink = (email) => `[${email}](mailto:${email})`;
+const telLink = (label) => `[${label}](tel:+49${label.replace(/\D/g, "").slice(1)})`;
+
 /**
  * Texts of the legal pages. Not in Figma. DRAFTS: written for what this site
  * does, to be checked by the client and a lawyer (docs/legal-review.md).
@@ -26,9 +31,15 @@ export function getLegalText(key, brand, lang) {
     name: facts.legalName || `${brand.companyName} [[${l === "en" ? "exact company name and legal form" : "genaue Firma und Rechtsform"}]]`,
     street: c.street,
     city: c.city,
-    phone: `[${c.phone.label}](${c.phone.href})`,
+    phone: phoneLink(c.phone),
+    phones: [c.phone, c.phone2].filter(Boolean).map(phoneLink).join(", "),
+    mobile: c.mobile && phoneLink(c.mobile),
     fax: c.fax,
-    email: `[${c.email}](mailto:${c.email})`,
+    email: mailLink(c.email),
+    supervisorContact: facts.supervisor && {
+      phones: facts.supervisor.phones.map(telLink).join(", "),
+      email: mailLink(facts.supervisor.email),
+    },
     authorities,
     link: (route) => href(route, l),
   });

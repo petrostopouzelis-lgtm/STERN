@@ -41,7 +41,7 @@ export default async function JobPostTemplate({ params }) {
       <PostNoScript />
       <LiveJobPost
         company={{ name: (lang === "en" && brand.companyNameEn) || brand.companyName, street: brand.contact.street, city: brand.contact.city }}
-        t={{ post: t.post, by: t.by }}
+        t={{ post: t.post, by: t.by, kinds: t.kinds }}
         s={getSidebarContent(lang)}
         lang={lang}
       />

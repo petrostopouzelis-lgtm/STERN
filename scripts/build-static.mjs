@@ -44,6 +44,7 @@ async function build(brand) {
   const dest = at("deploy", brand);
   const data = JSON.parse(await readFile(path.join(out, "build-data.json"), "utf8"));
   const posts = { news: data.routes.news, jobs: data.routes.careers, care: data.routes.services };
+  const addresses = { ...posts, internships: posts.jobs }; // among the jobs: same addresses, same page (api/page.php)
   await rm(dest, { recursive: true, force: true });
 
   // the PHP side first (without a local config.php, which belongs to one host)
@@ -84,7 +85,7 @@ async function build(brand) {
     JSON.stringify(
       {
         ...data.brand,
-        paths: Object.fromEntries(Object.entries(posts).map(([type, route]) => [type, { de: `/${route.de}`, en: `/en/${route.slug}` }])),
+        paths: Object.fromEntries(Object.entries(addresses).map(([type, route]) => [type, { de: `/${route.de}`, en: `/en/${route.slug}` }])),
       },
       null,
       2

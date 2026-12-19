@@ -10,6 +10,6 @@ import ServiceCards from "./ServiceCards";
  * shown if the content can't be loaded.
  */
 export default function LiveServiceCards({ initial, button, lang }) {
-  const { status, care } = useLiveContent();
-  return <ServiceCards posts={status === "ready" ? localizeCare(care, lang) : initial} button={button} lang={lang} pending={status === "loading"} />;
+  const { status, care, servicePages } = useLiveContent();
+  return <ServiceCards posts={status === "ready" ? localizeCare(care, lang) : initial} button={button} linked={servicePages} lang={lang} pending={status === "loading"} />;
 }

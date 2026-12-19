@@ -12,9 +12,12 @@ import Divider from "@/components/Divider/Divider";
 import Logo from "@/components/Logo/Logo";
 import LocationsMap from "@/components/LocationsMap/LocationsMap";
 import Panel from "@/components/Panel/Panel";
-import ServiceTile from "@/components/ServiceTile/ServiceTile";
 import CtaCard from "@/components/CtaCard/CtaCard";
 import LanguagesBox from "@/components/LanguagesBox/LanguagesBox";
+import { servicePagesOpen } from "@/content/care-posts";
+import { isStaticExport } from "@/lib/static-export";
+import LiveServiceTiles from "./LiveServiceTiles";
+import ServiceTiles from "./ServiceTiles";
 import styles from "./page.module.css";
 
 /* Home page (Figma "STERN Landing Page - Standard PC"). Text: content/home.js */
@@ -45,6 +48,7 @@ export default async function HomePage({ params }) {
   const locationsHref = href("locations", lang);
   const [left, right] = partnersOf(brand);
   const partnerHref = (partner) => homeUrlFor(partner, lang);
+  const tiles = SERVICE_TILES.map(({ key, icon }) => ({ icon, label: t.services.tiles[key] }));
 
   return (
     <>
@@ -139,18 +143,7 @@ export default async function HomePage({ params }) {
           </div>
           <Divider />
           <p className={`content-main ${styles.justified}`}>{t.services.text}</p>
-          <ul className={styles.tiles}>
-            {SERVICE_TILES.map((tile) => (
-              <li key={tile.key}>
-                <ServiceTile
-                  href={href("services", lang, tile.icon)}
-                  icon={tile.icon}
-                  label={t.services.tiles[tile.key]}
-                  className={styles.tile}
-                />
-              </li>
-            ))}
-          </ul>
+          {isStaticExport ? <LiveServiceTiles tiles={tiles} lang={lang} /> : <ServiceTiles tiles={tiles} linked={await servicePagesOpen()} lang={lang} />}
         </Panel>
       </section>
 

@@ -1,0 +1,24 @@
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: var(--type-content-small-size);
+  font-weight: 700;
+  line-height: var(--line-height-content);
+  color: var(--color-white);
+}
+
+/* the text shade of the brand colour: white on it is readable for all three companies */
+.brand {
+  background: var(--color-primary-text);
+}
+
+.light {
+  background: var(--color-primary-light);
+  color: var(--color-black);
+}
+
+/* high contrast: the light colour becomes the dark one (tokens.css) */
+:global(:root[data-contrast="high"]) .light {
+  color: var(--color-white);
+}

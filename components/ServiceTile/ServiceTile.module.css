@@ -1,7 +1,7 @@
 /* Hover (Figma): gradient with a white 4px border, bold label. The gradient and
    the border sit on two layers behind the content that fade in, because a
    gradient can't be animated as a background; the label's weight eases with
-   DM Sans' variable weight axis. */
+   DM Sans' variable weight axis. Links only: a tile without a page stays still. */
 
 .tile {
   position: relative;
@@ -41,8 +41,8 @@
   box-shadow: inset 0 0 0 4px var(--color-white);
 }
 
-.tile:hover::before,
-.tile:hover::after,
+a.tile:hover::before,
+a.tile:hover::after,
 .tile:focus-visible::before,
 .tile:focus-visible::after {
   opacity: 1;
@@ -69,7 +69,7 @@
   overflow-wrap: anywhere;
 }
 
-.tile:hover .label,
+a.tile:hover .label,
 .tile:focus-visible .label {
   font-weight: 700;
 }

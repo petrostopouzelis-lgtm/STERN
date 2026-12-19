@@ -42,6 +42,19 @@ export const ICON_SIZES = {
   "home-adaptation": [63, 58],
   "additional-services": [55, 56],
   news: [63, 56],
+  "hand-heart": [64, 64], // Figma icons "caretaker"
+  "heart-pulse": [64, 64], // Figma icons "care receiver"
+  // careers benefits (Figma icons "dumbell", "langs", "study", "hands heart" …, with their 64px frame)
+  dumbbell: [64, 64],
+  translate: [64, 64],
+  "graduation-cap": [64, 64],
+  book: [64, 64],
+  stethoscope: [64, 64],
+  gift: [64, 64],
+  sun: [64, 64],
+  snowflake: [64, 64],
+  "trend-up": [64, 64],
+  "heart-handshake": [64, 64],
   home: [56, 53],
   "mobile-service": [56, 39],
 };

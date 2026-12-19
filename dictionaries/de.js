@@ -9,6 +9,7 @@ const de = {
   nav: {
     about: "Über uns",
     services: "Unsere Leistungen",
+    resources: "Ressourcen", // menu with the news and the forms (content/resources.js), not in Figma
     news: "Aktuelles",
     contact: "Kontakt",
     careers: "Karriere",

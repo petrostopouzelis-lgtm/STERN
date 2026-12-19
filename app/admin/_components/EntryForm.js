@@ -4,7 +4,7 @@ import { startTransition, useActionState, useEffect, useMemo, useRef, useState }
 import Link from "next/link";
 import { jobBodyText } from "@/lib/rich-text";
 import { slugify } from "@/lib/slug";
-import { createJob, createNews, updateJob, updateNews } from "../actions";
+import { createInternship, createJob, createNews, updateInternship, updateJob, updateNews } from "../actions";
 import { fill } from "../_lib/dictionary";
 import Field from "./Field";
 import Icon from "./Icon";
@@ -13,16 +13,25 @@ import Preview from "./Preview";
 import RichTextField from "./RichTextField";
 
 /* Words that appear on the site itself, so they follow the content language
-   (the language tab), not the admin's language. s1 / s2: the two headings a new
-   job's text starts with (Figma job post). */
+   (the language tab), not the admin's language. headings: what a new job's or
+   internship's text starts with, as in the client's listings; tags: the label on the card. */
 const SITE_WORDS = {
-  de: { cardButton: "Mehr erfahren", s1: "Ihr Profil", s2: "Ihre Aufgaben" },
-  en: { cardButton: "Learn More", s1: "Your profile", s2: "Your tasks" },
+  de: {
+    cardButton: "Mehr erfahren",
+    headings: { jobs: ["Dein Profil", "Deine Aufgaben"], internships: ["Deine Ausbildung auf einen Blick", "Das bringst du mit"] },
+    tags: { jobs: "Job", internships: "Ausbildung" },
+  },
+  en: {
+    cardButton: "Learn More",
+    headings: { jobs: ["Your profile", "Your tasks"], internships: ["Your training at a glance", "What you bring"] },
+    tags: { jobs: "Job", internships: "Internship" },
+  },
 };
 const LANGS = ["de", "en"];
-const ACTIONS = { news: { create: createNews, update: updateNews }, jobs: { create: createJob, update: updateJob } };
-const LIST = { news: "/admin/news", jobs: "/admin/careers" };
-const BASE = { news: { de: "/aktuelles/", en: "/en/news/" }, jobs: { de: "/karriere/", en: "/en/careers/" } };
+const ACTIONS = { news: { create: createNews, update: updateNews }, jobs: { create: createJob, update: updateJob }, internships: { create: createInternship, update: updateInternship } };
+const LIST = { news: "/admin/news", jobs: "/admin/careers", internships: "/admin/internships" };
+const CAREERS = { de: "/karriere/", en: "/en/careers/" };
+const BASE = { news: { de: "/aktuelles/", en: "/en/news/" }, jobs: CAREERS, internships: CAREERS };
 
 /* while typing an address: lowercase, umlauts spelled out, anything else a hyphen
    (the trailing hyphen stays so "neues-" can be typed; slugify tidies up on send) */
@@ -47,9 +56,9 @@ function initialValues(kind, today, entry) {
     const text = entry?.[l] || {};
     Object.assign(values, { [`${l}_title`]: text.title || "", [`${l}_excerpt`]: text.excerpt || "" });
     if (kind === "news") Object.assign(values, { [`${l}_lead`]: text.lead || "", [`${l}_body`]: text.body || "" });
-    else values[`${l}_body`] = entry ? jobBodyText(text.body) : `## ${SITE_WORDS[l].s1}\n\n## ${SITE_WORDS[l].s2}`;
+    else values[`${l}_body`] = entry ? jobBodyText(text.body) : SITE_WORDS[l].headings[kind].map((heading) => `## ${heading}`).join("\n\n");
   }
-  if (kind === "jobs")
+  if (kind !== "news")
     Object.assign(values, {
       contact_name: entry?.contact?.name?.de || "",
       contact_phone: entry?.contact?.mobile?.label || "",
@@ -59,7 +68,7 @@ function initialValues(kind, today, entry) {
 }
 
 /**
- * The form for a news post (kind "news") or job ("jobs"), new or existing
+ * The form for a news post (kind "news"), job ("jobs") or internship ("internships"), new or existing
  * (entry: the stored item). Shared details and the image on top, the text per
  * language in tabs, a live preview beside it and the save bar at the bottom.
  * Editing keeps the address and, unless a new one is chosen, the image.
@@ -262,7 +271,7 @@ export default function EntryForm({ kind, today, t, siteUrl, siteName, entry }) 
           </div>
         </section>
 
-        {kind === "jobs" && (
+        {kind !== "news" && (
           <section className="ad-panel ad-formsec" aria-labelledby="sec-contact">
             <div className="ad-formsec-head">
               <h2 id="sec-contact" className="ad-panel-title">
@@ -311,7 +320,7 @@ export default function EntryForm({ kind, today, t, siteUrl, siteName, entry }) 
 
           {LANGS.map((l) => (
             <div key={l} id={`panel-${l}`} role="tabpanel" aria-labelledby={`tab-${l}`} hidden={tab !== l} lang={l} className="ad-textfields">
-              {field(`${l}_title`, kind === "news" ? { label: tf.title } : { label: tf.jobTitle, hint: tf.jobTitleHint })}
+              {field(`${l}_title`, kind === "news" ? { label: tf.title } : { label: tf[`${kind}Name`], hint: tf[`${kind}NameHint`] })}
               {field(`${l}_excerpt`, { type: "textarea", label: tf.excerpt, hint: tf.excerptHint, rows: 3, counter: true })}
               {kind === "news" ? (
                 <>
@@ -319,7 +328,7 @@ export default function EntryForm({ kind, today, t, siteUrl, siteName, entry }) 
                   {richField(`${l}_body`, { label: tf.body, hint: tf.bodyHint, optional: true })}
                 </>
               ) : (
-                richField(`${l}_body`, { label: tf.body, hint: tf.jobBodyHint, optional: true })
+                richField(`${l}_body`, { label: tf.body, hint: tf[`${kind}BodyHint`], optional: true })
               )}
             </div>
           ))}
@@ -340,6 +349,7 @@ export default function EntryForm({ kind, today, t, siteUrl, siteName, entry }) 
           siteName={siteName}
           t={t}
           cardButton={SITE_WORDS[tab].cardButton}
+          tag={SITE_WORDS[tab].tags[kind]}
         />
       </aside>
 

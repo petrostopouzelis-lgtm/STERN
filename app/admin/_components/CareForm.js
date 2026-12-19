@@ -37,7 +37,7 @@ function initialValues(entry) {
  * at the bottom. Checked here first and again on the server.
  *   entry: { slug, image, de: { title, excerpt, lead, body }, en: { … } }
  */
-export default function CareForm({ entry, t, siteUrl, siteName }) {
+export default function CareForm({ entry, pagesOn, t, siteUrl, siteName }) {
   const [state, dispatch, pending] = useActionState(updateCare, null);
   const initial = useMemo(() => initialValues(entry), [entry]);
   const [values, setValues] = useState(initial);
@@ -161,7 +161,7 @@ export default function CareForm({ entry, t, siteUrl, siteName }) {
                 <div className="ad-field-label">
                   <span>{tc.address}</span>
                 </div>
-                <p className="ad-hint">{tc.addressHint}</p>
+                <p className="ad-hint">{pagesOn ? tc.addressHint : tc.addressHintOff}</p>
                 <p className="ad-readonly ad-num">/leistungen/{entry.slug}</p>
                 <p className="ad-hint ad-num">/en/services/{entry.slug}</p>
               </div>
@@ -222,7 +222,7 @@ export default function CareForm({ entry, t, siteUrl, siteName }) {
           siteUrl={siteUrl}
           siteName={siteName}
           t={t}
-          cardButton={CARD_BUTTON[tab]}
+          cardButton={pagesOn ? CARD_BUTTON[tab] : null}
         />
       </aside>
 

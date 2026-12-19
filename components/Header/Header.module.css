@@ -49,8 +49,9 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  /* 56px as in Figma, tighter on narrow screens; items wrap when the text-size slider is high */
-  gap: var(--space-xs) clamp(var(--space-m), 3.9vw, var(--space-xl));
+  /* 56px as in Figma where there is room, tighter on narrow screens (the German items
+     and the Resources arrow need 616px); items wrap when the text-size slider is high */
+  gap: var(--space-xs) clamp(var(--space-s), calc((100vw - 1110px) / 4), var(--space-xl));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -80,10 +81,86 @@
 }
 
 .navLink:hover,
+.menuTrigger:hover .navLink,
+.menuActive .navLink,
 .navLink[aria-current="page"] {
   color: var(--color-primary-text);
   font-weight: 700;
   font-size: calc(var(--type-content-main-size) * 1.1);
+}
+
+/* ---------- Resources menu (not in Figma; as the top bar's language dropdown) ---------- */
+
+.menu {
+  position: relative;
+}
+
+.menuTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-black);
+}
+
+.menuTrigger:hover,
+.menuActive {
+  color: var(--color-primary-text);
+}
+
+/* the file's arrow points up */
+.caret {
+  transform: rotate(180deg);
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.caretOpen {
+  transform: rotate(0deg);
+}
+
+.menuPanel {
+  position: absolute;
+  top: calc(100% + var(--space-s));
+  left: 50%;
+  translate: -50% 0;
+  z-index: 40;
+  width: 24rem;
+  margin: 0;
+  padding: var(--space-xs) 0;
+  border-radius: var(--radius-standard);
+  background: var(--color-white);
+  box-shadow: var(--shadow-downwards);
+  list-style: none;
+}
+
+/* a line between the site's own pages and the links to other sites */
+.externalFirst {
+  margin-top: var(--space-xs);
+  padding-top: var(--space-xs);
+  border-top: 1px solid var(--color-light-gray);
+}
+
+.menuLink {
+  display: block;
+  padding: var(--space-xs) var(--space-s);
+  font-size: var(--type-content-secondary-size);
+  line-height: var(--line-height-content);
+  color: var(--color-black);
+  text-decoration: none;
+}
+
+.menuLink:hover,
+.menuLink[aria-current="page"] {
+  color: var(--color-primary-text);
+  font-weight: 700;
+}
+
+.menuNote {
+  display: block;
+  font-size: var(--type-content-small-size);
+  font-weight: 400;
 }
 
 .iconButton {
@@ -169,6 +246,32 @@
   box-shadow: var(--shadow-standard);
 }
 
+/* with the Resources list open the panel can be taller than a small phone */
+.mobilePanel {
+  max-width: calc(100vw - 2 * var(--page-margin));
+  max-height: calc(100dvh - 100%);
+  overflow-y: auto;
+}
+
+.mobileMenu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.mobileSublist {
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-xs) 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: right;
+}
+
+.mobileSublist .menuLink {
+  padding-inline: 0;
+}
+
 .mobileList {
   display: flex;
   flex-direction: column;
@@ -186,6 +289,7 @@
 }
 
 .mobileLink:hover,
+.menuActive .mobileLink,
 .mobileLink[aria-current="page"] {
   color: var(--color-primary-text);
   font-weight: 700;

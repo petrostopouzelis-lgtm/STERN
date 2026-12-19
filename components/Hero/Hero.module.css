@@ -83,6 +83,15 @@
   color: var(--color-background);
 }
 
+.lead {
+  font-weight: 700;
+}
+
+/* the text belongs to the line above it */
+.lead + .text {
+  margin-top: calc(var(--space-m) * -1);
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -132,6 +141,17 @@
 
 .page .content {
   gap: var(--space-xl);
+}
+
+/* with a lead the text is longer than in Figma: the fade into the page colour
+   stays below the text instead of growing with it (white text needs the photo) */
+.page.withLead {
+  --fade: 10rem;
+  padding-bottom: calc(var(--fade) + var(--space-s));
+}
+
+.page.withLead .overlay {
+  background: linear-gradient(180deg, rgba(246, 246, 238, 0) calc(100% - var(--fade)), var(--color-background) calc(100% - 2rem));
 }
 
 /* Figma: white title and text here (the home hero uses the page colour) */

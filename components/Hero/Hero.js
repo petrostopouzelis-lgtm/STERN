@@ -11,14 +11,15 @@ const PAGE_BLUR = blurLayers(10, 24.7, 87.25);
  * A progressive blur sits on top: light near the top, strongest at the bottom.
  *
  *   title    array of lines (each line is its own line break in Figma)
+ *   lead     bold line between title and text (Services page; not in Figma)
  *   text     lead paragraph
  *   actions  buttons
  *   variant  "home"  749px tall, darkened photo (home page)
  *            "page"  shorter page header, photo not darkened (Services page, Figma "Frame 87")
  */
-export default function Hero({ image, title, text, actions, variant = "home", className = "" }) {
+export default function Hero({ image, title, lead, text, actions, variant = "home", className = "" }) {
   return (
-    <section className={`${styles.hero} ${styles[variant]} ${className}`}>
+    <section className={`${styles.hero} ${styles[variant]} ${lead ? styles.withLead : ""} ${className}`}>
       <div className={styles.media} aria-hidden="true">
         <Image src={image} alt="" fill priority sizes="100vw" className={styles.image} />
         <div className={styles.overlay} />
@@ -40,6 +41,7 @@ export default function Hero({ image, title, text, actions, variant = "home", cl
             </span>
           ))}
         </h1>
+        {lead && <p className={`${styles.text} ${styles.lead}`}>{lead}</p>}
         {text && <p className={styles.text}>{text}</p>}
         {actions && <div className={styles.actions}>{actions}</div>}
       </div>

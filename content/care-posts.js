@@ -5,8 +5,10 @@
  *
  * Address: /leistungen/<slug> and /en/services/<slug> (one slug for both
  * languages, as with news posts, so the language switch keeps the post).
- * The Services page card, the home page tile and the "Other Posts" box link
- * here; the card shows the post's title and summary ("excerpt").
+ * The Services page card, the home page tile, the "Other Posts" box and the site
+ * map link here; the card shows the post's title and summary ("excerpt"). The
+ * pages can be switched off in /admin/care (servicePages, config/settings.js):
+ * then nothing links here and the addresses show the 404 page.
  *
  * Seed: the card title and text from content/services.js and a placeholder
  * photo, marked mock: true until the post is saved in /admin. "body":
@@ -14,8 +16,8 @@
  * the post page, when it differs from the summary.
  */
 
-import { getCollection } from "@/lib/store";
-import { localizeCare } from "@/lib/localize";
+import { getCollection, getSettings } from "@/lib/store";
+import { localizeCare, localizeCareLinks } from "@/lib/localize";
 import { getServicesContent } from "@/content/services";
 
 /* slug = icon name of the service; key = its key in content/services.js */
@@ -72,6 +74,17 @@ export async function getCareEntries() {
 /** The posts in one language, in card order: { slug, icon, image, mock, title, excerpt, lead, body } */
 export async function getCarePosts(lang) {
   return localizeCare(await getCareEntries(), lang);
+}
+
+/** Are the services' own pages switched on? */
+export async function servicePagesOpen() {
+  return (await getSettings()).servicePages;
+}
+
+/** The posts to link to, in one language: none while their pages are switched off. */
+export async function getCareLinks(lang) {
+  const [care, servicePages] = await Promise.all([getCareEntries(), servicePagesOpen()]);
+  return localizeCareLinks({ care, servicePages }, lang);
 }
 
 export async function getCarePost(slug, lang) {

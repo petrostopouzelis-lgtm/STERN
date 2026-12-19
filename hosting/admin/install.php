@@ -30,8 +30,8 @@ if (!$problems && $_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         create_tables();
         db()->beginTransaction();
-        if (isset($_POST['samples'])) {
-            add_samples();
+        if (isset($_POST['openings'])) {
+            add_start_content(OPENINGS);
         }
         query('INSERT INTO ' . table('users') . ' (username, password_hash) VALUES (?, ?)', [$username, password_hash($password, PASSWORD_DEFAULT)]);
         db()->commit();
@@ -50,8 +50,7 @@ if (!$problems) {
         . text_input('username', t('login.username'), $username, ['attributes' => 'autocomplete="username" maxlength="60" required'])
         . text_input('password', t('login.password'), '', ['type' => 'password', 'hint' => t('password.hint'), 'attributes' => 'autocomplete="new-password" minlength="12" required'])
         . text_input('again', t('password.again'), '', ['type' => 'password', 'attributes' => 'autocomplete="new-password" required'])
-        . '<label class="ad-check"><input type="checkbox" name="samples" value="1"><span>Beispiel-News und -Stellen aus dem Design anlegen / Add the design\'s sample posts and jobs</span></label>'
-        . '<button type="submit" class="ad-button ad-button--block">Einrichten / Set up</button></form>';
+        . '<label class="ad-check"><input type="checkbox" name="openings" value="1" checked><span>Aktuelle Stellen und Ausbildungen anlegen / Add the current jobs and internships</span></label>'        . '<button type="submit" class="ad-button ad-button--block">Einrichten / Set up</button></form>';
 }
 card_end();
 
@@ -90,25 +89,17 @@ function installed(): bool
     try {
         return (bool) query('SELECT COUNT(*) FROM ' . table('users'))->fetchColumn();
     } catch (PDOException $error) {
-        if ($error->getCode() === '42S02') { // no such table
+        if (table_missing($error)) {
             return false;
         }
         throw $error;
     }
 }
 
-function create_tables(): void
+/** The build's jobs and internships. News starts empty (posts are added in the admin). The care services need no rows: care_items(). */
+function add_start_content(array $types): void
 {
-    $sql = preg_replace('/^--.*$/m', '', (string) file_get_contents(API_DIR . '/lib/schema.sql'));
-    foreach (array_filter(array_map('trim', explode(';', $sql))) as $statement) {
-        db()->exec(str_replace('{prefix}', table(''), $statement));
-    }
-}
-
-/** The design's news posts and jobs, marked as samples. (The care services need no rows: care_items().) */
-function add_samples(): void
-{
-    foreach (['news', 'jobs'] as $type) {
+    foreach ($types as $type) {
         if (list_items($type, true)) {
             continue; // the database already has content, e.g. from another site sharing it
         }

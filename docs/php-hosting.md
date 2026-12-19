@@ -2,7 +2,7 @@
 
 For classic shared hosting such as United Domains Webspace S. The site is built on your computer into
 plain files, one folder per company, and uploaded. On the host, PHP and MySQL do what needs a server:
-`/admin` and the news, jobs and care services.
+`/admin` and the news, jobs, internships and care services.
 
 ```
 your computer                                   webspace
@@ -75,8 +75,8 @@ keeps it from being opened. Don't send it by e-mail and don't commit it.
 ### 6. Run the setup
 
 Open `https://<domain>/admin/install.php`, enter the `setup_key` and choose a username and a password of at
-least 12 characters. This creates the tables and, if you tick the box, the design's sample posts and
-jobs. Afterwards the page only leads to the login. Then empty `setup_key` in
+least 12 characters. This creates the tables and adds the current jobs and internships (first box,
+ticked) and, if you tick the second box, the design's sample news posts. Afterwards the page only leads to the login. Then empty `setup_key` in
 `api/config.php`.
 
 If the page says the `media` folder is not writable, give that folder write permission (755, or 775 if that
@@ -119,7 +119,7 @@ folder** (download it). Ask the host how often and how long it keeps backups of 
 ## Forgotten password
 
 There is no reset by e-mail. Empty the table `<prefix>users` in phpMyAdmin, set a `setup_key` again and open
-`/admin/install.php`. Posts stay; leave the sample box unticked. Ten wrong passwords lock the login for that
+`/admin/install.php`. Posts stay; untick both boxes. Ten wrong passwords lock the login for that
 visitor for 15 minutes.
 
 ## If something goes wrong
@@ -153,6 +153,9 @@ Good to know:
 - **Links load full pages** in this version. The Node version changes pages without reloading.
 - **Images** are served as they are in `public/`; there is no server to resize them. Some are 1 to 2 MB and
   should be made smaller before launch. Photos uploaded in the admin are resized to at most 2000 px.
+- **The care services' own pages** can be switched on and off at the top of Care services in the admin. They
+  are off to start with; the switch is stored in the `settings` table, which is created by itself on a site
+  that was set up before there was one.
 - **Care services** are a fixed set (`CARE_POSTS` in `content/care-posts.js`), as in the Node admin: their image
   and text can be edited, none can be added, hidden or deleted. The database only has the edited ones; the
   others show the build's text. A service added in the code therefore appears with the next upload, also on a
