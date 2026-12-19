@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/auth.php';
-
+require_once __DIR__ . '/items.php';
 /** Texts only this admin has; the rest is the Node admin's (dictionary.json, from app/admin/_lib/dictionary.js). */
 const EXTRA_TEXT = [
     'de' => [
