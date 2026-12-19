@@ -11,7 +11,8 @@
  * (components/BrandProvider).
  *
  * Colours: Figma colour styles "color/primary <company>/full | light | gradient".
- * Logos: raster files exported from Figma until the final logo files arrive.
+ * Logos: Frankfurt is still the raster export from Figma; Offenbach and Rodgau are
+ * the vector (SVG) logos from the Figma design system (19 December 2026).
  * Everything marked TODO is listed in the "missing to finalise" document.
  */
 
@@ -108,12 +109,11 @@ export const brands = {
       // High contrast mode: the same darker shade for fills too.
       primaryContrast: "#007080",
     },
-    // Figma has no white full logo for Offenbach: the footer uses the white monogram.
     logos: {
-      full: { src: "/brand/offenbach-full-primary.png", width: 340, height: 140 },
-      fullWhite: { src: "/brand/offenbach-monogram-white.png", width: 340, height: 140 },
-      monogram: { src: "/brand/offenbach-monogram-primary.png", width: 340, height: 140 },
-      monogramWhite: { src: "/brand/offenbach-monogram-white.png", width: 340, height: 140 },
+      full: { src: "/brand/offenbach-full-primary.svg", width: 142, height: 58 },
+      fullWhite: { src: "/brand/offenbach-full-white.svg", width: 142, height: 58 },
+      monogram: { src: "/brand/offenbach-monogram-primary.svg", width: 84, height: 48 },
+      monogramWhite: { src: "/brand/offenbach-monogram-white.svg", width: 84, height: 48 },
     },
   },
 
@@ -138,12 +138,11 @@ export const brands = {
       primaryText: "#0b6fa0",
       primaryContrast: "#0b6fa0", // high contrast mode: the same darker shade for fills too
     },
-    // Figma has only the monogram for Rodgau, so it stands in for the full logo.
     logos: {
-      full: { src: "/brand/rodgau-monogram-primary.png", width: 161, height: 138 },
-      fullWhite: { src: "/brand/rodgau-monogram-white.png", width: 161, height: 138 },
-      monogram: { src: "/brand/rodgau-monogram-primary.png", width: 161, height: 138 },
-      monogramWhite: { src: "/brand/rodgau-monogram-white.png", width: 161, height: 138 },
+      full: { src: "/brand/rodgau-full-primary.svg", width: 142, height: 58 },
+      fullWhite: { src: "/brand/rodgau-full-white.svg", width: 142, height: 58 },
+      monogram: { src: "/brand/rodgau-monogram-primary.svg", width: 56, height: 48 },
+      monogramWhite: { src: "/brand/rodgau-monogram-white.svg", width: 56, height: 48 },
     },
   },
 };

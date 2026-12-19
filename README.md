@@ -114,8 +114,8 @@ a darker primary for high contrast mode, and the logo files.
   same language; until the addresses are set, to `http://<company>.localhost:3000`. When the local site runs on
   another port (the production build on 3100), `components/LocalSiteLinks` moves those links to that port.
 - **Placeholders (TODO in `brands.js`):** Offenbach's and Rodgau's contact details come from the companies' current
-  websites and need confirming (Offenbach's emergency number is still Frankfurt's); the Rodgau company name is a placeholder; the logos are the raster files from Figma (Rodgau has only a monogram, Offenbach no white full
-  logo). News, jobs and care services are shared by all three sites, with one admin. The sitemap, `robots.txt` and
+  websites and need confirming (Offenbach's emergency number is still Frankfurt's); the Rodgau company name is a placeholder; Frankfurt's logos are raster files from Figma; Offenbach and Rodgau have
+  vector (SVG) logos from the Figma design system, full and monogram, in brand colour and white. News, jobs and care services are shared by all three sites, with one admin. The sitemap, `robots.txt` and
   admin previews use Frankfurt's address.
 
 ## Admin (news, jobs, internships, care services)
