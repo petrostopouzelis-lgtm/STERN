@@ -36,7 +36,7 @@ const REGIONS = [
     box: { left: "52.05%", top: "35.66%", width: "25.75%", height: "32.38%" },
     bleed: "-1.9% -2.17%",
     label: { left: "14.91%", top: "53.47%" },
-    logo: { src: "/brand/offenbach-monogram-white.png", width: 103, height: 52, size: "34.8%", shiftX: "0%" },
+    logo: { src: "/brand/offenbach-monogram-white.svg", width: 84, height: 48, size: "34.8%", shiftX: "0%" },
   },
   {
     id: "rodgau",
@@ -45,7 +45,7 @@ const REGIONS = [
     box: { left: "72.2%", top: "59.43%", width: "26.12%", height: "40.37%" },
     bleed: "-1.52% -2.14%",
     label: { left: "27.38%", top: "47.13%" },
-    logo: { src: "/brand/rodgau-monogram-white.png", width: 161, height: 138, size: "34.1%", shiftX: "0%" },
+    logo: { src: "/brand/rodgau-monogram-white.svg", width: 56, height: 48, size: "34.1%", shiftX: "0%" },
   },
 ];
 
