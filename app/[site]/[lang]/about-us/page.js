@@ -12,6 +12,7 @@ import LanguagesBox from "@/components/LanguagesBox/LanguagesBox";
 import ConsultationBanner from "@/components/ConsultationBanner/ConsultationBanner";
 import ProgressiveBlur, { blurLayers } from "@/components/ProgressiveBlur/ProgressiveBlur";
 import styles from "./page.module.css";
+import { features } from "@/config/features";
 
 /* About page (Figma "STERN About Us Page - Standard PC"). Text: content/about.js */
 
@@ -167,24 +168,27 @@ export default async function AboutPage({ params }) {
         </div>
       </section>
 
-      {/* Team + where we care, on the green-to-cream gradient */}
-      <div className={styles.gradientBand}>
-        <section className={`container ${styles.team}`} aria-labelledby="about-team">
-          <div className={styles.teamPhoto}>
-            <Image src="/images/about/team.jpg" alt="" fill sizes="(max-width: 1199px) 100vw, 556px" className={styles.teamImage} />
-          </div>
-          <div className={styles.teamText}>
-            <div className={styles.teamCopy}>
-              <h2 id="about-team" className={styles.teamTitle}>
-                {t.team.title}
-              </h2>
-              <p className={`content-main ${styles.justified}`}>{t.team.text}</p>
+      {/* Team (hidden for now) + where we care, on the green-to-cream gradient */}
+      <div className={features.team ? styles.gradientBand : `${styles.gradientBand} ${styles.noTeam}`}>
+        {/* Hidden until the team page exists: config/features.js */}
+        {features.team && (
+          <section className={`container ${styles.team}`} aria-labelledby="about-team">
+            <div className={styles.teamPhoto}>
+              <Image src="/images/about/team.jpg" alt="" fill sizes="(max-width: 1199px) 100vw, 556px" className={styles.teamImage} />
             </div>
-            <Button href={href("team", lang)} variant="outline-light" className={styles.teamButton}>
-              {t.team.button}
-            </Button>
-          </div>
-        </section>
+            <div className={styles.teamText}>
+              <div className={styles.teamCopy}>
+                <h2 id="about-team" className={styles.teamTitle}>
+                  {t.team.title}
+                </h2>
+                <p className={`content-main ${styles.justified}`}>{t.team.text}</p>
+              </div>
+              <Button href={href("team", lang)} variant="outline-light" className={styles.teamButton}>
+                {t.team.button}
+              </Button>
+            </div>
+          </section>
+        )}
 
         <section className={`container ${styles.where}`} aria-labelledby="about-where">
           <Divider className={styles.logoDivider}>

@@ -12,6 +12,7 @@ import JobList from "./JobList";
 import LiveJobList from "./LiveJobList";
 import TrainingCards from "./TrainingCards";
 import styles from "./page.module.css";
+import { features } from "@/config/features";
 
 /* Careers page (Figma "STERN Careers"). Text and jobs: content/careers.js */
 
@@ -44,11 +45,14 @@ export default async function CareersPage({ params }) {
               </div>
               <p className={styles.introBody}>{t.intro.text}</p>
             </div>
-            <div>
-              <Button href={href("team", lang)} className={styles.teamButton}>
-                {t.intro.button}
-              </Button>
-            </div>
+            {/* Hidden until the team page exists: config/features.js */}
+            {features.team && (
+              <div>
+                <Button href={href("team", lang)} className={styles.teamButton}>
+                  {t.intro.button}
+                </Button>
+              </div>
+            )}
           </div>
         </div>
       </section>

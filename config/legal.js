@@ -26,6 +26,9 @@ const shared = {
   editor: null, // a person's full name (§ 18 (2) MStV); set to false to leave the section out
   dataProtectionOfficer: null, // contact details; set to false if none has to be named
   supervisor: null, // the local office: { name, address, phones: [label], email }
+  // Only if the lawyer says § 5 (1) no. 5 DDG applies (regulated profession, docs/legal-review.md):
+  // { title: "Pflegefachfrau / Pflegefachmann", country: "Deutschland", chamber: null or "…" }. null: no section.
+  profession: null,
 };
 
 /* From the client's list of 18 December 2026 */
@@ -73,4 +76,6 @@ export const authorities = {
     url: "https://www.mlbf-barrierefrei.de",
   },
   arbitration: { url: "https://www.schlichtungsstelle-bgg.de" },
+  // Free advice line as given by the Federal Ministry of Health (February 2026); used on the feedback page
+  patientAdvice: { name: "Unabhängige Patientenberatung Deutschland (UPD)", phone: "0800 011 77 22", url: "https://patientenberatung.de" },
 };

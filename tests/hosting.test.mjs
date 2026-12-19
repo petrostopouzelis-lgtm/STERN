@@ -99,6 +99,11 @@ test("pages, redirects and 404 pages", async () => {
     assert.equal(status, 404, address);
     assert.ok(text.includes(`<html lang="${lang}"`), address);
   }
+  for (const address of ["/admin/gibt-es-nicht", "/admin/pages"]) {
+    const { status, text } = await visitor.get(address);
+    assert.equal(status, 404, address);
+    assert.ok(text.includes("Seite nicht gefunden") && text.includes('href="/admin/"'), `${address}: the admin's own 404 page`);
+  }
 });
 
 test("settings, library and templates can't be opened", async () => {
@@ -274,6 +279,7 @@ test("edit, hide, show and delete", async () => {
   assert.equal((await visitor.get(item.image)).status, 404);
 
   await admin.post(list, { action: "delete-samples" });
+  assert.match((await admin.get(list)).text, /\d+ Beispiele wurden gelöscht/, "the notice has its text, not its key");
   assert.deepEqual((await api()).news.map((one) => one.slug), ["upload-test"]);
   assert.equal((await visitor.get("/images/news/post-1.png")).status, 200, "pictures of the site stay");
 });
