@@ -169,7 +169,7 @@ export default async function AboutPage({ params }) {
       </section>
 
       {/* Team (hidden for now) + where we care, on the green-to-cream gradient */}
-      <div className={styles.gradientBand}>
+      <div className={features.team ? styles.gradientBand : `${styles.gradientBand} ${styles.noTeam}`}>
         {/* Hidden until the team page exists: config/features.js */}
         {features.team && (
           <section className={`container ${styles.team}`} aria-labelledby="about-team">

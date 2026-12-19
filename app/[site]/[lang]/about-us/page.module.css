@@ -621,3 +621,8 @@
     height: auto;
   }
 }
+
+/* Team section hidden (config/features.js): the gradient only led into it */
+.gradientBand.noTeam {
+  background: none;
+}
