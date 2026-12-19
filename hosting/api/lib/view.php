@@ -15,13 +15,6 @@ const EXTRA_TEXT = [
             'hint' => 'Mindestens 12 Zeichen.',
             'saved' => 'Das Passwort ist geändert.',
         ],
-        'mocks' => [
-            'note' => 'Beispiele aus dem Design sind noch online. Vor dem Livegang löschen.',
-            'button' => 'Alle Beispiele löschen',
-            'confirm' => 'Alle Beispiele dieser Liste löschen? Das lässt sich nicht rückgängig machen.',
-        ],
-        // the Node admin dropped this text with its "delete all mockups" button (December 2026)
-        'notice' => ['deletedMocks' => '{n} Beispiele wurden gelöscht.'],
         'locked' => 'Zu viele Versuche. Bitte in 15 Minuten noch einmal versuchen.',
         'errors' => [
             'imageFailed' => 'Das Bild konnte nicht gespeichert werden. Bitte noch einmal versuchen.',
@@ -41,12 +34,6 @@ const EXTRA_TEXT = [
             'hint' => 'At least 12 characters.',
             'saved' => 'The password has been changed.',
         ],
-        'mocks' => [
-            'note' => 'Samples from the design are still live. Delete them before launch.',
-            'button' => 'Delete all samples',
-            'confirm' => 'Delete all samples in this list? This can\'t be undone.',
-        ],
-        'notice' => ['deletedMocks' => '{n} samples were deleted.'],
         'locked' => 'Too many attempts. Please try again in 15 minutes.',
         'errors' => [
             'imageFailed' => 'The image could not be saved. Please try again.',

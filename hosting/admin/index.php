@@ -78,10 +78,6 @@ function show_list(string $type): void
         return;
     }
 
-    if (array_filter($rows, fn (array $row): bool => (bool) $row['mock'])) {
-        echo '<form method="post" class="ad-notice ad-notice--info" data-confirm="' . h(confirm_texts(t('mocks.confirm'))) . '">' . csrf_field() . icon('alert', 18) . '<p>' . h(t('mocks.note')) . '</p>'
-            . '<input type="hidden" name="action" value="delete-samples"><button type="submit" class="ad-button ad-button--danger-quiet ad-button--small">' . h(t('mocks.button')) . '</button></form>';
-    }
     echo item_table($type, $rows, true);
     panel_end();
 }
@@ -204,11 +200,6 @@ function change_list(string $type): void
             save_service_pages($action === 'pages-on');
             flash(t($action === 'pages-on' ? 'care.pages.noticeOn' : 'care.pages.noticeOff'));
         }
-        return;
-    }
-    if ($action === 'delete-samples') {
-        $count = query('DELETE FROM ' . table('items') . ' WHERE type = ? AND mock = 1', [$type])->rowCount();
-        flash(t('notice.deletedMocks', ['n' => $count]));
         return;
     }
 

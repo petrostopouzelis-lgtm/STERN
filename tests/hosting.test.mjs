@@ -285,8 +285,9 @@ test("edit, hide, show and delete", async () => {
   assert.equal((await visitor.get("/aktuelles/own-post")).status, 404);
   assert.equal((await visitor.get(item.image)).status, 404);
 
+  // no "delete all samples" any more (as in the Node admin): the button does nothing
   await admin.post(list, { action: "delete-samples" });
-  assert.match((await admin.get(list)).text, /\d+ Beispiele wurden gelöscht/, "the notice has its text, not its key");
+  assert.ok(!(await admin.get(list)).text.includes("delete-samples"));
   assert.deepEqual((await api()).news.map((one) => one.slug), ["upload-test"]);
   assert.equal((await visitor.get("/images/news/post-1.png")).status, 200, "pictures of the site stay");
 });
