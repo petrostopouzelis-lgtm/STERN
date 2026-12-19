@@ -27,11 +27,6 @@ if (!in_array($type, TYPES, true)) {
 try {
     $row = find_item($type, $slug);
     if (!$row || $row['hidden']) {
-        // the home page always links to the six built-in services
-        if ($type === 'care' && in_array($slug, site('careSlugs'), true)) {
-            header('Location: ' . site('paths')['care'][$lang], true, 302);
-            exit;
-        }
         not_found($lang);
     }
     echo post_page($row, $lang);

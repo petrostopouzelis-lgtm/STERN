@@ -131,7 +131,7 @@ test("setup needs the key and works once", async () => {
 
   const { news, jobs, care } = await api();
   assert.ok(news.length > 0 && jobs.length > 0);
-  assert.equal(care.length, 6);
+  assert.equal(care.length, 7);
   assert.equal(care[0].slug, "treatment-care");
   assert.match(jobs[0].contact.mobile.href, /^tel:\+49/);
   assert.ok(!("mock" in news[0]) && !("hidden" in news[0]));
@@ -274,7 +274,7 @@ test("edit, hide, show and delete", async () => {
   assert.equal((await visitor.get("/images/news/post-1.png")).status, 200, "pictures of the site stay");
 });
 
-test("jobs and care services", async () => {
+test("jobs", async () => {
   const job = "/admin/edit.php?type=jobs";
   keep("edit-job.html", (await admin.get(job)).text);
   assert.match((await admin.post(job, entry({ contact_email: "keine-adresse" }))).text, /id="contact_email-error"/);
@@ -282,18 +282,40 @@ test("jobs and care services", async () => {
   const created = (await api()).jobs.find((one) => one.slug === "pflegekraft");
   assert.deepEqual(created.contact, { name: { de: "Frau A", en: "Frau A" }, mobile: { label: "0176 / 12 34", href: "tel:+491761234" }, email: "a@example.com" });
   assert.equal((await visitor.get("/karriere/pflegekraft")).status, 200);
+});
 
-  const care = "/admin/edit.php?type=care";
-  keep("edit-care.html", (await admin.get(`${care}&slug=basic-care`)).text);
-  keep("list-care.html", (await admin.get("/admin/?type=care")).text);
-  assert.equal((await admin.post(care, entry({ slug: "neu", icon: "consultation", position: "5" }))).status, 303);
-  assert.equal((await api()).care[0].slug, "neu", "position 5 comes first");
-  assert.equal((await api()).care[0].icon, "consultation");
-  assert.equal((await visitor.get("/en/services/neu")).status, 200);
-  await admin.post("/admin/?type=care", { action: "delete", slug: "basic-care" });
-  const gone = await visitor.get("/leistungen/basic-care");
-  assert.equal(gone.status, 302, "the home page still links to it");
-  assert.equal(gone.location, "/leistungen");
+test("care services are a fixed set: edited, never added, hidden or deleted", async () => {
+  const list = "/admin/?type=care";
+  const form = "/admin/edit.php?type=care";
+  const slugs = (await api()).care.map((one) => one.slug);
+  assert.deepEqual(slugs, ["treatment-care", "basic-care", "home-care", "domestic-help", "preventative-care", "home-adaptation", "additional-services"]);
+
+  const page = (await admin.get(list)).text;
+  keep("list-care.html", page);
+  assert.ok(page.includes("Wohnraumanpassung"));
+  for (const text of ['href="/admin/edit.php?type=care"', 'value="hide"', 'value="delete"']) assert.ok(!page.includes(text), text);
+
+  // also not by a form made by hand
+  assert.equal((await admin.get(form)).location, list);
+  assert.equal((await admin.post(form, entry({ slug: "neu" }), { page: list })).location, list);
+  for (const action of ["hide", "delete"]) await admin.post(list, { action, slug: "basic-care" });
+  assert.deepEqual((await api()).care.map((one) => one.slug), slugs);
+  assert.equal((await visitor.get("/en/services/neu")).status, 404);
+  assert.equal((await visitor.get("/leistungen/basic-care")).status, 200);
+
+  // the first save stores the service, the next one changes it; the picture stays
+  const edit = `${form}&slug=home-adaptation`;
+  keep("edit-care.html", (await admin.get(edit)).text);
+  const { image: picture } = (await api()).care.find((one) => one.slug === "home-adaptation");
+  for (const title of ["Umbau", "Umbau zu Hause"]) {
+    assert.equal((await admin.post(edit, entry({ de_title: title, slug: "other", image: "" }))).status, 303);
+    const care = (await api()).care;
+    assert.deepEqual(care.map((one) => one.slug), slugs);
+    assert.equal(care[5].de.title, title);
+    assert.equal(care[5].image, picture);
+  }
+  assert.match((await visitor.get("/leistungen/home-adaptation")).text, /<title>Umbau zu Hause \| /);
+  assert.match((await visitor.get("/sitemap.xml")).text, /\/leistungen\/home-adaptation<\/loc>/);
 });
 
 test("content API: GET only, answers 304 when nothing has changed", async () => {

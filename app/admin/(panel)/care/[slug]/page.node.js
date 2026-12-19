@@ -15,7 +15,7 @@ export async function generateMetadata({ params }) {
   return { title: entry ? `${entry.de.title} · ${t.care.title}` : t.care.title };
 }
 
-/* /admin/care/<slug>: edit one of the six care service posts. */
+/* /admin/care/<slug>: edit one of the care service posts. */
 export default async function CareEditPage({ params }) {
   const [{ t }, { slug }, entries] = await Promise.all([getAdminText(), params, getCareEntries()]);
   const entry = entries.find((item) => item.slug === slug);

@@ -35,6 +35,11 @@ const services = {
           title: "Verhinderungspflege",
           text: "Unsere Pflegekräfte bieten Ersatzpflege bei geplanten oder ungeplanten Ausfällen der regulären Pflegeperson und übernehmen alle Aufgaben, damit sich pflegende Angehörige erholen können. Gerne beraten wir Sie auch zu Ihren Ansprüchen und Optionen.",
         },
+        homeAdaptation: {
+          title: "Wohnraumanpassung",
+          // Figma has a dash after "pflegegerecht"
+          text: "Wir machen Ihr Zuhause pflegegerecht, vom barrierefreien Bad bis zum stufenlosen Eingang. Dabei begleiten wir Sie von der ersten Anfrage über den Zuschussantrag bis zur fertigen Übergabe. Bereits ab Pflegegrad 1 kann die Pflegekasse den Umbau bezuschussen.",
+        },
         additionalServices: {
           title: "Zusätzliche Leistungen",
           text: "Einige wichtige Leistungen werden nicht von der Pflegeversicherung abgedeckt, daher bieten wir zusätzliche, auf Ihre Bedürfnisse zugeschnittene Optionen an. Diese Privatleistungen werden separat abgerechnet.",
@@ -87,6 +92,10 @@ const services = {
         preventativeCare: {
           title: "Preventative Care",
           text: "Our nurses provide respite care during planned or unplanned caregiver absences, taking over all duties so family caregivers can rest. We’re also happy to advise you on your benefits and options.",
+        },
+        homeAdaptation: {
+          title: "Home adaptation",
+          text: "We make your home ready for care, from a barrier-free bathroom to a step-free entrance. We support you from your first enquiry and the funding application through to the final handover. Long-term care insurance can subsidise the work from care grade 1.",
         },
         additionalServices: {
           title: "Additional Services",

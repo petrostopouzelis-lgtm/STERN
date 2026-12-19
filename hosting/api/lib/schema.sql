@@ -1,6 +1,6 @@
 -- Created by /admin/install.php; {prefix} is table_prefix from config.php.
 
--- News posts, jobs and care services, both languages in one row.
+-- News posts, jobs and edited care services, both languages in one row.
 CREATE TABLE IF NOT EXISTS {prefix}items (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   type ENUM('news', 'jobs', 'care') NOT NULL,
@@ -10,8 +10,6 @@ CREATE TABLE IF NOT EXISTS {prefix}items (
   mock TINYINT(1) NOT NULL DEFAULT 0,
   author VARCHAR(120) NOT NULL DEFAULT '',
   item_date DATE NULL,
-  icon VARCHAR(40) NULL,
-  position INT NOT NULL DEFAULT 0,
   contact_name VARCHAR(120) NOT NULL DEFAULT '',
   contact_phone VARCHAR(60) NOT NULL DEFAULT '',
   contact_email VARCHAR(190) NOT NULL DEFAULT '',

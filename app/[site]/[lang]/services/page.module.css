@@ -31,7 +31,14 @@
 
 /* Figma "Frame 155": fixed-height box that scrolls vertically (components/ScrollArea) */
 .scrollBox {
-  height: 460px;
+  height: 470px;
+}
+
+/* the German PC frame: longer texts, taller cards */
+@media (min-width: 1200px) {
+  .scrollBox:lang(de) {
+    height: 538px;
+  }
 }
 
 .cards {
@@ -144,7 +151,7 @@
   }
 
   .scrollBox {
-    height: 484px;
+    height: 502px;
   }
 
   /* Figma: 56px top/bottom, 24px sides */
@@ -175,7 +182,7 @@
   }
 
   .scrollBox {
-    height: 396px;
+    height: 401px;
   }
 
   .consultationBand {

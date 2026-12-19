@@ -78,6 +78,7 @@ const services = [
   ["home-care", "Home Care"],
   ["domestic-help", "Domestic Help"],
   ["preventative-care", "Preventative Care"],
+  ["home-adaptation", "Home adaptation"],
   ["additional-services", "Additional Services"],
 ];
 

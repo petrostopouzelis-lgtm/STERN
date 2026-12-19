@@ -3,7 +3,7 @@ import { legal } from "@/config/legal";
 import { routes } from "@/lib/routes";
 import { siteUrlFor } from "@/lib/seo";
 import { jobBodyText } from "@/lib/rich-text";
-import { CARE_POSTS, seedCarePosts } from "@/content/care-posts";
+import { seedCarePosts } from "@/content/care-posts";
 import { seedPosts } from "@/content/news";
 import { seedJobs } from "@/content/careers";
 
@@ -18,7 +18,6 @@ export const GET = async () => {
     brand: { id: brand.id, name: brand.companyName, town: brand.town, siteUrl: siteUrlFor(brand), urlIsSet: Boolean(brand.siteUrl), logo: brand.logos.full.src, monogram: brand.logos.monogram.src },
     legalReviewed: legal[brand.id].reviewed,
     routes,
-    careSlugs: CARE_POSTS.map((post) => post.slug),
     seed: { news: seedPosts, jobs: seedJobs.map((job) => ({ ...job, de: body(job.de), en: body(job.en) })), care: seedCarePosts },
   });
 };

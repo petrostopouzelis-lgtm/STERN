@@ -1,6 +1,6 @@
 /**
  * Care service posts: one post per care service on the Services page, German
- * and English. The six services are fixed (same order as the cards); in /admin
+ * and English. The services are fixed (same order as the cards); in /admin
  * their image and text can be edited, but none can be added or deleted.
  *
  * Address: /leistungen/<slug> and /en/services/<slug> (one slug for both
@@ -25,6 +25,16 @@ export const CARE_POSTS = [
   { slug: "home-care", key: "homeCare", image: "/images/care/loved-one-intro.jpg" },
   { slug: "domestic-help", key: "domesticHelp", image: "/images/about/how-we-care.png" },
   { slug: "preventative-care", key: "preventativeCare", image: "/images/care/care-level.jpg" },
+  {
+    slug: "home-adaptation",
+    key: "homeAdaptation",
+    image: "/images/care/care-rights.jpg",
+    // placeholder: the page has no design and no text yet
+    body: {
+      de: "Ausführliche Informationen zu dieser Leistung folgen in Kürze. Bei Fragen beraten wir Sie gerne persönlich.",
+      en: "More details about this service will follow shortly. If you have any questions, we are happy to advise you personally.",
+    },
+  },
   { slug: "additional-services", key: "additionalServices", image: "/images/home/care-journey.jpg" },
 ];
 
@@ -41,10 +51,10 @@ const pages = {
   },
 };
 
-export const seedCarePosts = CARE_POSTS.map(({ slug, key, image }) => {
+export const seedCarePosts = CARE_POSTS.map(({ slug, key, image, body }) => {
   const language = (lang) => {
     const item = getServicesContent(lang).howWeCare.items[key];
-    return { title: item.title, excerpt: item.text };
+    return { title: item.title, excerpt: item.text, ...(body && { body: body[lang] }) };
   };
   return { slug, mock: true, image, de: language("de"), en: language("en") };
 });
@@ -53,13 +63,13 @@ export function getCarePostsContent(lang) {
   return pages[lang] || pages.de;
 }
 
-/** The six posts as stored (both languages), in card order; a missing one is its seed. */
+/** The posts as stored (both languages), in card order; a missing one is its seed. */
 export async function getCareEntries() {
   const stored = await getCollection("care");
   return CARE_POSTS.map(({ slug }) => stored.find((item) => item.slug === slug) || seedCarePosts.find((item) => item.slug === slug));
 }
 
-/** The six posts in one language, in card order: { slug, icon, image, mock, title, excerpt, lead, body } */
+/** The posts in one language, in card order: { slug, icon, image, mock, title, excerpt, lead, body } */
 export async function getCarePosts(lang) {
   return localizeCare(await getCareEntries(), lang);
 }

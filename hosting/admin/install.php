@@ -30,7 +30,9 @@ if (!$problems && $_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         create_tables();
         db()->beginTransaction();
-        add_start_content(isset($_POST['samples']));
+        if (isset($_POST['samples'])) {
+            add_samples();
+        }
         query('INSERT INTO ' . table('users') . ' (username, password_hash) VALUES (?, ?)', [$username, password_hash($password, PASSWORD_DEFAULT)]);
         db()->commit();
         redirect('/admin/login.php');
@@ -103,35 +105,16 @@ function create_tables(): void
     }
 }
 
-/** The six care services, and on request the design's news posts and jobs (marked as samples). */
-function add_start_content(bool $samples): void
+/** The design's news posts and jobs, marked as samples. (The care services need no rows: care_items().) */
+function add_samples(): void
 {
-    $seed = json_decode((string) file_get_contents(API_DIR . '/lib/seed.json'), true, 512, JSON_THROW_ON_ERROR);
-    foreach ($samples ? TYPES : ['care'] as $type) {
+    foreach (['news', 'jobs'] as $type) {
         if (list_items($type, true)) {
             continue; // the database already has content, e.g. from another site sharing it
         }
         // oldest first: of two posts with the same date the site shows the later one first
-        foreach ($type === 'care' ? $seed[$type] : array_reverse($seed[$type]) as $index => $item) {
-            $values = [
-                'type' => $type,
-                'slug' => $item['slug'],
-                'image' => $item['image'],
-                'mock' => 1,
-                'author' => $item['author'] ?? '',
-                'item_date' => $item['date'] ?? null,
-                'icon' => $type === 'care' ? $item['slug'] : null,
-                'position' => $type === 'care' ? ($index + 1) * 10 : 0,
-                'contact_name' => $item['contact']['name']['de'] ?? '',
-                'contact_phone' => $item['contact']['mobile']['label'] ?? '',
-                'contact_email' => $item['contact']['email'] ?? '',
-            ];
-            foreach (['de', 'en'] as $lang) {
-                foreach (['title', 'excerpt', 'lead', 'body'] as $field) {
-                    $values["{$lang}_$field"] = $item[$lang][$field] ?? '';
-                }
-            }
-            save_item(null, $values);
+        foreach (array_reverse(seed($type)) as $item) {
+            save_item(null, seed_row($type, $item));
         }
     }
 }

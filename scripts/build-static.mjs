@@ -85,7 +85,6 @@ async function build(brand) {
       {
         ...data.brand,
         paths: Object.fromEntries(Object.entries(posts).map(([type, route]) => [type, { de: `/${route.de}`, en: `/en/${route.slug}` }])),
-        careSlugs: data.careSlugs,
       },
       null,
       2

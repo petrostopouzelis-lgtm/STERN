@@ -1,5 +1,8 @@
 <?php
-/** The lists: /admin/?type=news | jobs | care, and their buttons hide, show and delete. */
+/**
+ * The lists: /admin/?type=news | jobs | care. News posts and jobs can be added,
+ * hidden, shown and deleted; the care services are a fixed set and only edited.
+ */
 declare(strict_types=1);
 
 require __DIR__ . '/../api/lib/view.php';
@@ -20,13 +23,12 @@ $live = count(array_filter($rows, fn (array $row): bool => !$row['hidden']));
 [$title, $sub, $add, $column, $empty] = [
     'news' => [t('list.newsTitle'), t('list.newsSub', ['n' => $live]), t('list.newPost'), t('list.colPost'), t('list.emptyNews')],
     'jobs' => [t('list.jobsTitle'), t('list.jobsSub', ['n' => $live]), t('list.newJob'), t('list.colJob'), t('list.emptyJobs')],
-    'care' => [t('care.title'), t('careForm.sub'), t('careForm.new'), t('care.col'), t('careForm.empty')],
+    'care' => [t('care.title'), t('care.sub', ['n' => $live]), '', t('care.col'), ''],
 ][$type];
 
 panel_start($title, $type);
-page_head($title, $sub, "<a href=\"/admin/edit.php?type=$type\" class=\"ad-button\">" . icon('plus') . h($add) . '</a>');
+page_head($title, $sub, $type === 'care' ? '' : "<a href=\"/admin/edit.php?type=$type\" class=\"ad-button\">" . icon('plus') . h($add) . '</a>');
 
-// the care services' start text is real, so only news and jobs have samples to delete in one go
 if ($type !== 'care' && array_filter($rows, fn (array $row): bool => (bool) $row['mock'])) {
     echo '<form method="post" class="ad-notice ad-notice--info" data-confirm="' . h(t('mocks.confirm')) . '">' . csrf_field() . icon('alert', 18) . '<p>' . h(t('mocks.note')) . '</p>'
         . '<button type="submit" name="action" value="delete-samples" class="ad-button ad-button--danger-quiet ad-button--small">' . h(t('mocks.button')) . '</button></form>';
@@ -36,11 +38,8 @@ if (!$rows) {
     echo '<p class="ad-empty">' . h($empty) . '</p>';
 } else {
     echo '<div class="ad-table-wrap"><table class="ad-table"><thead><tr><th scope="col">' . h($column) . '</th><th scope="col"' . ($type === 'care' ? '' : ' class="ad-num"') . '>'
-        . h($type === 'care' ? t('careForm.position') : t('list.colDate')) . '</th><th scope="col">' . h(t('list.colStatus')) . '</th><th scope="col"><span class="ad-sr">' . h(t('list.edit')) . '</span></th></tr></thead><tbody>'
+        . h($type === 'care' ? t('care.colAddress') : t('list.colDate')) . '</th><th scope="col">' . h(t('list.colStatus')) . '</th><th scope="col"><span class="ad-sr">' . h(t('list.edit')) . '</span></th></tr></thead><tbody>'
         . implode('', array_map('list_row', $rows)) . '</tbody></table></div>';
-}
-if ($type === 'care') {
-    echo '<p class="ad-hint ad-list-note">' . h(t('careForm.homeNote')) . '</p>';
 }
 panel_end();
 
@@ -70,19 +69,23 @@ function list_row(array $row): string
 
     return "<tr class=\"$class\"><td class=\"ad-cell-first\"><div class=\"ad-cell-main\"><img src=\"" . h(image_url($row['image'])) . "\" alt=\"\" class=\"ad-thumb\" loading=\"lazy\"><span class=\"ad-cell-text\"><a href=\"$edit\" class=\"ad-cell-title\">$title</a>"
         . '<span class="ad-cell-sub" lang="en">' . h($row['en_title']) . '</span></span></div></td>'
-        . ($row['type'] === 'care' ? "<td class=\"ad-cell-quiet\">{$row['position']}</td>" : "<td class=\"ad-num ad-cell-quiet\">$date</td>")
+        . ($row['type'] === 'care' ? '<td class="ad-cell-quiet">' . h(site('paths')['care']['de'] . "/{$row['slug']}") . '</td>' : "<td class=\"ad-num ad-cell-quiet\">$date</td>")
         . "<td>$status</td><td class=\"ad-cell-actions\">$view"
         . "<a href=\"$edit\" class=\"ad-iconbutton\" title=\"" . h(t('list.edit')) . '">' . icon_label('edit', t('list.edit') . ": {$row['de_title']}") . '</a>'
-        . $form($row['hidden'] ? $button('show', 'eye', t('list.show')) : $button('hide', 'eyeOff', t('list.hide')))
-        . $form($button('delete', 'trash', t('list.delete'), 'ad-iconbutton--danger'), t('dialog.deleteText', ['title' => $row['de_title']]))
+        . ($row['type'] === 'care' ? '' :
+            $form($row['hidden'] ? $button('show', 'eye', t('list.show')) : $button('hide', 'eyeOff', t('list.hide')))
+            . $form($button('delete', 'trash', t('list.delete'), 'ad-iconbutton--danger'), t('dialog.deleteText', ['title' => $row['de_title']])))
         . '</td></tr>';
 }
 
 /** Carries out the pressed button of a list. */
 function change_list(string $type): void
 {
+    if ($type === 'care') {
+        return; // a fixed set
+    }
     $action = posted('action');
-    if ($action === 'delete-samples' && $type !== 'care') {
+    if ($action === 'delete-samples') {
         $count = query('DELETE FROM ' . table('items') . ' WHERE type = ? AND mock = 1', [$type])->rowCount();
         flash(t('notice.deletedMocks', ['n' => $count]));
         return;

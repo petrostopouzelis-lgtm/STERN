@@ -25,14 +25,14 @@ export async function generateMetadata({ params }) {
 export default async function ServicesPage({ params }) {
   const { lang } = await params;
   const t = getServicesContent(lang);
-  /* the six care service posts (edited in /admin), in Figma order */
+  /* the care service posts (edited in /admin), in Figma order */
   const posts = await getCarePosts(lang);
 
   return (
     <>
       <Hero variant="page" image="/images/services/hero.png" title={[t.hero.title]} text={t.hero.text} className={styles.hero} />
 
-      {/* How we care: the six services in a fixed-height scroll box, as in Figma.
+      {/* How we care: the services in a fixed-height scroll box, as in Figma.
           Each card shows its post's title and summary and links to the post;
           the icon side alternates (left, right, left …). */}
       <section className={`container ${styles.howWeCare}`} aria-labelledby="services-how">

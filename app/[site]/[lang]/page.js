@@ -26,6 +26,7 @@ const SERVICE_TILES = [
   { key: "homeCare", icon: "home-care" },
   { key: "domesticHelp", icon: "domestic-help" },
   { key: "preventativeCare", icon: "preventative-care" },
+  { key: "homeAdaptation", icon: "home-adaptation" },
   { key: "additionalServices", icon: "additional-services" },
 ];
 
