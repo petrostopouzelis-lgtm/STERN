@@ -48,6 +48,7 @@ For each company as well:
 ## 3. When the website changes
 
 - **Contact and application forms:** they send nothing yet. Once they are connected, complete the highlighted gap in the privacy policy (how the data is sent, where it is stored).
+- **Analytics (planned, December 2026):** the client will add a statistics tool. Until then the privacy policy, the cookie policy and the "no cookies" summary are correct. Once the tool is chosen, update all three: name the provider, what it collects, the legal basis and how long it keeps data; add a consent banner unless the tool works without cookies and without storing anything on the device (§ 25 TDDDG); and check whether data leaves the EU. A cookieless tool hosted in the EU keeps this simplest.
 - **Statistics, maps, videos or social media from other providers:** these usually need consent first, so a cookie banner, plus new sections in the privacy and cookie policies.
 - **New hosting company:** change `host` in `config/legal.js`.
 
