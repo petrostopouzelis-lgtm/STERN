@@ -99,6 +99,9 @@ RewriteCond %{REQUEST_URI} !^/_en/
 RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule ^ - [END]
 
+# no such admin page: the admin's own 404 page
+RewriteRule ^admin/ admin/404.php [END]
+
 # no such page: the 404 page, in the address's language
 RewriteRule ^en/ api/page.php?type=404&lang=en [END]
 RewriteRule ^ api/page.php?type=404&lang=de [END]
