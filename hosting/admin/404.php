@@ -13,4 +13,4 @@ http_response_code(404);
 
 card_start(t('notFound.title'), t('notFound.sub'));
 echo '<a href="/admin/" class="ad-button ad-button--block">' . h(t('notFound.overview')) . '</a>';
-card_end();
+card_end(false);

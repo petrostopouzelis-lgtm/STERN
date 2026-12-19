@@ -142,7 +142,7 @@ visitor for 15 minutes.
 | Live posts on the pages | `lib/live-content.js`, the `Live…` components |
 | Post pages | `lib/post-template.js` (templates in the build), `hosting/api/page.php` fills them in |
 | JSON API, sitemap | `hosting/api/content.php`, `hosting/api/sitemap.php` |
-| Admin | `hosting/admin/`, shared code in `hosting/api/lib/`; look and words come from `app/admin/` |
+| Admin | `hosting/admin/`, shared code in `hosting/api/lib/`; look and words come from `app/admin/`. It looks and works as the Node admin (overview, lists with tabs and search, the form with its preview); a change to one goes into the other too. The card in the form's preview copies the site's card styles in `hosting/admin/assets/preview.css` |
 | Tests | `tests/hosting.test.mjs`, run by `.github/workflows/hosting.yml` on Apache, PHP 8.1 and 8.4, MySQL 8 |
 
 Good to know:

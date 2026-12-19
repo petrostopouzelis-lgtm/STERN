@@ -1,0 +1,112 @@
+/*
+ * The site's card in the form's preview, as the Node admin draws it with the site's own
+ * styles: components/PostCard (vertical), Tag and Button (primary, secondary size).
+ * The Node admin uses those CSS modules directly; their class names are not known here,
+ * so the rules are copied. Keep them in step with those three files.
+ */
+
+.ad-pc-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--border-width-card) solid var(--color-primary);
+  border-radius: var(--radius-standard);
+  background: var(--color-white);
+  box-shadow: var(--shadow-standard);
+}
+
+.ad-pc-media {
+  position: relative;
+  flex: none;
+  height: calc(240px - var(--border-width-card));
+}
+
+.ad-pc-image {
+  object-fit: cover;
+}
+
+.ad-pc-tag {
+  position: absolute;
+  top: var(--space-s);
+  left: var(--space-s);
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--color-primary-text);
+  color: var(--color-white);
+  font-size: var(--type-content-small-size);
+  font-weight: 700;
+  line-height: var(--line-height-content);
+}
+
+.ad-pc-tag--light {
+  background: var(--color-primary-light);
+  color: var(--color-black);
+}
+
+.ad-pc-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-m);
+  padding: var(--space-m) calc(var(--space-m) - var(--border-width-card)) calc(var(--space-m) - var(--border-width-card));
+}
+
+.ad-pc-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  width: 100%;
+}
+
+.ad-pc-title {
+  min-height: 59px;
+  color: var(--color-primary-text);
+  font-size: var(--type-header-secondary-size);
+  font-weight: 500;
+  line-height: var(--line-height-heading);
+}
+
+.ad-pc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s);
+  color: var(--color-primary-text);
+  font-size: var(--type-content-secondary-size);
+  line-height: var(--line-height-content);
+}
+
+.ad-pc-meta[hidden] {
+  display: none;
+}
+
+.ad-pc-excerpt {
+  font-size: var(--type-content-main-size);
+  line-height: var(--line-height-content);
+  text-align: justify;
+  hyphens: auto;
+}
+
+.ad-pc-button {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: calc(var(--space-s) - 0.15em) var(--space-m);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary-text);
+  box-shadow: var(--shadow-button-3d);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: var(--type-button-secondary-size);
+  font-weight: 700;
+  line-height: var(--line-height-button);
+  text-align: center;
+  white-space: nowrap;
+}

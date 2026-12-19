@@ -96,6 +96,7 @@ async function build(brand) {
   // the admin shares its look, words and text format with the Node admin
   const assets = path.join(dest, "admin/assets");
   await cp(at("app/admin/admin.css"), path.join(assets, "admin.css"));
+  await cp(at("styles/tokens.css"), path.join(assets, "tokens.css")); // the site's tokens, for the preview card (as app/admin/layout.js)
   await cp(at("lib/rich-text.js"), path.join(assets, "rich-text.js"));
   await cp(at("lib/slug.js"), path.join(assets, "slug.js"));
   await writeFile(path.join(assets, "fonts.css"), await adminFonts(path.join(out, "_next/static/chunks")));

@@ -164,8 +164,13 @@ test("login, its limits and the protection of forms", async () => {
   assert.match(list.headers.get("content-security-policy"), /script-src 'self'/);
   assert.match(list.headers.get("cache-control"), /no-store/);
   assert.equal(list.headers.get("x-frame-options"), "DENY");
-  keep("list-news.html", list.text);
-  for (const address of ["/admin/assets/fonts.css", "/admin/assets/admin.css", "/admin/assets/php.css", "/admin/assets/admin.js", "/admin/assets/rich-text.js", "/admin/assets/slug.js"]) assert.equal((await admin.get(address)).status, 200, address);
+  keep("overview.html", list.text);
+  // the overview, as the Node admin's /admin
+  for (const text of ['aria-current="page"', 'id="ov-news"', 'id="ov-jobs"', 'id="ov-internships"', 'href="/admin/edit.php?type=jobs"', 'href="/admin/edit.php?type=news"']) assert.ok(list.text.includes(text), text);
+  const news = (await admin.get("/admin/?type=news")).text;
+  keep("list-news.html", news);
+  for (const text of ['data-tab="mock"', "data-search", "data-count"]) assert.ok(news.includes(text), text);
+  for (const address of ["/admin/assets/fonts.css", "/admin/assets/tokens.css", "/admin/assets/preview.css", "/admin/assets/admin.css", "/admin/assets/php.css", "/admin/assets/admin.js", "/admin/assets/rich-text.js", "/admin/assets/slug.js"]) assert.equal((await admin.get(address)).status, 200, address);
 });
 
 /* ---------- content ---------- */
@@ -174,7 +179,9 @@ const post = "/admin/edit.php?type=news";
 let image;
 
 test("a news post is created, with its picture, page and sitemap entry", async () => {
-  keep("edit-news.html", (await admin.get(post)).text);
+  const form = (await admin.get(post)).text;
+  keep("edit-news.html", form);
+  for (const text of ["data-preview", 'role="tablist"', 'id="panel-en" role="tabpanel"', "ad-drop-empty", "data-counter", "ad-affix-pre"]) assert.ok(form.includes(text), text);
   const bad = await admin.post(post, entry({ de_title: "", date: "2026-02-31", image: "" }));
   assert.equal(bad.status, 422);
   assert.match(bad.text, /id="de_title-error"/);

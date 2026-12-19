@@ -1,43 +1,21 @@
-/* What the PHP admin has on top of admin.css (the Node admin's stylesheet). */
+/* What the PHP admin has on top of admin.css (the Node admin's stylesheet). React leaves out what
+   is not shown; here admin.js hides it, and these elements set a display of their own. */
 
-/* no preview column beside the form */
-.ad-form--single {
-  grid-template-columns: minmax(0, 1fr);
-  max-width: 960px;
-}
-
-.ad-form--single .ad-langtabs {
-  align-self: flex-start;
-}
-
-.ad-form--single [data-lang][hidden],
-.ad-form--single textarea[hidden],
-.ad-drop-photo[hidden] {
+.ad-rich + textarea[hidden],
+.ad-preview-noimg[hidden],
+.ad-preview-img[hidden],
+.ad-pc-tag[hidden],
+.ad-pc-button[hidden],
+.ad-table tr[hidden] {
   display: none;
 }
 
-.ad-drop input[type="file"] {
-  width: 100%;
-  height: auto;
-  padding: 4px 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
-}
-
+/* the password page */
 .ad-narrow {
   max-width: 480px;
 }
 
-.ad-login-mark {
-  align-self: flex-start;
-  width: auto;
-  max-width: 220px;
-  height: 75px;
-  object-fit: contain;
-  object-position: left;
-}
-
+/* the installer */
 .ad-check {
   display: flex;
   align-items: flex-start;
