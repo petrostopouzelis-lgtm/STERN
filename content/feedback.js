@@ -24,6 +24,17 @@ const feedback = {
       done: "Ihr E-Mail-Programm sollte sich jetzt öffnen. Falls nicht, schreiben Sie uns bitte direkt an ",
       subject: "Feedback zur Website",
     },
+    complaints: {
+      title: "Beschwerden zur Pflege",
+      text: "Sie sind mit unserer Pflege oder Beratung nicht zufrieden? Bitte sagen Sie es uns. Sie können sich an Ihre Pflegekraft oder an die Pflegedienstleitung wenden: persönlich, am Telefon, schriftlich oder über das Formular oben. Wir nehmen jede Beschwerde ernst, suchen mit Ihnen nach einer Lösung und sagen Ihnen, was wir unternehmen. Eine Beschwerde hat keine Nachteile für Ihre Pflege.",
+      outsideTitle: "Wenn Sie mit uns keine Lösung finden",
+      outside: [
+        "Ihre Pflegekasse. Sie hat mit uns den Versorgungsvertrag geschlossen und kann Ihrer Beschwerde nachgehen.",
+        "Die Betreuungs- und Pflegeaufsicht beim Hessischen Amt für Versorgung und Soziales. Anschrift und Kontakt finden Sie im {legalNotice}.",
+        "Die Unabhängige Patientenberatung Deutschland (UPD). Sie berät kostenlos und unabhängig, telefonisch unter {updPhone} und auf {updSite}.",
+      ],
+      legalNotice: "Impressum",
+    },
     other: {
       title: "Andere Wege",
       text: "Sie möchten lieber sprechen oder ohne Namen schreiben? Rufen Sie uns an oder schicken Sie uns einen Brief.",
@@ -50,6 +61,17 @@ const feedback = {
       submit: "Prepare Email",
       done: "Your email program should open now. If it doesn’t, please write to us directly at ",
       subject: "Website feedback",
+    },
+    complaints: {
+      title: "Complaints about care",
+      text: "Are you unhappy with our care or advice? Please tell us. You can speak to your carer or to the nursing manager: in person, by phone, in writing or with the form above. We take every complaint seriously, look for a solution with you and tell you what we will do. Making a complaint will not affect your care.",
+      outsideTitle: "If we cannot find a solution together",
+      outside: [
+        "Your long-term care insurance fund (Pflegekasse). It has a care contract with us and can follow up on your complaint.",
+        "The care supervisory authority at the Hessisches Amt für Versorgung und Soziales. Its address and contact details are in our {legalNotice}.",
+        "The Independent Patient Advice Service Germany (UPD). It gives free, independent advice by phone on {updPhone} and at {updSite}.",
+      ],
+      legalNotice: "Legal Notice",
     },
     other: {
       title: "Other ways",

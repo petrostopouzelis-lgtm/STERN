@@ -1,6 +1,6 @@
 # Legal pages: what to check before launch
 
-The privacy policy, cookie policy, legal notice and accessibility statement are **drafts**. They describe what
+The privacy policy, cookie policy, legal notice, accessibility statement and the complaints section of the feedback page are **drafts**. They describe what
 this website does today and were written from the texts of the laws in December 2026. They are not legal advice:
 have them checked by a lawyer or the data protection officer.
 
@@ -31,15 +31,19 @@ For each company as well:
 ## 2. Statements to confirm
 
 - **Legal notice:** the company does not take part in consumer arbitration and is not obliged to.
-- **Legal notice:** whether the job titles in nursing count as a regulated profession for which § 5 (1) no. 5 DDG requires further details (chamber, title, professional rules). The draft has none.
+- **Legal notice:** whether the job titles in nursing count as a regulated profession for which § 5 (1) no. 5 DDG requires further details (chamber, title, professional rules). The draft shows none. If the lawyer says yes, fill in `profession` in `config/legal.js` and a section "Berufsrechtliche Angaben" appears (title, country, chamber if any, link to the Pflegeberufegesetz). As far as we know Hesse has no nursing chamber, so `chamber` would stay empty: please confirm.
+- **Legal notice:** whether the service information regulation (DL-InfoV) requires details of a professional liability insurance (insurer and area covered), for example because the care contracts with the insurance funds require one. The draft has none.
 - **Legal notice:** approval by the care insurance funds (§ 72 SGB XI) and the supervisory authorities.
 - **Privacy:** united-domains is the hosting company of all three sites, a data processing agreement has been concluded, and how many days the server logs are kept.
 - **Privacy:** the websites run on `https://` only.
 - **Privacy:** rejected applications are deleted after six months, and applications kept with consent after twelve. Someone has to do this.
 - **Privacy:** clients receive separate data protection information with the care contract.
 - **Privacy:** no service outside the EU receives data, including the email provider.
-- **Accessibility:** whether the Accessibility Strengthening Act (BFSG) applies. Service companies with fewer than ten staff and no more than €2 million turnover or balance sheet total are exempt. Publishing the statement voluntarily is fine.
+- **Accessibility:** whether the Accessibility Strengthening Act (BFSG) applies. It covers "services in electronic commerce" (§ 1 (3) no. 5), which § 2 no. 26 defines as services provided through a website with a view to concluding a consumer contract. Care contracts are not concluded on this site, so it may well be out of scope; a lawyer should decide. Service companies with fewer than ten staff and no more than €2 million turnover or balance sheet total are exempt anyway. Publishing the statement voluntarily is fine.
 - **Accessibility:** the statement is a self-assessment. The known barriers come from the design and are listed in `README.md` ("Open design and content issues"); shorten the list when they are fixed.
+
+- **Complaints (feedback page, section "Beschwerden zur Pflege", added December 2026):** the client confirms that complaints go to the carer or the nursing manager ("Pflegedienstleitung"), that every complainant gets an answer, and that a complaint has no disadvantages for the person's care. Adjust the text if the client's complaint procedure (quality manual) says something different, for example a named contact person or a deadline for the answer.
+- **Complaints:** the free number of the Independent Patient Advice Service (UPD), 0800 011 77 22, was taken from the Federal Ministry of Health's citizens' line page (February 2026). Check it on [patientenberatung.de](https://patientenberatung.de) before launch (`patientAdvice` in `config/legal.js`).
 
 ## 3. When the website changes
 
@@ -50,6 +54,9 @@ For each company as well:
 ## Sources
 
 [DDG § 5](https://www.gesetze-im-internet.de/ddg/__5.html) ·
+[BFSG § 1](https://www.gesetze-im-internet.de/bfsg/__1.html), [§ 2](https://www.gesetze-im-internet.de/bfsg/__2.html) ·
+[DL-InfoV § 2](https://www.gesetze-im-internet.de/dlinfov/__2.html) ·
+[BMG citizens' line, patient rights](https://www.bundesgesundheitsministerium.de/service/buergertelefon/patientenrechte-und-behandlungsfehler.html) ·
 [TDDDG § 25](https://www.gesetze-im-internet.de/ttdsg/__25.html) ·
 [VSBG § 36](https://www.gesetze-im-internet.de/vsbg/__36.html) ·
 [BFSG](https://www.gesetze-im-internet.de/bfsg/) ·

@@ -11,6 +11,16 @@ const registerEn = (f) =>
     ? []
     : [{ title: "Commercial register", body: [{ facts: [["Register", "Commercial register (Handelsregister)"], ["Register court", f.register?.court || "[[local court where the company is registered]]"], ["Registration number", f.register?.number || "[[HRB number]]"], ...(f.taxNumber ? [["Tax number", f.taxNumber]] : [])] }] }];
 
+/* § 5 (1) no. 5 DDG, only when config/legal.js sets profession */
+const professionDe = (f) =>
+  f.profession
+    ? [{ title: "Berufsrechtliche Angaben", body: [{ facts: [["Gesetzliche Berufsbezeichnung", `${f.profession.title} (verliehen in ${f.profession.country})`], ...(f.profession.chamber ? [["Zuständige Kammer", f.profession.chamber]] : []), ["Berufsrechtliche Regelungen", "Pflegeberufegesetz (PflBG), abrufbar unter [gesetze-im-internet.de/pflbg](https://www.gesetze-im-internet.de/pflbg/)"]] }] }]
+    : [];
+const professionEn = (f) =>
+  f.profession
+    ? [{ title: "Professional information", body: [{ facts: [["Statutory professional title", `${f.profession.title} (awarded in Germany)`], ...(f.profession.chamber ? [["Professional chamber", f.profession.chamber]] : []), ["Professional regulations", "Nursing Professions Act (Pflegeberufegesetz, PflBG), available at [gesetze-im-internet.de/pflbg](https://www.gesetze-im-internet.de/pflbg/)"]] }] }]
+    : [];
+
 /* the two authorities: name and address, then phone and email where they are known */
 const supervision = (f, t) => [
   [t.local, f.supervisor ? `${f.supervisor.name}, ${f.supervisor.address}` : t.localGap],
@@ -38,11 +48,12 @@ export const legalNotice = {
           { facts: supervision(f, { local: "Zuständige Aufsichtsbehörde", localGap: "[[örtlich zuständiges Hessisches Amt für Versorgung und Soziales mit Anschrift]]", phone: "Telefon der Behörde", email: "E-Mail der Behörde", higher: "Obere Aufsichtsbehörde", website: "Webseite" }) },
         ],
       },
+      ...professionDe(f),
       ...(f.editor === false ? [] : [{ title: "Verantwortlich für den Inhalt", body: ["Redaktionell verantwortlich nach § 18 Abs. 2 des Medienstaatsvertrages (MStV):", { facts: [["Name", f.editor || "[[Vor- und Nachname einer Person]]"], ["Anschrift", `${f.street}, ${f.city}`]] }] }]),
       { title: "Verbraucherstreitbeilegung", body: ["Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen (§ 36 des Verbraucherstreitbeilegungsgesetzes)."] },
       { title: "Links zu anderen Websites", body: ["Diese Website enthält Links zu anderen Websites. Für deren Inhalte sind die jeweiligen Betreiber verantwortlich. Beim Setzen der Links waren uns keine rechtswidrigen Inhalte bekannt. Erfahren wir von einem Rechtsverstoß, entfernen wir den betreffenden Link umgehend."] },
       { title: "Urheberrecht", body: ["Texte, Bilder und Gestaltung dieser Website sind urheberrechtlich geschützt. Eine Verwendung über die gesetzlich erlaubten Fälle hinaus bedarf unserer Zustimmung oder der Zustimmung der jeweiligen Rechteinhaber."] },
-      { title: "Weitere Hinweise", body: [`Informationen zum Umgang mit Ihren Daten finden Sie in unserer [Datenschutzerklärung](${f.link("privacy")}), Angaben zur Zugänglichkeit dieser Website in der [Erklärung zur Barrierefreiheit](${f.link("accessibility")}).`] },
+      { title: "Weitere Hinweise", body: [`Informationen zum Umgang mit Ihren Daten finden Sie in unserer [Datenschutzerklärung](${f.link("privacy")}), Angaben zur Zugänglichkeit dieser Website in der [Erklärung zur Barrierefreiheit](${f.link("accessibility")}). Wie Sie sich über unsere Pflege beschweren können, steht auf der Seite [Feedback](${f.link("feedback")}#beschwerden).`] },
     ],
   }),
   en: (f) => ({
@@ -63,11 +74,12 @@ export const legalNotice = {
           { facts: supervision(f, { local: "Supervisory authority", localGap: "[[responsible Hessisches Amt für Versorgung und Soziales, with address]]", phone: "Phone of the authority", email: "Email of the authority", higher: "Higher supervisory authority", website: "Website" }) },
         ],
       },
+      ...professionEn(f),
       ...(f.editor === false ? [] : [{ title: "Responsible for the content", body: ["Editorially responsible under section 18 (2) of the German State Media Treaty (MStV):", { facts: [["Name", f.editor || "[[first and last name of a person]]"], ["Address", `${f.street}, ${f.city}, Germany`]] }] }]),
       { title: "Consumer dispute resolution", body: ["We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board (section 36 of the German Consumer Dispute Resolution Act)."] },
       { title: "Links to other websites", body: ["This website contains links to other websites. Their operators are responsible for the content. We were not aware of any unlawful content when the links were set. If we learn of a violation, we will remove the link promptly."] },
       { title: "Copyright", body: ["The texts, images and design of this website are protected by copyright. Any use beyond what the law permits requires our consent or that of the respective rights holders."] },
-      { title: "Further information", body: [`How we handle your data is explained in our [Privacy Policy](${f.link("privacy")}); for the accessibility of this website see the [Accessibility Statement](${f.link("accessibility")}).`] },
+      { title: "Further information", body: [`How we handle your data is explained in our [Privacy Policy](${f.link("privacy")}); for the accessibility of this website see the [Accessibility Statement](${f.link("accessibility")}). How to make a complaint about our care is explained on the [Feedback](${f.link("feedback")}#beschwerden) page.`] },
     ],
   }),
 };
