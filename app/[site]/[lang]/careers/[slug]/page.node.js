@@ -59,7 +59,7 @@ export default async function CareerPostPage({ params }) {
         jobLinks={jobLinks}
         groups={await getSidebarGroups(lang)}
         company={{ name: (lang === "en" && brand.companyNameEn) || brand.companyName, street: brand.contact.street, city: brand.contact.city }}
-        t={{ post: t.post, by: t.by }}
+        t={{ post: t.post, by: t.by, kinds: t.kinds }}
         sidebarTitle={s.title}
         lang={lang}
       />

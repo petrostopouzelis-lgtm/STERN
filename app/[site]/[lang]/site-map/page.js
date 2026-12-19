@@ -5,12 +5,13 @@ import { siteMapGroups } from "@/lib/site-map";
 import { isStaticExport } from "@/lib/static-export";
 import { getAboutContent } from "@/content/about";
 import { getCareContent } from "@/content/care";
-import { getCarePosts } from "@/content/care-posts";
+import { getCareLinks } from "@/content/care-posts";
 import { getJobs } from "@/content/careers";
 import { getContactContent } from "@/content/contact";
 import { getLocationsContent } from "@/content/locations";
 import { getMissionContent } from "@/content/mission";
 import { getPosts } from "@/content/news";
+import { getResourcesContent } from "@/content/resources";
 import { getServicesContent } from "@/content/services";
 import { getSidebarContent } from "@/content/sidebar";
 import { getSiteMapContent } from "@/content/site-map";
@@ -33,7 +34,7 @@ export default async function SiteMapPage({ params }) {
   const t = getSiteMapContent(lang);
   const brand = await getBrand();
   const rights = getSidebarContent(lang);
-  const care = await getCarePosts(lang);
+  const care = await getCareLinks(lang);
   const { footer } = getDictionary(lang);
 
   const pages = {
@@ -48,6 +49,7 @@ export default async function SiteMapPage({ params }) {
       careTakerRights: rights.careTakerRights,
       services: getServicesContent(lang).metaTitle,
       news: t.allNews,
+      resources: getResourcesContent(lang).metaTitle,
       careers: t.allJobs,
       contact: getContactContent(lang).metaTitle,
       locations: getLocationsContent(lang).metaTitle,

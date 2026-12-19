@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import Logo from "@/components/Logo/Logo";
 import Icon from "@/components/Icon/Icon";
 import SearchField from "@/components/SearchField/SearchField";
+import NavMenu from "./NavMenu";
 import styles from "./Header.module.css";
 
 /**
@@ -16,6 +17,8 @@ import styles from "./Header.module.css";
  * Tablet / mobile: monogram + menu button. The menu opens a panel with the
  *   search icon and menu items; the search icon swaps the panel to a search
  *   field (Figma "mobile Header" state2 / state3).
+ *
+ * An item with `children` opens a list of links instead (Resources, see NavMenu.js).
  *
  * Search has no results page yet: the form submits nowhere until a search
  * backend exists (see README).
@@ -164,15 +167,19 @@ export default function Header({ items, homeHref, labels }) {
         <nav className={styles.nav} aria-label={labels.mainNavigation}>
           <ul className={styles.navList}>
             {items.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className={styles.navLink}
-                  data-label={item.label}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                >
-                  {item.label}
-                </Link>
+              <li key={item.label}>
+                {item.children ? (
+                  <NavMenu item={item} isActive={isActive} />
+                ) : (
+                  <Link
+                    href={item.href}
+                    className={styles.navLink}
+                    data-label={item.label}
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
@@ -231,14 +238,18 @@ export default function Header({ items, homeHref, labels }) {
           <nav aria-label={labels.mainNavigation}>
             <ul className={styles.mobileList}>
               {items.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className={styles.mobileLink}
-                    aria-current={isActive(item.href) ? "page" : undefined}
-                  >
-                    {item.label}
-                  </Link>
+                <li key={item.label}>
+                  {item.children ? (
+                    <NavMenu item={item} isActive={isActive} inline />
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className={styles.mobileLink}
+                      aria-current={isActive(item.href) ? "page" : undefined}
+                    >
+                      {item.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

@@ -11,7 +11,7 @@ export default function ContactInfo({ type, label, children, href, tone = "brand
   return (
     <p className={`${styles.row} ${styles[tone]} ${breakLabel ? styles.breakLabel : ""} ${className}`}>
       <Icon name={type} color={tone === "white" ? "white" : "brand"} />
-      <span>
+      <span className={styles.text}>
         {label && <span className={styles.label}>{label} </span>}
         {href ? (
           <a href={href} className={styles.link}>

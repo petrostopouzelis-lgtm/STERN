@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { requireAdmin } from "@/lib/admin-auth";
 import { href } from "@/lib/routes";
 import { getCollection } from "@/lib/store";
 import { fill } from "../../_lib/dictionary";
@@ -17,6 +18,7 @@ export async function generateMetadata() {
 }
 
 export default async function ListPage({ searchParams }) {
+  await requireAdmin(); // here too: the layout's redirect doesn't keep the page's data from being sent
   const [{ lang, t }, params, items] = await Promise.all([getAdminText(), searchParams, getCollection("news")]);
   return (
     <>

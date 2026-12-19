@@ -22,6 +22,10 @@
 }
 
 .title {
+  /* long German words ("Krankenhausaufenthalt") break instead of pushing the arrow off small phones */
+  min-width: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
   font-weight: 500;
   line-height: var(--line-height-heading);
   color: var(--color-primary-text);

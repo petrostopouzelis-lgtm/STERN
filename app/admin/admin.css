@@ -1,8 +1,7 @@
 /* /admin: a tinted frame (sidebar) around a white sheet, in the brand's DM Sans.
-   STERN green only on the main action, the active tab, the launch progress and
+   STERN green only on the main action, the active tab and
    the focus ring; amber only on the Figma mockups that must go before launch.
-   Grid at 1440: 232 sidebar + 1200 sheet + 8 inset; 24 padding → 1152 content;
-   overview 744 + 24 + 384 = 1152. */
+   Grid at 1440: 232 sidebar + 1200 sheet + 8 inset; 24 padding → 1152 content. */
 
 :root {
   --frame: #eff3ef; /* low-chroma step of the brand green */
@@ -520,14 +519,63 @@
   color: inherit;
 }
 
-/* ---------- panels ---------- */
+/* ---------- switch ---------- */
 
-.ad-overview {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 384px;
-  align-items: start;
-  gap: var(--gap);
+.ad-switchrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 16px;
+  padding: 16px 20px;
 }
+
+.ad-switch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--control-h);
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ad-switch-track {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--faint);
+  transition: background 0.15s ease;
+}
+
+.ad-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface);
+  transition: transform 0.15s ease;
+}
+
+.ad-switch[aria-checked="true"] .ad-switch-track {
+  background: var(--brand);
+}
+
+.ad-switch[aria-checked="true"] .ad-switch-track::after {
+  transform: translateX(16px);
+}
+
+/* ---------- panels ---------- */
 
 .ad-stack {
   display: flex;
@@ -792,88 +840,6 @@
 .ad-table--compact .ad-thumb {
   width: 60px;
   height: 40px;
-}
-
-/* ---------- launch check ---------- */
-
-.ad-progress {
-  height: 6px;
-  margin-bottom: 8px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--rule);
-}
-
-.ad-progress span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--brand);
-}
-
-.ad-launch-ready {
-  margin-top: 12px;
-  color: var(--positive);
-  font-weight: 600;
-}
-
-.ad-steps {
-  display: flex;
-  flex-direction: column;
-}
-
-.ad-step {
-  display: flex;
-  gap: 12px;
-  padding: 14px 0;
-  border-top: 1px solid var(--rule);
-}
-
-.ad-step:first-child {
-  border-top: 0;
-}
-
-.ad-step-mark {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  margin-top: 1px;
-  border: 1.5px solid var(--control);
-  border-radius: 50%;
-  color: #fff;
-}
-
-.ad-step.is-done .ad-step-mark {
-  border-color: var(--brand);
-  background: var(--brand);
-}
-
-.ad-step-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.ad-step-title {
-  font-weight: 600;
-}
-
-.ad-step.is-done .ad-step-title {
-  color: var(--muted);
-  font-weight: 500;
-}
-
-.ad-step-sub {
-  color: var(--muted);
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
-.ad-step-action {
-  margin-top: 8px;
 }
 
 /* ---------- dialog ---------- */
@@ -1522,15 +1488,10 @@
 
 /* ---------- narrower screens ---------- */
 
-/* below 1280 the rail and the preview move under (launch check first: it carries actions) */
+/* below 1280 the preview moves under the form */
 @media (max-width: 1279px) {
-  .ad-overview,
   .ad-form {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .ad-launch {
-    order: -1;
   }
 
   .ad-form-side {
@@ -1863,7 +1824,7 @@
   opacity: 0.55;
 }
 
-/* a standing note (custom pages: editable only in code) */
+/* a quiet standing note */
 .ad-notice--info {
   border-color: var(--border);
   background: var(--raised);

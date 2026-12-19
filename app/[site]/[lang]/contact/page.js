@@ -90,9 +90,19 @@ export default async function ContactPage({ params }) {
             <ContactInfo type="phone" tone="white" breakLabel label={t.labels.phone} href={c.phone.href}>
               {c.phone.label}
             </ContactInfo>
+            {c.phone2 && (
+              <ContactInfo type="phone" tone="white" breakLabel label={t.labels.phone} href={c.phone2.href}>
+                {c.phone2.label}
+              </ContactInfo>
+            )}
             <ContactInfo type="fax" tone="white" breakLabel label={t.labels.fax}>
               {c.fax}
             </ContactInfo>
+            {c.mobile && (
+              <ContactInfo type="phone" tone="white" breakLabel label={t.labels.mobile} href={c.mobile.href}>
+                {c.mobile.label}
+              </ContactInfo>
+            )}
           </address>
         </div>
       </section>

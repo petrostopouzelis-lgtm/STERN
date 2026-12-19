@@ -8,7 +8,7 @@ import ConfirmDialog from "./ConfirmDialog";
 import Icon from "./Icon";
 
 /**
- * News posts or jobs as a table: thumbnail, German title (opens the edit form)
+ * News posts, jobs or internships as a table: thumbnail, German title (opens the edit form)
  * with the English one under it, author, date, status, and the actions: view
  * in German / English, edit, hide or show, delete. Figma mockups carry the
  * amber "delete before launch" mark; hidden posts are greyed out.
@@ -62,7 +62,7 @@ export default function ItemTable({ rows, collection, back, t, full = false, emp
       <table className={`ad-table ${full ? "" : "ad-table--compact"}`}>
         <thead>
           <tr>
-            <th scope="col">{collection === "news" ? tl.colPost : tl.colJob}</th>
+            <th scope="col">{{ news: tl.colPost, jobs: tl.colJob, internships: tl.colInternship }[collection]}</th>
             {full && <th scope="col">{tl.colAuthor}</th>}
             <th scope="col" className="ad-num">
               {tl.colDate}

@@ -7,7 +7,7 @@ import { brands, defaultBrandId } from "@/config/brands";
 import { checkLogin, endSession, requireAdmin, startSession } from "@/lib/admin-auth";
 import { normalizeRichText } from "@/lib/rich-text";
 import { slugify } from "@/lib/slug";
-import { addItem, getItem, hasItem, removeItem, removeMockups, replaceItem, saveUpload } from "@/lib/store";
+import { addItem, getItem, hasItem, removeItem, replaceItem, saveSettings, saveUpload } from "@/lib/store";
 import { CARE_POSTS, seedCarePosts } from "@/content/care-posts";
 import { ADMIN_LANGS } from "./_lib/dictionary";
 
@@ -21,13 +21,16 @@ const LANG_COOKIE = "stern_admin_lang"; // read in _lib/lang.js
    sidebars) rebuilt on its next visit instead of serving one old copy first. */
 function publish(collection) {
   updateTag(collection);
-  revalidatePath("/[lang]", "layout");
+  revalidatePath("/[site]/[lang]", "layout"); // the folders in app/, not the visitor's address
   revalidatePath("/sitemap.xml");
 }
 
 const MAX_IMAGE = 8 * 1024 * 1024; // 8 MB (next.config.mjs allows 10 MB per request)
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"];
-const LISTS = { news: "/admin/news", jobs: "/admin/careers", care: "/admin/care" };
+const LISTS = { news: "/admin/news", jobs: "/admin/careers", internships: "/admin/internships", care: "/admin/care" };
+const DELETABLE = ["news", "jobs", "internships"]; // the care services are a fixed set
+/* jobs and internships share their address (/karriere/…), so a slug may be used once among both */
+const SAME_ADDRESS = { jobs: ["jobs", "internships"], internships: ["jobs", "internships"] };
 
 /* only admin pages as targets after an action */
 const adminPath = (value, fallback) => (typeof value === "string" && /^\/admin(\/[a-z-]+)*$/.test(value) ? value : fallback);
@@ -54,11 +57,11 @@ export async function setAdminLang(formData) {
   (await cookies()).set(LANG_COOKIE, lang, { path: "/admin", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
 }
 
-/** One news post or job. Form: collection ("news" | "jobs"), slug, title, back */
+/** One news post, job or internship. Form: collection (DELETABLE), slug, title, back */
 export async function deleteItem(formData) {
   await requireAdmin();
   const collection = String(formData.get("collection"));
-  if (collection !== "news" && collection !== "jobs") return;
+  if (!DELETABLE.includes(collection)) return;
   await removeItem(collection, String(formData.get("slug")));
   publish(collection);
   const back = adminPath(formData.get("back"), LISTS[collection]);
@@ -66,7 +69,7 @@ export async function deleteItem(formData) {
 }
 
 /**
- * Hides a news post or job from the website, or shows it again. A hidden post
+ * Hides a news post, job or internship from the website, or shows it again. A hidden post
  * stays in the admin (and keeps its address) but is left out of every list,
  * box and the sitemap, and its page shows the 404 page.
  * Form: collection, slug, hidden ("1" hide, "0" show), title, back
@@ -74,7 +77,7 @@ export async function deleteItem(formData) {
 export async function setHidden(formData) {
   await requireAdmin();
   const collection = String(formData.get("collection"));
-  if (collection !== "news" && collection !== "jobs") return;
+  if (!DELETABLE.includes(collection)) return;
   const slug = String(formData.get("slug"));
   const current = await getItem(collection, slug);
   const back = adminPath(formData.get("back"), LISTS[collection]);
@@ -86,13 +89,13 @@ export async function setHidden(formData) {
   redirect(`${back}?${hide ? "hid" : "shown"}=${titleParam(current.de.title)}`);
 }
 
-/** Every Figma mockup, news and jobs (the care posts are fixed: edited, never deleted). */
-export async function deleteMockups(formData) {
+/** Switches the care services' own pages on or off (config/settings.js). Form: on ("1" / "0") */
+export async function setServicePages(formData) {
   await requireAdmin();
-  const removed = (await removeMockups("news")) + (await removeMockups("jobs"));
-  publish("news");
-  publish("jobs");
-  redirect(`${adminPath(formData.get("back"), "/admin")}?deletedMocks=${removed}`);
+  const on = formData.get("on") === "1";
+  await saveSettings({ servicePages: on });
+  publish("settings");
+  redirect(`${LISTS.care}?pages=${on ? "on" : "off"}`);
 }
 
 /* ---------- reading the form ---------- */
@@ -109,7 +112,7 @@ function readImage(formData, required) {
 }
 
 /**
- * Fields news posts and jobs share: slug, date, author, image. A new item gets
+ * Fields news posts, jobs and internships share: slug, date, author, image. A new item gets
  * its slug from the form (or the title) and needs an image; an existing one
  * keeps its slug and, without a new image, its current one.
  * Returns { values, errors }.
@@ -147,7 +150,7 @@ function postLanguage(formData, l) {
   };
 }
 
-/* the job fields: text per language (title, summary, the text with headings and
+/* the fields of a job or internship: text per language (title, summary, the text with headings and
    lists, lib/rich-text.js) and the contact person (name, phone and email from the form, address from the brand) */
 function readJob(formData, errors) {
   const email = text(formData, "contact_email");
@@ -182,7 +185,7 @@ function readJob(formData, errors) {
 /* Adds a new item; returns form errors for the page, or redirects to the list. */
 async function save(collection, slug, image, build) {
   const taken = { errors: { slug: "slugTaken" } };
-  if (await hasItem(collection, slug)) return taken;
+  for (const name of SAME_ADDRESS[collection] || [collection]) if (await hasItem(name, slug)) return taken;
   try {
     const url = await saveUpload(image, slug);
     await addItem(collection, build(url));
@@ -238,21 +241,21 @@ export async function updateNews(previous, formData) {
   }));
 }
 
-export async function createJob(previous, formData) {
+async function createOpening(collection, formData) {
   await requireAdmin();
   const { values, errors } = readCommon(formData);
   required(formData, TEXT_REQUIRED, errors);
   const fields = readJob(formData, errors);
   if (Object.keys(errors).length) return { errors };
 
-  return save("jobs", values.slug, values.image, (image) => ({ slug: values.slug, image, author: values.author, date: values.date, ...fields }));
+  return save(collection, values.slug, values.image, (image) => ({ slug: values.slug, image, author: values.author, date: values.date, ...fields }));
 }
 
-/** An existing job. Form as createJob; the slug names the job and stays. */
-export async function updateJob(previous, formData) {
+/* An existing one. Form as createOpening; the slug names it and stays. */
+async function updateOpening(collection, formData) {
   await requireAdmin();
-  const current = await getItem("jobs", text(formData, "slug"));
-  if (!current) redirect(LISTS.jobs);
+  const current = await getItem(collection, text(formData, "slug"));
+  if (!current) redirect(LISTS[collection]);
   const { values, errors } = readCommon(formData, current);
   required(formData, TEXT_REQUIRED, errors);
   const fields = readJob(formData, errors);
@@ -263,7 +266,7 @@ export async function updateJob(previous, formData) {
   const contact = fields.contact && old
     ? { ...fields.contact, company: old.company, street: old.street, city: old.city, ...(fields.contact.name.de === old.name?.de ? { name: old.name } : {}) }
     : fields.contact;
-  return update("jobs", current, values.image, (image) => ({
+  return update(collection, current, values.image, (image) => ({
     slug: current.slug,
     image,
     author: values.author,
@@ -271,6 +274,22 @@ export async function updateJob(previous, formData) {
     ...fields,
     ...(contact ? { contact } : {}),
   }));
+}
+
+export async function createJob(previous, formData) {
+  return createOpening("jobs", formData);
+}
+
+export async function updateJob(previous, formData) {
+  return updateOpening("jobs", formData);
+}
+
+export async function createInternship(previous, formData) {
+  return createOpening("internships", formData);
+}
+
+export async function updateInternship(previous, formData) {
+  return updateOpening("internships", formData);
 }
 
 /**

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/auth.php';
-
+require_once __DIR__ . '/items.php';
 /** Texts only this admin has; the rest is the Node admin's (dictionary.json, from app/admin/_lib/dictionary.js). */
 const EXTRA_TEXT = [
     'de' => [
@@ -84,6 +84,7 @@ function t(string $path, array $values = []): string
 const ICONS = [
     'news' => '<path d="M4.5 5.5h11v14h-9a2 2 0 0 1-2-2v-12Zm11 4h4v8a2 2 0 0 1-2 2M7.5 9h5M7.5 12.5h5M7.5 16h3"/>',
     'jobs' => '<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M8.5 7.5v-2a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v2M3.5 13h17"/>',
+    'internships' => '<path d="M12 5 2.5 9.5 12 14l9.5-4.5L12 5ZM6.5 11.5V16c0 1 2.5 2.5 5.5 2.5s5.5-1.5 5.5-2.5v-4.5M21.5 9.5V15"/>',
     'care' => '<path d="M12 19.5s-7.5-4.4-7.5-10A4 4 0 0 1 12 7a4 4 0 0 1 7.5 2.5c0 5.6-7.5 10-7.5 10Z"/>',
     'edit' => '<path d="M14.5 5.5l4 4M4.5 19.5l1-4.5L15.8 4.7a1.4 1.4 0 0 1 2 0l1.5 1.5a1.4 1.4 0 0 1 0 2L9 18.5l-4.5 1Z"/>',
     'lock' => '<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/>',
@@ -207,7 +208,7 @@ function panel_start(string $title, string $current): void
         . '<aside id="ad-sidebar" class="ad-sidebar"><a href="/admin/" class="ad-brand"><img src="' . h(site('monogram')) . '" alt="" width="36">'
         . "<span class=\"ad-brand-text\"><span class=\"ad-brand-name\">$town</span><span class=\"ad-brand-scope\">" . h(t('product')) . '</span></span></a>'
         . '<nav aria-label="' . h(t('nav.label')) . '" class="ad-nav"><ul class="ad-nav-list">'
-        . implode('', array_map(fn (string $type): string => $link($type, "/admin/?type=$type", $type, t("nav.$type")), ['news', 'jobs', 'care']))
+        . implode('', array_map(fn (string $type): string => $link($type, "/admin/?type=$type", $type, t("nav.$type")), TYPES))
         . $link('password', '/admin/password.php', 'lock', t('password.title'))
         . '</ul><a href="/" target="_blank" rel="noreferrer" class="ad-nav-link ad-nav-link--quiet">' . icon('globe', 18) . h(t('nav.website')) . icon('external', 14, 'ad-nav-trail') . '</a></nav>'
         . '<div class="ad-sidebar-foot"><div class="ad-sidebar-row"><span class="ad-muted">' . h(t('nav.language')) . '</span>' . lang_switch() . '</div>'

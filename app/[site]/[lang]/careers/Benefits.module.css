@@ -1,0 +1,80 @@
+/* Three to a row, centred, in the company's colour. */
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benefit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-m);
+  border-radius: var(--radius-standard);
+  /* the text shade: white on it is readable for all three companies */
+  background: var(--color-primary-text);
+  color: var(--color-white);
+  box-shadow: var(--shadow-downwards);
+  text-align: center;
+}
+
+.icon {
+  display: flex;
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.title {
+  font-size: var(--type-content-main-size);
+  font-weight: 700;
+  line-height: var(--line-height-content);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.text {
+  font-size: var(--type-content-secondary-size);
+  line-height: var(--line-height-content);
+  text-wrap: balance;
+}
+
+@media (max-width: 1199px) {
+  .benefits {
+    gap: 12px;
+  }
+
+  .benefit {
+    padding: var(--space-m) var(--space-s);
+  }
+}
+
+/* phones: the icon beside the text, so the lists stay short */
+@media (max-width: 767px) {
+  .benefits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .benefit {
+    flex-direction: row;
+    padding: var(--space-s);
+    text-align: start;
+  }
+
+  .icon {
+    width: 48px;
+    height: 48px;
+  }
+}

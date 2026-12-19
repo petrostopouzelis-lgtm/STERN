@@ -4,7 +4,7 @@ import EmptyState from "@/components/EmptyState/EmptyState";
 import PostCard from "@/components/PostCard/PostCard";
 import styles from "./page.module.css";
 
-/** Job openings on the Careers page: the cards, or the empty state. t: { openings, by, button } (content/careers.js) */
+/** Job openings on the Careers page: the cards, or the empty state. t: { openings, by, button, kinds } (content/careers.js) */
 export default function JobList({ jobs, t, lang }) {
   return (
     <section className={`container ${styles.openings}`} aria-labelledby="careers-openings">
@@ -32,6 +32,7 @@ export default function JobList({ jobs, t, lang }) {
                 id={`job-${job.slug}`}
                 headingLevel="h3"
                 image={job.image}
+                tag={{ label: t.kinds[job.kind], tone: job.kind === "internship" ? "light" : "brand" }}
                 title={job.title}
                 author={job.author && `${t.by} ${job.author}`}
                 date={formatDate(job.date, lang)}

@@ -5,8 +5,9 @@ import { shortDate } from "./lang";
 /* admin pages of each collection (edit form: <base>/<slug>) */
 const ADMIN = { news: "/admin/news", careers: "/admin/careers" };
 
-/* Store items as table rows (plain data for the Client Component). */
-export function toRows(items, route, lang) {
+/* Store items as table rows (plain data for the Client Component).
+   route: where they are on the site; admin: their admin page, if it is another one (internships) */
+export function toRows(items, route, lang, admin = ADMIN[route]) {
   return items.map((item) => ({
     slug: item.slug,
     image: item.image,
@@ -19,6 +20,6 @@ export function toRows(items, route, lang) {
     hidden: Boolean(item.hidden),
     hrefDe: href(route, "de", item.slug),
     hrefEn: href(route, "en", item.slug),
-    editHref: `${ADMIN[route]}/${item.slug}`,
+    editHref: `${admin}/${item.slug}`,
   }));
 }

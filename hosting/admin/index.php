@@ -1,7 +1,8 @@
 <?php
 /**
- * The lists: /admin/?type=news | jobs | care. News posts and jobs can be added,
- * hidden, shown and deleted; the care services are a fixed set and only edited.
+ * The lists: /admin/?type=news | jobs | internships | care. News posts, jobs and
+ * internships can be added, hidden, shown and deleted; the care services are a fixed set and only
+ * edited, with a switch that turns their own pages on and off, all together.
  */
 declare(strict_types=1);
 
@@ -23,11 +24,20 @@ $live = count(array_filter($rows, fn (array $row): bool => !$row['hidden']));
 [$title, $sub, $add, $column, $empty] = [
     'news' => [t('list.newsTitle'), t('list.newsSub', ['n' => $live]), t('list.newPost'), t('list.colPost'), t('list.emptyNews')],
     'jobs' => [t('list.jobsTitle'), t('list.jobsSub', ['n' => $live]), t('list.newJob'), t('list.colJob'), t('list.emptyJobs')],
+    'internships' => [t('list.internshipsTitle'), t('list.internshipsSub', ['n' => $live]), t('list.newInternship'), t('list.colInternship'), t('list.emptyInternships')],
     'care' => [t('care.title'), t('care.sub', ['n' => $live]), '', t('care.col'), ''],
 ][$type];
 
 panel_start($title, $type);
 page_head($title, $sub, $type === 'care' ? '' : "<a href=\"/admin/edit.php?type=$type\" class=\"ad-button\">" . icon('plus') . h($add) . '</a>');
+
+if ($type === 'care') {
+    $open = service_pages_open();
+    echo '<form method="post" class="ad-panel ad-switchrow">' . csrf_field() . '<div><h2 id="service-pages" class="ad-panel-title">' . h(t('care.pages.title')) . '</h2>'
+        . '<p id="service-pages-text" class="ad-hint">' . h(t($open ? 'care.pages.on' : 'care.pages.off')) . '</p></div>'
+        . '<button type="submit" name="action" value="' . ($open ? 'pages-off' : 'pages-on') . '" role="switch" aria-checked="' . ($open ? 'true' : 'false') . '" aria-labelledby="service-pages" aria-describedby="service-pages-text" class="ad-switch">'
+        . '<span class="ad-switch-track" aria-hidden="true"></span><span aria-hidden="true">' . h(t($open ? 'care.pages.stateOn' : 'care.pages.stateOff')) . '</span></button></form>';
+}
 
 if ($type !== 'care' && array_filter($rows, fn (array $row): bool => (bool) $row['mock'])) {
     echo '<form method="post" class="ad-notice ad-notice--info" data-confirm="' . h(t('mocks.confirm')) . '">' . csrf_field() . icon('alert', 18) . '<p>' . h(t('mocks.note')) . '</p>'
@@ -57,7 +67,7 @@ function list_row(array $row): string
     };
 
     $view = '';
-    if (!$row['hidden']) {
+    if (!$row['hidden'] && ($row['type'] !== 'care' || service_pages_open())) {
         foreach (['de' => t('list.viewDe'), 'en' => t('list.viewEn')] as $lang => $name) {
             $label = h(t('list.view') . " ($name)");
             $address = h(site('paths')[$row['type']][$lang] . "/{$row['slug']}");
@@ -81,10 +91,14 @@ function list_row(array $row): string
 /** Carries out the pressed button of a list. */
 function change_list(string $type): void
 {
-    if ($type === 'care') {
-        return; // a fixed set
-    }
     $action = posted('action');
+    if ($type === 'care') { // a fixed set: only the switch
+        if ($action === 'pages-on' || $action === 'pages-off') {
+            save_service_pages($action === 'pages-on');
+            flash(t($action === 'pages-on' ? 'care.pages.noticeOn' : 'care.pages.noticeOff'));
+        }
+        return;
+    }
     if ($action === 'delete-samples') {
         $count = query('DELETE FROM ' . table('items') . ' WHERE type = ? AND mock = 1', [$type])->rowCount();
         flash(t('notice.deletedMocks', ['n' => $count]));

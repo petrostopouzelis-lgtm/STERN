@@ -58,6 +58,7 @@ class Client {
 const visitor = new Client();
 const admin = new Client();
 const photo = (name = "photo.jpg", type = "image/jpeg", content = PHOTO) => new File([content], name, { type });
+const draw = async (address) => (await promisify(execFile)(CHROME, ["--headless=new", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=8000", "--dump-dom", BASE + address], { maxBuffer: 1e8 })).stdout;
 const api = async () => JSON.parse((await visitor.get("/api/content.php")).text);
 const keep = (name, html) => {
   if (!PAGES_DIR) return;
@@ -83,7 +84,7 @@ const entry = (more = {}) => ({
 /* ---------- static pages ---------- */
 
 test("pages, redirects and 404 pages", async () => {
-  for (const [address, text] of [["/", '<html lang="de"'], ["/aktuelles", '<html lang="de"'], ["/en", '<html lang="en"'], ["/en/news", '<html lang="en"'], ["/sitemap", 'href="/leistungen/basic-care"'], ["/en/site-map", 'href="/en/services/basic-care"'], ["/datenschutz", "Datenschutzerklärung"], ["/impressum", "DDG"], ["/cookie-richtlinie", "stern-a11y"], ["/barrierefreiheit", "BFSG"], ["/en/feedback", "mailto:"], ["/robots.txt", "Sitemap:"]]) {
+  for (const [address, text] of [["/", '<html lang="de"'], ["/aktuelles", '<html lang="de"'], ["/en", '<html lang="en"'], ["/en/news", '<html lang="en"'], ["/sitemap", 'href="/leistungen"'], ["/en/site-map", 'href="/en/services"'], ["/datenschutz", "Datenschutzerklärung"], ["/impressum", "DDG"], ["/cookie-richtlinie", "stern-a11y"], ["/barrierefreiheit", "BFSG"], ["/en/feedback", "mailto:"], ["/robots.txt", "Sitemap:"]]) {
     const { status, text: body } = await visitor.get(address);
     assert.equal(status, 200, address);
     assert.ok(body.includes(text), address);
@@ -121,7 +122,7 @@ test("before the setup the site works and the API says so without details", asyn
 });
 
 test("setup needs the key and works once", async () => {
-  const fields = { username: USER, password: PASSWORD, again: PASSWORD, samples: "1" };
+  const fields = { username: USER, password: PASSWORD, again: PASSWORD, openings: "1" };
   keep("install.html", (await admin.get("/admin/install.php")).text);
   assert.equal((await admin.post("/admin/install.php", { ...fields, setup_key: "wrong" })).status, 422);
   assert.equal((await admin.post("/admin/install.php", { ...fields, setup_key: SETUP_KEY, password: "kurz", again: "kurz" })).status, 422);
@@ -129,12 +130,14 @@ test("setup needs the key and works once", async () => {
   assert.equal(done.status, 303, done.text);
   assert.equal((await admin.get("/admin/install.php")).location, "/admin/login.php");
 
-  const { news, jobs, care } = await api();
-  assert.ok(news.length > 0 && jobs.length > 0);
+  const { news, jobs, internships, care } = await api();
+  assert.equal(news.length, 0); // no sample news: posts are added in the admin
+  assert.deepEqual(jobs.map((one) => one.slug), ["pflegefachkraft", "pflegefachassistenz", "pflegehilfskraft"]);
+  assert.deepEqual(internships.map((one) => one.slug), ["ausbildung-pflegefachfrau-pflegefachmann", "ausbildung-pflegefachassistenz"]);
   assert.equal(care.length, 7);
   assert.equal(care[0].slug, "treatment-care");
   assert.match(jobs[0].contact.mobile.href, /^tel:\+49/);
-  assert.ok(!("mock" in news[0]) && !("hidden" in news[0]));
+  assert.ok(!("mock" in jobs[0]) && !("hidden" in jobs[0]));
 });
 
 test("login, its limits and the protection of forms", async () => {
@@ -216,12 +219,13 @@ test("the post's page has its own title, preview and structured data", async () 
 });
 
 test("a browser draws lists and posts from the database", { skip: !CHROME }, async () => {
-  const draw = async (address) => (await promisify(execFile)(CHROME, ["--headless=new", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=8000", "--dump-dom", BASE + address], { maxBuffer: 1e8 })).stdout;
   assert.match(await draw("/aktuelles"), /<h2[^>]*>Größe &amp; "Ä" &lt;\/script&gt;&lt;b&gt;/);
   const page = await draw("/aktuelles/own-post");
   assert.match(page, /<h1[^>]*>Größe &amp; "Ä" &lt;\/script&gt;&lt;b&gt;<\/h1>/);
   assert.match(page, /<title>Größe &amp; "Ä"|<title>Größe &amp; &quot;Ä/);
-  assert.match(await draw("/en/careers"), /Nursing Assistant/);
+  const careers = await draw("/en/careers");
+  for (const text of ["Nursing Assistant", ">Job</span>", ">Internship</span>"]) assert.ok(careers.includes(text), text);
+  assert.match(await draw("/karriere/ausbildung-pflegefachassistenz"), /<h1[^>]*>Ausbildung/);
   assert.match(await draw("/sitemap"), /href="\/aktuelles\/own-post"/);
 });
 
@@ -282,6 +286,47 @@ test("jobs", async () => {
   const created = (await api()).jobs.find((one) => one.slug === "pflegekraft");
   assert.deepEqual(created.contact, { name: { de: "Frau A", en: "Frau A" }, mobile: { label: "0176 / 12 34", href: "tel:+491761234" }, email: "a@example.com" });
   assert.equal((await visitor.get("/karriere/pflegekraft")).status, 200);
+});
+
+test("internships: their own list, the jobs' addresses", async () => {
+  const list = "/admin/?type=internships";
+  const form = "/admin/edit.php?type=internships";
+  keep("list-internships.html", (await admin.get(list)).text);
+  keep("edit-internship.html", (await admin.get(form)).text);
+  assert.match((await admin.post(form, entry({ slug: "pflegefachkraft" }))).text, /id="slug-error"/, "a job has this address");
+  assert.match((await admin.post("/admin/edit.php?type=jobs", entry({ slug: "ausbildung-pflegefachassistenz" }))).text, /id="slug-error"/, "an internship has this address");
+  assert.equal((await admin.post(form, entry({ slug: "praktikum", contact_email: "a@example.com" }))).status, 303);
+  const { jobs, internships } = await api();
+  assert.ok(internships.some((one) => one.slug === "praktikum") && !jobs.some((one) => one.slug === "praktikum"));
+  for (const address of ["/karriere/praktikum", "/en/careers/praktikum", "/karriere/ausbildung-pflegefachassistenz"]) assert.equal((await visitor.get(address)).status, 200, address);
+  assert.match((await visitor.get("/sitemap.xml")).text, /\/karriere\/praktikum<\/loc>/);
+  await admin.post(list, { action: "delete", slug: "praktikum" });
+  assert.equal((await visitor.get("/karriere/praktikum")).status, 404);
+});
+
+test("the care services' own pages are switched on and off together", async () => {
+  const list = "/admin/?type=care";
+  const address = "/leistungen/basic-care";
+  const check = async (open) => {
+    assert.equal((await api()).servicePages, open);
+    assert.equal((await api()).care.length, 7, "the cards stay");
+    for (const one of [address, "/en/services/basic-care"]) assert.equal((await visitor.get(one)).status, open ? 200 : 404, one);
+    assert.equal((await visitor.get("/sitemap.xml")).text.includes(`${address}</loc>`), open);
+    assert.equal((await visitor.get("/leistungen")).status, 200);
+    const page = (await admin.get(list)).text;
+    assert.ok(page.includes(`role="switch" aria-checked="${open}"`));
+    assert.equal(page.includes(`href="${address}"`), open);
+    if (CHROME) for (const one of ["/", "/leistungen", "/sitemap"]) assert.equal((await draw(one)).includes(`href="${address}"`), open, one);
+  };
+  await check(false); // off to start with
+  keep("list-care-off.html", (await admin.get(list)).text);
+  assert.equal((await visitor.post(list, { action: "pages-on" }, { page: "/admin/login.php" })).location, "/admin/login.php", "not without login");
+  await check(false);
+  await admin.post(list, { action: "pages-on" });
+  await check(true);
+  await admin.post(list, { action: "pages-off" });
+  await check(false);
+  await admin.post(list, { action: "pages-on" }); // for the next test
 });
 
 test("care services are a fixed set: edited, never added, hidden or deleted", async () => {
