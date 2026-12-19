@@ -167,9 +167,10 @@ test("login, its limits and the protection of forms", async () => {
   keep("overview.html", list.text);
   // the overview, as the Node admin's /admin
   for (const text of ['aria-current="page"', 'id="ov-news"', 'id="ov-jobs"', 'id="ov-internships"', 'href="/admin/edit.php?type=jobs"', 'href="/admin/edit.php?type=news"']) assert.ok(list.text.includes(text), text);
-  const news = (await admin.get("/admin/?type=news")).text;
-  keep("list-news.html", news);
-  for (const text of ['data-tab="mock"', "data-search", "data-count"]) assert.ok(news.includes(text), text);
+  keep("list-news.html", (await admin.get("/admin/?type=news")).text); // empty yet: no news to start with
+  const jobs = (await admin.get("/admin/?type=jobs")).text;
+  keep("list-jobs.html", jobs);
+  for (const text of ['data-tab="mock"', "data-search", "data-count"]) assert.ok(jobs.includes(text), text);
   for (const address of ["/admin/assets/fonts.css", "/admin/assets/tokens.css", "/admin/assets/preview.css", "/admin/assets/admin.css", "/admin/assets/php.css", "/admin/assets/admin.js", "/admin/assets/rich-text.js", "/admin/assets/slug.js"]) assert.equal((await admin.get(address)).status, 200, address);
 });
 
