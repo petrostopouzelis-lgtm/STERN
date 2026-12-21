@@ -34,7 +34,7 @@ const professionEn = (f) =>
 /* the two authorities: name and address, then phone and email where they are known */
 const supervision = (f, t) => [
   [t.local, f.supervisor ? `${f.supervisor.name}, ${f.supervisor.address}` : t.localGap],
-  ...(f.supervisorContact ? [[t.phone, f.supervisorContact.phones], [t.email, f.supervisorContact.email]] : []),
+  ...(f.supervisorContact ? [[t.phone, f.supervisorContact.phones], ...(f.supervisorContact.fax ? [[t.fax, f.supervisorContact.fax]] : []), [t.email, f.supervisorContact.email]] : []),
   [t.higher, `${f.authorities.care.name}, ${f.authorities.care.address}`],
   [t.website, `[${f.authorities.care.url.replace("https://", "")}](${f.authorities.care.url})`],
 ];
@@ -56,7 +56,7 @@ export const legalNotice = {
         body: [
           "Wir sind ein ambulanter Pflegedienst. Die Zulassung zur Versorgung durch Versorgungsvertrag nach § 72 des Elften Buches Sozialgesetzbuch (SGB XI) erteilen die Landesverbände der Pflegekassen in Hessen.",
           "Die Aufsicht über ambulante Pflegedienste in Hessen liegt nach dem Hessischen Gesetz über Betreuungs- und Pflegeleistungen (HGBP) bei den Ämtern für Versorgung und Soziales:",
-          { facts: supervision(f, { local: "Zuständige Aufsichtsbehörde", localGap: "[[örtlich zuständiges Hessisches Amt für Versorgung und Soziales mit Anschrift]]", phone: "Telefon der Behörde", email: "E-Mail der Behörde", higher: "Obere Aufsichtsbehörde", website: "Webseite" }) },
+          { facts: supervision(f, { local: "Zuständige Aufsichtsbehörde", localGap: "[[örtlich zuständiges Hessisches Amt für Versorgung und Soziales mit Anschrift]]", phone: "Telefon der Behörde", fax: "Telefax der Behörde", email: "E-Mail der Behörde", higher: "Obere Aufsichtsbehörde", website: "Webseite" }) },
         ],
       },
       ...professionDe(f),
@@ -83,7 +83,7 @@ export const legalNotice = {
         body: [
           "We are a home care service. Approval to provide care, by a care contract under section 72 of Book XI of the German Social Code (SGB XI), is granted by the state associations of the long-term care insurance funds in Hesse.",
           "Under the Hessian Act on Care and Nursing Services (HGBP), home care services in Hesse are supervised by the state offices for social affairs (Ämter für Versorgung und Soziales):",
-          { facts: supervision(f, { local: "Supervisory authority", localGap: "[[responsible Hessisches Amt für Versorgung und Soziales, with address]]", phone: "Phone of the authority", email: "Email of the authority", higher: "Higher supervisory authority", website: "Website" }) },
+          { facts: supervision(f, { local: "Supervisory authority", localGap: "[[responsible Hessisches Amt für Versorgung und Soziales, with address]]", phone: "Phone of the authority", fax: "Fax of the authority", email: "Email of the authority", higher: "Higher supervisory authority", website: "Website" }) },
         ],
       },
       ...professionEn(f),

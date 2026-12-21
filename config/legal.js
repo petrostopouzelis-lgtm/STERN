@@ -27,20 +27,21 @@ const shared = {
   businessId: null, // Wirtschafts-Identifikationsnummer, "DE…": only shown when it is set
   editor: null, // a person's full name (§ 18 (2) MStV); set to false to leave the section out
   dataProtectionOfficer: null, // { email, phone } (a name too if the client gives one: name); false if none has to be named
-  supervisor: null, // the local office: { name, address, phones: [label], email }
+  supervisor: null, // the local office: { name, address, phones: [label], emails: [address], fax? }
   // Only if the lawyer says § 5 (1) no. 5 DDG applies (regulated profession, docs/legal-review.md):
   // { title: "Pflegefachfrau / Pflegefachmann", country: "Deutschland", chamber: null or "…" }. null: no section.
   profession: null,
 };
 
 /* The local supervisory office, the same for all three companies (client, 21 December 2026).
-   Phones and email of its care supervision (HGBP) from the client's list of 18 December 2026;
-   the office's general contact is 069 1567-1, post@havs-fra.hessen.de. */
+   Both contacts, as Petros asked: the office's general one (client's screenshot, 21 December)
+   and its care supervision's (HGBP, client's list of 18 December). */
 const supervisor = {
   name: "Hessisches Amt für Versorgung und Soziales Frankfurt am Main, Betreuungs- und Pflegeaufsicht (HGBP)",
   address: "Walter-Möller-Platz 1, 60439 Frankfurt am Main",
   phones: ["069 1567-1", "0611 327 644 879"],
-  email: "hgbp@havs-fra.hessen.de",
+  emails: ["post@havs-fra.hessen.de", "hgbp@havs-fra.hessen.de"],
+  fax: "0611 327644 893",
 };
 
 /* Data protection officer: one address for all three companies, a phone per company
