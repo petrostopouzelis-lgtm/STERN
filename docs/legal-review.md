@@ -30,7 +30,7 @@ All three: complaints to beschwerde@medicare-group.de, contact person Nina Gavri
 
 Still open:
 
-- **Hosting:** the data processing agreement with united-domains and how many days the server logs are kept (the client has asked united-domains).
+- **Hosting:** server logs are shown as deleted after 90 days at the latest (united-domains privacy notice of 28 August 2025, section 11: "a few days up to a maximum of 60 to 90 days"). Still open: whether a data processing agreement with united-domains is in place.
 - **Email providers:** Frankfurt uses Google Mail and Outlook, Offenbach Google Mail, GMX and Outlook, Rodgau Outlook. Google and Microsoft may process data outside the EU, so the sentence "no transfers outside the EU" in the privacy policy has to be checked once the forms send email, and each provider needs a data processing agreement (a free personal account usually has none).
 - **Data protection officer:** no name was given. Art. 13 GDPR only requires contact details; add `name` if the client wants it shown.
 - **"Verantwortlich für den Inhalt":** left out for all three, as the client asked for Frankfurt. With a news section § 18 (2) MStV may require it. Please confirm.
