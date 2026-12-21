@@ -15,12 +15,16 @@
  * Everything marked TODO is listed in the "missing to finalise" document.
  */
 
+/* Complaints about the care, for all three companies (client, 21 December 2026):
+   the feedback page's form and its complaints section. */
+const complaints = { feedbackEmail: "beschwerde@medicare-group.de", complaintsContact: "Nina Gavrilenko" };
+
 // Frankfurt's contact details, from the client's list of 18 December 2026.
 const frankfurtContact = {
   street: "Große Eschenheimer Straße 9",
   city: "60313 Frankfurt am Main",
   email: "kontakt@pflegedienst-stern.de",
-  feedbackEmail: "beschwerde@pflegedienst-stern.de", // Feedback page; without one it uses `email`
+  ...complaints, // feedbackEmail: Feedback page; without one it uses `email`
   phone: { label: "069 920 380 70", href: "tel:+496992038070" },
   phone2: { label: "069 920 380 71", href: "tel:+496992038071" },
   fax: "069 920 380 72",
@@ -35,6 +39,7 @@ const offenbachContact = {
   street: "Mainstraße 143",
   city: "63065 Offenbach am Main",
   email: "info@medicare-offenbach.de",
+  ...complaints,
   phone: { label: "069 / 77 06 75 77", href: "tel:+496977067577" },
   fax: "069 / 77 06 75 78",
   emergency: frankfurtContact.emergency, // TODO Offenbach's own emergency number, if it has one
@@ -45,6 +50,7 @@ const rodgauContact = {
   street: "Kronberger Straße 11", // TODO confirm: medicare-group.de says Obere Marktstraße 1-3
   city: "63110 Rodgau",
   email: "info@medicare-rodgau.de",
+  ...complaints,
   phone: { label: "06106 / 259 21 67", href: "tel:+4961062592167" },
   fax: "06106 / 259 21 66",
   emergency: frankfurtContact.emergency, // TODO confirm: medicare-rodgau.de still shows the old number, 0176 723 376 26
