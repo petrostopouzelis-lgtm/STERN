@@ -27,7 +27,7 @@
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1fr);
-  min-height: 638px;
+  min-height: 680px; /* Figma 638, a little taller so the text breathes (client feedback) */
   overflow: hidden;
 }
 
@@ -38,8 +38,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: var(--space-l);
-  padding: var(--space-xl) var(--space-l) var(--space-xl) var(--page-margin);
+  gap: 48px;
+  padding: 72px var(--space-l) 72px var(--page-margin);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
@@ -47,11 +47,16 @@
 .introBody {
   display: flex;
   flex-direction: column;
-  gap: var(--space-s);
+  gap: 20px;
 }
 
 .eyebrow {
   color: var(--color-primary-text);
+}
+
+.quote {
+  font-weight: 600;
+  font-style: italic;
 }
 
 .urgent {
