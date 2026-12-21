@@ -4,12 +4,22 @@
 const registerDe = (f) =>
   f.owner
     ? []
-    : [{ title: "Registereintrag", body: [{ facts: [["Register", "Handelsregister"], ["Registergericht", f.register?.court || "[[Amtsgericht, bei dem die Gesellschaft eingetragen ist]]"], ["Registernummer", f.register?.number || "[[HRB-Nummer]]"], ...(f.taxNumber ? [["Steuernummer", f.taxNumber]] : [])] }] }];
+    : [{ title: "Registereintrag", body: [{ facts: [["Register", "Handelsregister"], ["Registergericht", f.register?.court || "[[Amtsgericht, bei dem die Gesellschaft eingetragen ist]]"], ["Registernummer", f.register?.number || "[[HRB-Nummer]]"]] }] }];
+
+/* Steuernummer and Institutionskennzeichen, for every legal form */
+const numbersDe = (f) =>
+  f.taxNumber || f.ikNumber
+    ? [{ title: "Steuernummer und Institutionskennzeichen", body: [{ facts: [...(f.taxNumber ? [["Steuernummer", f.taxNumber]] : []), ...(f.ikNumber ? [["Institutionskennzeichen (IK)", f.ikNumber]] : [])] }] }]
+    : [];
+const numbersEn = (f) =>
+  f.taxNumber || f.ikNumber
+    ? [{ title: "Tax number and institution code", body: [{ facts: [...(f.taxNumber ? [["Tax number (Steuernummer)", f.taxNumber]] : []), ...(f.ikNumber ? [["Institution code (Institutionskennzeichen, IK)", f.ikNumber]] : [])] }] }]
+    : [];
 
 const registerEn = (f) =>
   f.owner
     ? []
-    : [{ title: "Commercial register", body: [{ facts: [["Register", "Commercial register (Handelsregister)"], ["Register court", f.register?.court || "[[local court where the company is registered]]"], ["Registration number", f.register?.number || "[[HRB number]]"], ...(f.taxNumber ? [["Tax number", f.taxNumber]] : [])] }] }];
+    : [{ title: "Commercial register", body: [{ facts: [["Register", "Commercial register (Handelsregister)"], ["Register court", f.register?.court || "[[local court where the company is registered]]"], ["Registration number", f.register?.number || "[[HRB number]]"]] }] }];
 
 /* § 5 (1) no. 5 DDG, only when config/legal.js sets profession */
 const professionDe = (f) =>
@@ -35,9 +45,10 @@ export const legalNotice = {
     title: "Impressum",
     lead: "Angaben gemäß § 5 des Digitale-Dienste-Gesetzes (DDG)",
     sections: [
-      { title: "Anbieter", body: [{ facts: [["Unternehmen", f.name], ["Anschrift", `${f.street}, ${f.city}`], f.owner ? ["Inhaber/in", `${f.owner} [[bitte bestätigen]]`] : ["Vertreten durch", f.representative || "[[Vor- und Nachname der Geschäftsführung laut Handelsregister]]"]] }] },
+      { title: "Anbieter", body: [{ facts: [["Unternehmen", f.name], ["Anschrift", `${f.street}, ${f.city}`], ...(f.owner ? [["Inhaber/in", f.owner]] : [["Vertreten durch die Geschäftsführung", f.representative || "[[Vor- und Nachname der Geschäftsführung laut Handelsregister]]"], ...(f.procuration ? [["Prokura", f.procuration]] : [])])] }] },
       { title: "Kontakt", body: [{ facts: [["Telefon", f.phones], ["Telefax", f.fax], ...(f.mobile ? [["Mobil", f.mobile]] : []), ["E-Mail", f.email]] }] },
       ...registerDe(f),
+      ...numbersDe(f),
       ...(f.vatId === false ? [] : [{ title: "Umsatzsteuer-Identifikationsnummer", body: [f.vatId ? `Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: ${f.vatId}` : "[[USt-IdNr. oder Wirtschafts-Identifikationsnummer, falls vorhanden; sonst entfällt dieser Abschnitt]]"] }]),
       ...(f.businessId ? [{ title: "Wirtschafts-Identifikationsnummer", body: [`Wirtschafts-Identifikationsnummer gemäß § 139c der Abgabenordnung: ${f.businessId}`] }] : []),
       {
@@ -61,9 +72,10 @@ export const legalNotice = {
     title: "Legal Notice",
     lead: "Information required by section 5 of the German Digital Services Act (DDG). The German version is authoritative.",
     sections: [
-      { title: "Provider", body: [{ facts: [["Company", f.name], ["Address", `${f.street}, ${f.city}, Germany`], f.owner ? ["Owner", `${f.owner} [[please confirm]]`] : ["Represented by", f.representative || "[[first and last name of the managing director as in the commercial register]]"]] }] },
+      { title: "Provider", body: [{ facts: [["Company", f.name], ["Address", `${f.street}, ${f.city}, Germany`], ...(f.owner ? [["Owner", f.owner]] : [["Represented by the managing directors", f.representative || "[[first and last name of the managing director as in the commercial register]]"], ...(f.procuration ? [["Authorised signatory (Prokura)", f.procuration]] : [])])] }] },
       { title: "Contact", body: [{ facts: [["Phone", f.phones], ["Fax", f.fax], ...(f.mobile ? [["Mobile", f.mobile]] : []), ["Email", f.email]] }] },
       ...registerEn(f),
+      ...numbersEn(f),
       ...(f.vatId === false ? [] : [{ title: "VAT identification number", body: [f.vatId ? `VAT identification number under section 27a of the German VAT Act: ${f.vatId}` : "[[VAT ID or business identification number, if there is one; otherwise this section is removed]]"] }]),
       ...(f.businessId ? [{ title: "Business identification number", body: [`Business identification number (Wirtschafts-Identifikationsnummer) under section 139c of the German Fiscal Code: ${f.businessId}`] }] : []),
       {

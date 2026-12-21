@@ -21,7 +21,7 @@ export const privacy = {
         ],
       },
       { title: "Verantwortlicher", body: ["Verantwortlich für die Datenverarbeitung auf dieser Website ist:", { facts: [["Unternehmen", f.name], ["Anschrift", `${f.street}, ${f.city}`], ["Telefon", f.phone], ["E-Mail", f.email]] }] },
-      ...(f.dataProtectionOfficer === false ? [] : [{ title: "Datenschutzbeauftragte Person", body: [f.dataProtectionOfficer || "[[Kontaktdaten der oder des Datenschutzbeauftragten]]"] }]),
+      ...(f.dataProtectionOfficer === false ? [] : [{ title: "Datenschutzbeauftragte Person", body: [f.dataProtectionOfficer ? { facts: [...(f.dataProtectionOfficer.name ? [["Name", f.dataProtectionOfficer.name]] : []), ["E-Mail", `[${f.dataProtectionOfficer.email}](mailto:${f.dataProtectionOfficer.email})`], ["Telefon", `[${f.dataProtectionOfficer.phone}](tel:${f.dataProtectionOfficer.phone.replace(/\s/g, "")})`]] } : "[[Kontaktdaten der oder des Datenschutzbeauftragten]]"] }]),
       {
         title: "Besuch der Website und Server-Protokolle",
         body: [
@@ -113,7 +113,7 @@ export const privacy = {
         ],
       },
       { title: "Controller", body: ["The controller for data processing on this website is:", { facts: [["Company", f.name], ["Address", `${f.street}, ${f.city}, Germany`], ["Phone", f.phone], ["Email", f.email]] }] },
-      ...(f.dataProtectionOfficer === false ? [] : [{ title: "Data protection officer", body: [f.dataProtectionOfficer || "[[contact details of the data protection officer]]"] }]),
+      ...(f.dataProtectionOfficer === false ? [] : [{ title: "Data protection officer", body: [f.dataProtectionOfficer ? { facts: [...(f.dataProtectionOfficer.name ? [["Name", f.dataProtectionOfficer.name]] : []), ["Email", `[${f.dataProtectionOfficer.email}](mailto:${f.dataProtectionOfficer.email})`], ["Phone", `[${f.dataProtectionOfficer.phone}](tel:${f.dataProtectionOfficer.phone.replace(/\s/g, "")})`]] } : "[[contact details of the data protection officer]]"] }]),
       {
         title: "Visiting the website and server logs",
         body: [

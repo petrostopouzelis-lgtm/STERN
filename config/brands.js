@@ -24,6 +24,7 @@ const frankfurtContact = {
   street: "Große Eschenheimer Straße 9",
   city: "60313 Frankfurt am Main",
   email: "kontakt@pflegedienst-stern.de",
+  careersEmail: "bewerbung@pflegedienst-stern.de", // applications ({careersEmail} in the page text)
   ...complaints, // feedbackEmail: Feedback page; without one it uses `email`
   phone: { label: "069 920 380 70", href: "tel:+496992038070" },
   phone2: { label: "069 920 380 71", href: "tel:+496992038071" },
@@ -33,27 +34,28 @@ const frankfurtContact = {
   management: "Natalia Sadetskaya",
 };
 
-/* From the companies' current websites (medicare-group.de/standorte, legal notice
-   of medicare-rodgau.de), read on 15 December 2026. TODO confirm all of it. */
+/* Offenbach and Rodgau: from the client's list of 21 December 2026 */
 const offenbachContact = {
   street: "Mainstraße 143",
   city: "63065 Offenbach am Main",
-  email: "info@medicare-offenbach.de",
+  email: "info@pflegedienst-am-main.de",
+  careersEmail: "bewerbung@pflegedienst-am-main.de",
   ...complaints,
-  phone: { label: "069 / 77 06 75 77", href: "tel:+496977067577" },
-  fax: "069 / 77 06 75 78",
-  emergency: frankfurtContact.emergency, // TODO Offenbach's own emergency number, if it has one
+  phone: { label: "069 770 675 77", href: "tel:+496977067577" },
+  fax: "069 770 675 78",
+  emergency: frankfurtContact.emergency, // the same number as Frankfurt (client, 21 December 2026)
   management: null,
 };
 
 const rodgauContact = {
-  street: "Kronberger Straße 11", // TODO confirm: medicare-group.de says Obere Marktstraße 1-3
+  street: "Kronberger Straße 11",
   city: "63110 Rodgau",
-  email: "info@medicare-rodgau.de",
+  email: "info@pflegedienst-rodgau.de",
+  careersEmail: "bewerbung@pflegedienst-rodgau.de",
   ...complaints,
-  phone: { label: "06106 / 259 21 67", href: "tel:+4961062592167" },
-  fax: "06106 / 259 21 66",
-  emergency: frankfurtContact.emergency, // TODO confirm: medicare-rodgau.de still shows the old number, 0176 723 376 26
+  phone: { label: "06106 259 21 67", href: "tel:+4961062592167" },
+  fax: "06106 259 21 66",
+  emergency: { label: "0176 311 93750", href: "tel:+4917631193750" },
   management: null,
 };
 
@@ -99,7 +101,7 @@ export const brands = {
     nameInText: "Ambulante Kranken- und Altenpflege am Main GmbH", // page text ({company}); TODO a shorter name
     careName: "Ambulante Kranken- und Altenpflege am Main GmbH",
     careNameThe: "Die Ambulante Kranken- und Altenpflege am Main GmbH",
-    companyName: "Ambulante Kranken- und Altenpflege am Main GmbH", // as written in the logo; TODO confirm
+    companyName: "Ambulante Kranken- und Altenpflege am Main GmbH", // confirmed by the client, 21 December 2026
     siteUrl: siteUrl(process.env.NEXT_PUBLIC_SITE_URL_OFFENBACH),
     contact: offenbachContact,
     documents: { qualityReport: null }, // TODO
@@ -127,10 +129,10 @@ export const brands = {
     id: "rodgau",
     town: "Rodgau",
     shortName: "Rodgau", // browser tab; the town until the company has a short name
-    nameInText: "Ambulanter Pflegedienst Rodgau", // page text ({company}); TODO the real name
-    careName: "Ambulanter Pflegedienst Rodgau",
-    careNameThe: "Der Ambulante Pflegedienst Rodgau",
-    companyName: "Ambulanter Pflegedienst Rodgau", // TODO: the company's real name (not in Figma)
+    nameInText: "Pflegedienst Rodgau", // page text ({company}); the company's name (client, 21 December 2026)
+    careName: "Pflegedienst Rodgau",
+    careNameThe: "Der Pflegedienst Rodgau",
+    companyName: "Pflegedienst Rodgau", // a sole proprietorship; the owner is in config/legal.js
     siteUrl: siteUrl(process.env.NEXT_PUBLIC_SITE_URL_RODGAU),
     contact: rodgauContact,
     documents: { qualityReport: null }, // TODO
@@ -183,9 +185,6 @@ export function partnersOf(brand) {
 /* "Frankfurt am Main" -> "Frankfurt", as the page text names the towns */
 const townName = (brand) => brand.town.replace(/ am Main$/, "");
 
-/* Applications for all three companies go to one address (client, December 2026) */
-const CAREERS_EMAIL = "bewerbung@pflegedienst-stern.de";
-
 /**
  * Fills the company placeholders in page text (content/*.js) for one brand:
  * {company} -> "STERN" / the company's name, {careName} and {theCareName} -> the
@@ -203,7 +202,7 @@ export function brandText(value, brand) {
       .replaceAll("{theCareName}", brand.careNameThe)
       .replaceAll("{town}", townName(brand))
       .replaceAll("{fullTown}", brand.town)
-      .replaceAll("{careersEmail}", CAREERS_EMAIL)
+      .replaceAll("{careersEmail}", brand.contact.careersEmail)
       .replaceAll("{partner1}", townName(p1))
       .replaceAll("{partner2}", townName(p2));
   }
