@@ -28,7 +28,7 @@ export const privacy = {
           "Wenn Sie unsere Website aufrufen, übermittelt Ihr Browser technische Daten an den Server. Diese werden in Protokolldateien gespeichert:",
           ["IP-Adresse", "Datum und Uhrzeit des Zugriffs", "aufgerufene Adresse, Statuscode und übertragene Datenmenge", "zuvor besuchte Seite, falls Ihr Browser sie übermittelt", "Browsertyp und Betriebssystem"],
           "Wir brauchen diese Daten, um die Website auszuliefern, Störungen zu beheben und Angriffe abzuwehren. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Unser berechtigtes Interesse ist der sichere und zuverlässige Betrieb der Website. Wir führen die Protokolle nicht mit anderen Daten zusammen.",
-          `Die Protokolle werden nach ${f.logDays ? `${f.logDays} Tagen` : "[[Anzahl Tage laut Hosting-Anbieter]]"} gelöscht. Länger bewahren wir sie nur auf, wenn das zur Aufklärung eines konkreten Sicherheitsvorfalls nötig ist.`,
+          `Die Protokolle werden ${f.logDays ? `spätestens nach ${f.logDays} Tagen` : "nach [[Anzahl Tage laut Hosting-Anbieter]]"} gelöscht. Länger bewahren wir sie nur auf, wenn das zur Aufklärung eines konkreten Sicherheitsvorfalls nötig ist.`,
         ],
       },
       {
@@ -120,7 +120,7 @@ export const privacy = {
           "When you open our website, your browser sends technical data to the server. It is stored in log files:",
           ["IP address", "date and time of access", "address requested, status code and amount of data transferred", "previously visited page, if your browser sends it", "browser type and operating system"],
           "We need this data to deliver the website, fix faults and fend off attacks. The legal basis is Art. 6 (1) (f) GDPR. Our legitimate interest is the secure and reliable operation of the website. We do not combine the logs with other data.",
-          `The logs are deleted after ${f.logDays ? `${f.logDays} days` : "[[number of days according to the hosting provider]]"}. We keep them longer only if this is needed to investigate a specific security incident.`,
+          `The logs are deleted ${f.logDays ? `after ${f.logDays} days at the latest` : "after [[number of days according to the hosting provider]]"}. We keep them longer only if this is needed to investigate a specific security incident.`,
         ],
       },
       {

@@ -15,7 +15,9 @@ const shared = {
   updated: "2026-12-18", // date shown as "Stand" / "Last updated"
   // Taken from the host's own website; check that this is the contract partner
   host: { name: "united-domains GmbH", address: "Gautinger Straße 10, 82319 Starnberg" },
-  logDays: null, // how long the host keeps its server logs, in days
+  // How long the host keeps its server logs, in days: at most 60 to 90 days according to the privacy
+  // notice of united-domains of 28 August 2025 (section 11). The upper limit is used; confirm with united-domains.
+  logDays: 90,
   // Managing director(s), as in the commercial register. The same people sign for the news section (editor).
   representative: null,
   taxNumber: null, // Steuernummer: only shown when it is set
