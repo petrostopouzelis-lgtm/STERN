@@ -9,9 +9,15 @@ const about = {
     metaTitle: "Über uns",
     intro: {
       eyebrow: "Über uns",
-      title: "Zuverlässige, respektvolle häusliche Pflege in Frankfurt am Main.",
-      text: ["Wir helfen Menschen, gut zu Hause zu leben.", "Sicher, unabhängig und in Würde."],
-      urgent: "Bei dringendem Bedarf lautet unsere Rufbereitschaft",
+      title: "Seit über 25 Jahren zuverlässig in der häuslichen Pflege – im Herzen Frankfurts.",
+      text: [
+        "Als familiengeführter Pflegedienst in dritter Generation stehen wir für professionelle Pflege mit Herz, Menschlichkeit und Verantwortung. Wir verbinden langjährige Erfahrung und fachliche Kompetenz mit persönlicher Nähe und familiären Werten.",
+        "365 Tage im Jahr sind wir für Sie da – mit Engagement, Einfühlungsvermögen und Respekt. Wir begleiten pflegebedürftige Menschen in ihrem vertrauten Zuhause und bieten ihren Angehörigen verlässliche Unterstützung und Entlastung.",
+        "Unser Ziel ist es, Menschen ein selbstbestimmtes Leben in den eigenen vier Wänden zu ermöglichen. Sicher, unabhängig und in Würde.",
+      ],
+      quote: "Pflege ist für uns nicht nur ein Beruf, sondern eine Herzensangelegenheit – seit drei Generationen.",
+      urgent: "Bei dringendem Bedarf erreichen Sie unsere Rufbereitschaft unter",
+      urgentEnd: ".",
     },
     promise: {
       title: "Unsere Mission & Unser Versprechen",
@@ -38,7 +44,7 @@ const about = {
         { title: "Überprüfen & anpassen.", text: ["Wir überprüfen die Fortschritte und aktualisieren den Plan gemeinsam. Wir decken auch geplante oder ungeplante Ausfälle von pflegenden Angehörigen durch Verhinderungspflege ab."] },
       ],
       qualityTitle: "Qualität & Sicherheit",
-      qualityText: "Unabhängige Qualitätsprüfungen (MDK) und kontinuierliche Personalschulungen bilden das Fundament unserer Pflege. Details zu Audits, Organisation und Patientenfeedback finden Sie in unserem Transparenzbericht.",
+      qualityText: "Unabhängige Qualitätsprüfungen (MD) und kontinuierliche Personalschulungen bilden das Fundament unserer Pflege. Details zu Audits, Organisation und Patientenfeedback finden Sie in unserem Transparenzbericht.",
       qualityItems: [
         { title: "Kontinuierliche Weiterbildung.", text: "Regelmäßige interne Fortbildungen halten die Standards hoch und konstant." },
         { title: "Infektionsschutz & Hygiene.", text: "Die Haushaltshilfe folgt strengen Hygienepraktiken (Flächendesinfektion, sicherer Umgang mit Lebensmitteln)." },
@@ -70,9 +76,15 @@ const about = {
     metaTitle: "About Us",
     intro: {
       eyebrow: "About Us",
-      title: "Reliable, respectful home care in Frankfurt-Main.",
-      text: ["We help people live well at home.", "Safely, independently, and with dignity."],
-      urgent: "For urgent needs, our on-call line is",
+      title: "Reliable home care for over 25 years, in the heart of Frankfurt.",
+      text: [
+        "As a family-run care service in its third generation, we stand for professional care with heart, humanity, and responsibility. We combine many years of experience and professional expertise with personal closeness and family values.",
+        "We are there for you 365 days a year, with dedication, empathy, and respect. We support people in need of care in the familiar surroundings of their own home and offer their relatives reliable support and relief.",
+        "Our goal is to enable people to live a self-determined life in their own home. Safely, independently, and with dignity.",
+      ],
+      quote: "For us, care is not just a profession but a matter of the heart, for three generations now.",
+      urgent: "For urgent needs, you can reach our on-call service at",
+      urgentEnd: ".",
     },
     promise: {
       title: "Our mission & promise",
@@ -99,7 +111,7 @@ const about = {
         { title: "Review & adjust.", text: ["We check progress and update the plan together.", "We also cover planned or unplanned absences of family caregivers with Verhinderungspflege (relief care)."] },
       ],
       qualityTitle: "Quality & safety",
-      qualityText: "Independent quality checks (MDK) and continuous staff training underpin our care. See our transparency report for details on audits, organization, and patient feedback.",
+      qualityText: "Independent quality checks (MD) and continuous staff training underpin our care. See our transparency report for details on audits, organization, and patient feedback.",
       qualityItems: [
         { title: "Continuous training.", text: "Regular in-service education keeps standards high and consistent." },
         { title: "Infection control & hygiene.", text: "Household help follows strict hygiene practices (surface disinfection, safe food handling)." },

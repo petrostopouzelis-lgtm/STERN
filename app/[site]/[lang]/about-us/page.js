@@ -24,7 +24,7 @@ const PHOTO_BLUR_NARROW = blurLayers(5.9, 79.5, 93.6);
 export async function generateMetadata({ params }) {
   const { lang } = await params;
   const t = getAboutContent(lang);
-  return pageMetadata({ route: "about", lang, title: t.metaTitle, description: t.intro.title + " " + t.intro.text.join(" "), image: "/images/about/team.jpg" });
+  return pageMetadata({ route: "about", lang, title: t.metaTitle, description: t.intro.title + " " + t.intro.text[0], image: "/images/about/team.jpg" });
 }
 
 export default async function AboutPage({ params }) {
@@ -46,16 +46,18 @@ export default async function AboutPage({ params }) {
             </h1>
           </div>
           <div className={styles.introBody}>
-            <p className="content-main">
-              {t.intro.text[0]}
-              <br />
-              {t.intro.text[1]}
-            </p>
+            {t.intro.text.map((paragraph) => (
+              <p key={paragraph.slice(0, 20)} className="content-main">
+                {paragraph}
+              </p>
+            ))}
+            <p className={`content-main ${styles.quote}`}>{t.intro.quote}</p>
             <p className={`content-main ${styles.urgent}`}>
               {t.intro.urgent}{" "}
               <a href={brand.contact.emergency.href} className={styles.urgentNumber}>
                 {brand.contact.emergency.label}
               </a>
+              {t.intro.urgentEnd}
             </p>
           </div>
         </div>
