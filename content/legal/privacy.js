@@ -21,14 +21,14 @@ export const privacy = {
         ],
       },
       { title: "Verantwortlicher", body: ["Verantwortlich für die Datenverarbeitung auf dieser Website ist:", { facts: [["Unternehmen", f.name], ["Anschrift", `${f.street}, ${f.city}`], ["Telefon", f.phone], ["E-Mail", f.email]] }] },
-      ...(f.dataProtectionOfficer === false ? [] : [{ title: "Datenschutzbeauftragte Person", body: [f.dataProtectionOfficer || "[[Kontaktdaten der oder des Datenschutzbeauftragten]]"] }]),
+      ...(f.dataProtectionOfficer === false ? [] : [{ title: "Datenschutzbeauftragte Person", body: [f.dataProtectionOfficer ? { facts: [...(f.dataProtectionOfficer.name ? [["Name", f.dataProtectionOfficer.name]] : []), ["E-Mail", `[${f.dataProtectionOfficer.email}](mailto:${f.dataProtectionOfficer.email})`], ["Telefon", `[${f.dataProtectionOfficer.phone}](tel:${f.dataProtectionOfficer.phone.replace(/\s/g, "")})`]] } : "[[Kontaktdaten der oder des Datenschutzbeauftragten]]"] }]),
       {
         title: "Besuch der Website und Server-Protokolle",
         body: [
           "Wenn Sie unsere Website aufrufen, übermittelt Ihr Browser technische Daten an den Server. Diese werden in Protokolldateien gespeichert:",
           ["IP-Adresse", "Datum und Uhrzeit des Zugriffs", "aufgerufene Adresse, Statuscode und übertragene Datenmenge", "zuvor besuchte Seite, falls Ihr Browser sie übermittelt", "Browsertyp und Betriebssystem"],
           "Wir brauchen diese Daten, um die Website auszuliefern, Störungen zu beheben und Angriffe abzuwehren. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Unser berechtigtes Interesse ist der sichere und zuverlässige Betrieb der Website. Wir führen die Protokolle nicht mit anderen Daten zusammen.",
-          `Die Protokolle werden nach ${f.logDays ? `${f.logDays} Tagen` : "[[Anzahl Tage laut Hosting-Anbieter]]"} gelöscht. Länger bewahren wir sie nur auf, wenn das zur Aufklärung eines konkreten Sicherheitsvorfalls nötig ist.`,
+          `Die Protokolle werden ${f.logDays ? `spätestens nach ${f.logDays} Tagen` : "nach [[Anzahl Tage laut Hosting-Anbieter]]"} gelöscht. Länger bewahren wir sie nur auf, wenn das zur Aufklärung eines konkreten Sicherheitsvorfalls nötig ist.`,
         ],
       },
       {
@@ -113,14 +113,14 @@ export const privacy = {
         ],
       },
       { title: "Controller", body: ["The controller for data processing on this website is:", { facts: [["Company", f.name], ["Address", `${f.street}, ${f.city}, Germany`], ["Phone", f.phone], ["Email", f.email]] }] },
-      ...(f.dataProtectionOfficer === false ? [] : [{ title: "Data protection officer", body: [f.dataProtectionOfficer || "[[contact details of the data protection officer]]"] }]),
+      ...(f.dataProtectionOfficer === false ? [] : [{ title: "Data protection officer", body: [f.dataProtectionOfficer ? { facts: [...(f.dataProtectionOfficer.name ? [["Name", f.dataProtectionOfficer.name]] : []), ["Email", `[${f.dataProtectionOfficer.email}](mailto:${f.dataProtectionOfficer.email})`], ["Phone", `[${f.dataProtectionOfficer.phone}](tel:${f.dataProtectionOfficer.phone.replace(/\s/g, "")})`]] } : "[[contact details of the data protection officer]]"] }]),
       {
         title: "Visiting the website and server logs",
         body: [
           "When you open our website, your browser sends technical data to the server. It is stored in log files:",
           ["IP address", "date and time of access", "address requested, status code and amount of data transferred", "previously visited page, if your browser sends it", "browser type and operating system"],
           "We need this data to deliver the website, fix faults and fend off attacks. The legal basis is Art. 6 (1) (f) GDPR. Our legitimate interest is the secure and reliable operation of the website. We do not combine the logs with other data.",
-          `The logs are deleted after ${f.logDays ? `${f.logDays} days` : "[[number of days according to the hosting provider]]"}. We keep them longer only if this is needed to investigate a specific security incident.`,
+          `The logs are deleted ${f.logDays ? `after ${f.logDays} days at the latest` : "after [[number of days according to the hosting provider]]"}. We keep them longer only if this is needed to investigate a specific security incident.`,
         ],
       },
       {

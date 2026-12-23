@@ -48,6 +48,11 @@ export default async function FeedbackPage({ params }) {
           {t.complaints.title}
         </h2>
         <p className="content-main">{t.complaints.text}</p>
+        {c.complaintsContact && (
+          <p className="content-main">
+            <strong>{t.complaints.contact}</strong> {c.complaintsContact}, <a href={`mailto:${email}`}>{email}</a>
+          </p>
+        )}
         <h3 className="header-main">{t.complaints.outsideTitle}</h3>
         <BulletList
           className="content-main"

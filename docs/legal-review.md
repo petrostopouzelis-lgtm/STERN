@@ -4,29 +4,39 @@ The privacy policy, cookie policy, legal notice, accessibility statement and the
 this website does today and were written from the texts of the laws in December 2026. They are not legal advice:
 have them checked by a lawyer or the data protection officer.
 
-- Missing facts are filled in once, in `config/legal.js` (contact details: `config/brands.js`). They then appear in German and English.
+- Facts are filled in once, in `config/legal.js` (contact details: `config/brands.js`). They then appear in German and English.
 - The texts are in `content/legal/`.
 - When a company's texts are approved, set `reviewed: true` for it in `config/legal.js` and the date in `updated`. The "Draft" notice goes away and search engines may list the pages.
 
-## 1. Facts the companies have to supply
+## 1. Facts the companies have supplied, and what is still open
+
+All in `config/legal.js` and `config/brands.js`, from the client's lists of 18 and 21 December 2026.
 
 | | Frankfurt | Offenbach | Rodgau |
 | --- | --- | --- | --- |
-| Exact company name | Confirm: this site says "Ambulante **Alten- und Krankenpflege** Stern GmbH", medicare-group.de says "Ambulante **Kranken- und Altenpflege** Stern GmbH" | Confirm: Ambulante Kranken- und Altenpflege am Main GmbH | **Missing**, with the legal form. The current website says "Pflegedienst Rodgau" with one owner; a file name on medicare-group.de suggests a partnership (GbR) |
-| Managing director or owner | Nina Gavrilenko, Renata Gavrylenko, Ievgenii Grebeniuk, Selim Arslan (client, December 2026) | **Missing** | Confirm: Renata Gavrylenko as owner |
-| Register court and number | Frankfurt am Main, HRB 119938 (client, December 2026) | **Missing** | Only if registered |
-| Address | Große Eschenheimer Straße 9, 60313 Frankfurt | Confirm: Mainstraße 143, 63065 Offenbach | Confirm: Kronberger Straße 11 (own website) or Obere Marktstraße 1–3 (medicare-group.de), 63110 Rodgau |
-| Phone, fax, email | 069 920 380 70, -71, fax -72, kontakt@pflegedienst-stern.de (client, December 2026) | Confirm: 069 / 77 06 75 77, -78, info@medicare-offenbach.de | Confirm: 06106 / 259 21 67, -66, info@medicare-rodgau.de |
-| Emergency number | 0176 845 34310 (client, December 2026) | **Missing**, Frankfurt's is shown | Confirm: Frankfurt's is shown, its own website says 0176 723 376 26 |
+| Company | Ambulante Alten- und Krankenpflege Stern GmbH | Ambulante Kranken- und Altenpflege am Main GmbH | Pflegedienst Rodgau, sole proprietorship (Einzelunternehmen) |
+| Managing directors / owner | Renata Gavrylenko, Ievgenii Grebeniuk, Selim Arslan; Prokura: Nina Gavrilenko | Ievgenii Grebeniuk; Prokura: Nina Gavrilenko | Owner: Renata Gavrylenko |
+| Register | Amtsgericht Frankfurt am Main, HRB 119938 | Amtsgericht Offenbach am Main, HRB 46496 | Not registered |
+| Tax number / IK | 014 228 33085 / 462 646 208 | 035 228 31847 / 462 644 796 | 044 820 30572 / 460 601 303 |
+| VAT ID / business ID | Business ID DE476152714 | **In progress**: add `vatId` when issued | None |
+| Address | Große Eschenheimer Straße 9, 60313 Frankfurt am Main | Mainstraße 143, 63065 Offenbach am Main | Kronberger Straße 11, 63110 Rodgau |
+| Phone, fax, email | 069 920 380 70, -71, fax -72, kontakt@pflegedienst-stern.de | 069 770 675 77, fax -78, info@pflegedienst-am-main.de | 06106 259 21 67, fax -66, info@pflegedienst-rodgau.de |
+| Emergency number | 0176 845 34310 | 0176 845 34310 (the same) | 0176 311 93750 |
+| Contact form (when connected) | kontakt@pflegedienst-stern.de, read by Selim Arslan | kontakt@pflegedienst-am-main.de, read by Diana Kogan | kontakt@pflegedienst-rodgau.de, read by Renata Gavrylenko |
+| Applications | bewerbung@pflegedienst-stern.de, Selim Arslan | bewerbung@pflegedienst-am-main.de, Diana Kogan | bewerbung@pflegedienst-rodgau.de, Renata Gavrylenko |
+| Data protection officer | datenschutz@medicare-group.de, +49 176 56430499 | datenschutz@medicare-group.de, +49 176 56430499 | datenschutz@medicare-group.de, +49 152 26881405 |
 
-For each company as well:
+All three: complaints to beschwerde@medicare-group.de, contact person Nina Gavrilenko. Supervisory office for all three: Hessisches Amt für Versorgung und Soziales Frankfurt am Main, Walter-Möller-Platz 1, 60439 Frankfurt am Main.
 
-- VAT ID or business identification number, if there is one (Frankfurt: DE476152714, supplied). The client also wants the tax number (Steuernummer) in the legal notice: it is not required there, and publishing it can be misused. Please confirm.
-- The client asked for the section "Verantwortlich für den Inhalt" to be removed for Frankfurt. With a news section § 18 (2) MStV may require it. Please confirm.
-- The person responsible for the news section (full name).
-- The data protection officer. If there is none, have it checked whether one is required: companies that process health data on a large scale, or with 20 or more people working on data, usually need one.
-- The local supervisory office (Hessisches Amt für Versorgung und Soziales) with its address (Frankfurt: supplied).
-- Photographers and picture agencies of all photos: the image credits were removed from the legal notice at the client's request (December 2026). Check that no photo licence requires a credit.
+Still open:
+
+- **Hosting:** server logs are shown as deleted after 90 days at the latest (united-domains privacy notice of 28 August 2025, section 11: "a few days up to a maximum of 60 to 90 days"). Still open: whether a data processing agreement with united-domains is in place.
+- **Email providers:** Frankfurt uses Google Mail and Outlook, Offenbach Google Mail, GMX and Outlook, Rodgau Outlook. Google and Microsoft may process data outside the EU, so the sentence "no transfers outside the EU" in the privacy policy has to be checked once the forms send email, and each provider needs a data processing agreement (a free personal account usually has none).
+- **Data protection officer:** no name was given. Art. 13 GDPR only requires contact details; add `name` if the client wants it shown.
+- **"Verantwortlich für den Inhalt":** left out for all three, as the client asked for Frankfurt. With a news section § 18 (2) MStV may require it. Please confirm.
+- **Facebook and Instagram:** planned (client, 21 December 2026). Links only need nothing; embedded feeds or buttons that load content from Meta need consent and new sections in the privacy and cookie policies.
+- **Google Analytics:** see section 3.
+- **Client data protection information** (with the care contract): the client asked for a draft.
 
 ## 2. Statements to confirm
 
@@ -42,7 +52,7 @@ For each company as well:
 - **Accessibility:** whether the Accessibility Strengthening Act (BFSG) applies. It covers "services in electronic commerce" (§ 1 (3) no. 5), which § 2 no. 26 defines as services provided through a website with a view to concluding a consumer contract. Care contracts are not concluded on this site, so it may well be out of scope; a lawyer should decide. Service companies with fewer than ten staff and no more than €2 million turnover or balance sheet total are exempt anyway. Publishing the statement voluntarily is fine.
 - **Accessibility:** the statement is a self-assessment. The known barriers come from the design and are listed in `README.md` ("Open design and content issues"); shorten the list when they are fixed.
 
-- **Complaints (feedback page, section "Beschwerden zur Pflege", added December 2026):** the client confirms that complaints go to the carer or the nursing manager ("Pflegedienstleitung"), that every complainant gets an answer, and that a complaint has no disadvantages for the person's care. Adjust the text if the client's complaint procedure (quality manual) says something different, for example a named contact person or a deadline for the answer.
+- **Complaints (feedback page, section "Beschwerden zur Pflege", added December 2026):** the client confirms that complaints go to the carer or the nursing manager ("Pflegedienstleitung"), that every complainant gets an answer, and that a complaint has no disadvantages for the person's care. Adjust the text if the client's complaint procedure (quality manual) says something different, for example a deadline for the answer. Contact person and address for all three companies (client, 21 December 2026): Nina Gavrilenko, beschwerde@medicare-group.de (`complaints` in `config/brands.js`).
 - **Complaints:** the free number of the Independent Patient Advice Service (UPD), 0800 011 77 22, was taken from the Federal Ministry of Health's citizens' line page (February 2026). Check it on [patientenberatung.de](https://patientenberatung.de) before launch (`patientAdvice` in `config/legal.js`).
 
 ## 3. When the website changes

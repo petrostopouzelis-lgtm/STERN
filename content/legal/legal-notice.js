@@ -4,12 +4,22 @@
 const registerDe = (f) =>
   f.owner
     ? []
-    : [{ title: "Registereintrag", body: [{ facts: [["Register", "Handelsregister"], ["Registergericht", f.register?.court || "[[Amtsgericht, bei dem die Gesellschaft eingetragen ist]]"], ["Registernummer", f.register?.number || "[[HRB-Nummer]]"], ...(f.taxNumber ? [["Steuernummer", f.taxNumber]] : [])] }] }];
+    : [{ title: "Registereintrag", body: [{ facts: [["Register", "Handelsregister"], ["Registergericht", f.register?.court || "[[Amtsgericht, bei dem die Gesellschaft eingetragen ist]]"], ["Registernummer", f.register?.number || "[[HRB-Nummer]]"]] }] }];
+
+/* Steuernummer and Institutionskennzeichen, for every legal form */
+const numbersDe = (f) =>
+  f.taxNumber || f.ikNumber
+    ? [{ title: "Steuernummer und Institutionskennzeichen", body: [{ facts: [...(f.taxNumber ? [["Steuernummer", f.taxNumber]] : []), ...(f.ikNumber ? [["Institutionskennzeichen (IK)", f.ikNumber]] : [])] }] }]
+    : [];
+const numbersEn = (f) =>
+  f.taxNumber || f.ikNumber
+    ? [{ title: "Tax number and institution code", body: [{ facts: [...(f.taxNumber ? [["Tax number (Steuernummer)", f.taxNumber]] : []), ...(f.ikNumber ? [["Institution code (Institutionskennzeichen, IK)", f.ikNumber]] : [])] }] }]
+    : [];
 
 const registerEn = (f) =>
   f.owner
     ? []
-    : [{ title: "Commercial register", body: [{ facts: [["Register", "Commercial register (Handelsregister)"], ["Register court", f.register?.court || "[[local court where the company is registered]]"], ["Registration number", f.register?.number || "[[HRB number]]"], ...(f.taxNumber ? [["Tax number", f.taxNumber]] : [])] }] }];
+    : [{ title: "Commercial register", body: [{ facts: [["Register", "Commercial register (Handelsregister)"], ["Register court", f.register?.court || "[[local court where the company is registered]]"], ["Registration number", f.register?.number || "[[HRB number]]"]] }] }];
 
 /* § 5 (1) no. 5 DDG, only when config/legal.js sets profession */
 const professionDe = (f) =>
@@ -24,7 +34,7 @@ const professionEn = (f) =>
 /* the two authorities: name and address, then phone and email where they are known */
 const supervision = (f, t) => [
   [t.local, f.supervisor ? `${f.supervisor.name}, ${f.supervisor.address}` : t.localGap],
-  ...(f.supervisorContact ? [[t.phone, f.supervisorContact.phones], [t.email, f.supervisorContact.email]] : []),
+  ...(f.supervisorContact ? [[t.phone, f.supervisorContact.phones], ...(f.supervisorContact.fax ? [[t.fax, f.supervisorContact.fax]] : []), [t.email, f.supervisorContact.email]] : []),
   [t.higher, `${f.authorities.care.name}, ${f.authorities.care.address}`],
   [t.website, `[${f.authorities.care.url.replace("https://", "")}](${f.authorities.care.url})`],
 ];
@@ -35,9 +45,10 @@ export const legalNotice = {
     title: "Impressum",
     lead: "Angaben gemäß § 5 des Digitale-Dienste-Gesetzes (DDG)",
     sections: [
-      { title: "Anbieter", body: [{ facts: [["Unternehmen", f.name], ["Anschrift", `${f.street}, ${f.city}`], f.owner ? ["Inhaber/in", `${f.owner} [[bitte bestätigen]]`] : ["Vertreten durch", f.representative || "[[Vor- und Nachname der Geschäftsführung laut Handelsregister]]"]] }] },
+      { title: "Anbieter", body: [{ facts: [["Unternehmen", f.name], ["Anschrift", `${f.street}, ${f.city}`], ...(f.owner ? [["Inhaber/in", f.owner]] : [["Vertreten durch die Geschäftsführung", f.representative || "[[Vor- und Nachname der Geschäftsführung laut Handelsregister]]"], ...(f.procuration ? [["Prokura", f.procuration]] : [])])] }] },
       { title: "Kontakt", body: [{ facts: [["Telefon", f.phones], ["Telefax", f.fax], ...(f.mobile ? [["Mobil", f.mobile]] : []), ["E-Mail", f.email]] }] },
       ...registerDe(f),
+      ...numbersDe(f),
       ...(f.vatId === false ? [] : [{ title: "Umsatzsteuer-Identifikationsnummer", body: [f.vatId ? `Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: ${f.vatId}` : "[[USt-IdNr. oder Wirtschafts-Identifikationsnummer, falls vorhanden; sonst entfällt dieser Abschnitt]]"] }]),
       ...(f.businessId ? [{ title: "Wirtschafts-Identifikationsnummer", body: [`Wirtschafts-Identifikationsnummer gemäß § 139c der Abgabenordnung: ${f.businessId}`] }] : []),
       {
@@ -45,7 +56,7 @@ export const legalNotice = {
         body: [
           "Wir sind ein ambulanter Pflegedienst. Die Zulassung zur Versorgung durch Versorgungsvertrag nach § 72 des Elften Buches Sozialgesetzbuch (SGB XI) erteilen die Landesverbände der Pflegekassen in Hessen.",
           "Die Aufsicht über ambulante Pflegedienste in Hessen liegt nach dem Hessischen Gesetz über Betreuungs- und Pflegeleistungen (HGBP) bei den Ämtern für Versorgung und Soziales:",
-          { facts: supervision(f, { local: "Zuständige Aufsichtsbehörde", localGap: "[[örtlich zuständiges Hessisches Amt für Versorgung und Soziales mit Anschrift]]", phone: "Telefon der Behörde", email: "E-Mail der Behörde", higher: "Obere Aufsichtsbehörde", website: "Webseite" }) },
+          { facts: supervision(f, { local: "Zuständige Aufsichtsbehörde", localGap: "[[örtlich zuständiges Hessisches Amt für Versorgung und Soziales mit Anschrift]]", phone: "Telefon der Behörde", fax: "Telefax der Behörde", email: "E-Mail der Behörde", higher: "Obere Aufsichtsbehörde", website: "Webseite" }) },
         ],
       },
       ...professionDe(f),
@@ -61,9 +72,10 @@ export const legalNotice = {
     title: "Legal Notice",
     lead: "Information required by section 5 of the German Digital Services Act (DDG). The German version is authoritative.",
     sections: [
-      { title: "Provider", body: [{ facts: [["Company", f.name], ["Address", `${f.street}, ${f.city}, Germany`], f.owner ? ["Owner", `${f.owner} [[please confirm]]`] : ["Represented by", f.representative || "[[first and last name of the managing director as in the commercial register]]"]] }] },
+      { title: "Provider", body: [{ facts: [["Company", f.name], ["Address", `${f.street}, ${f.city}, Germany`], ...(f.owner ? [["Owner", f.owner]] : [["Represented by the managing directors", f.representative || "[[first and last name of the managing director as in the commercial register]]"], ...(f.procuration ? [["Authorised signatory (Prokura)", f.procuration]] : [])])] }] },
       { title: "Contact", body: [{ facts: [["Phone", f.phones], ["Fax", f.fax], ...(f.mobile ? [["Mobile", f.mobile]] : []), ["Email", f.email]] }] },
       ...registerEn(f),
+      ...numbersEn(f),
       ...(f.vatId === false ? [] : [{ title: "VAT identification number", body: [f.vatId ? `VAT identification number under section 27a of the German VAT Act: ${f.vatId}` : "[[VAT ID or business identification number, if there is one; otherwise this section is removed]]"] }]),
       ...(f.businessId ? [{ title: "Business identification number", body: [`Business identification number (Wirtschafts-Identifikationsnummer) under section 139c of the German Fiscal Code: ${f.businessId}`] }] : []),
       {
@@ -71,7 +83,7 @@ export const legalNotice = {
         body: [
           "We are a home care service. Approval to provide care, by a care contract under section 72 of Book XI of the German Social Code (SGB XI), is granted by the state associations of the long-term care insurance funds in Hesse.",
           "Under the Hessian Act on Care and Nursing Services (HGBP), home care services in Hesse are supervised by the state offices for social affairs (Ämter für Versorgung und Soziales):",
-          { facts: supervision(f, { local: "Supervisory authority", localGap: "[[responsible Hessisches Amt für Versorgung und Soziales, with address]]", phone: "Phone of the authority", email: "Email of the authority", higher: "Higher supervisory authority", website: "Website" }) },
+          { facts: supervision(f, { local: "Supervisory authority", localGap: "[[responsible Hessisches Amt für Versorgung und Soziales, with address]]", phone: "Phone of the authority", fax: "Fax of the authority", email: "Email of the authority", higher: "Higher supervisory authority", website: "Website" }) },
         ],
       },
       ...professionEn(f),

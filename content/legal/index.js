@@ -38,7 +38,8 @@ export function getLegalText(key, brand, lang) {
     email: mailLink(c.email),
     supervisorContact: facts.supervisor && {
       phones: facts.supervisor.phones.map(telLink).join(", "),
-      email: mailLink(facts.supervisor.email),
+      email: facts.supervisor.emails.map(mailLink).join(", "),
+      fax: facts.supervisor.fax,
     },
     authorities,
     link: (route) => href(route, l),
