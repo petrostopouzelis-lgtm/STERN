@@ -13,6 +13,7 @@
  * Colours: Figma colour styles "color/primary <company>/full | light | gradient".
  * Logos: Frankfurt is still the raster export from Figma; Offenbach and Rodgau are
  * the vector (SVG) logos from the Figma design system (19 December 2026).
+ * Favicons and app icons: `iconFolder` in public/, each with the same seven files.
  * Everything marked TODO is listed in the "missing to finalise" document.
  */
 
@@ -60,6 +61,7 @@ const siteUrl = (value) => (value ? value.replace(/\/+$/, "") : null);
 export const brands = {
   frankfurt: {
     id: "frankfurt",
+    iconFolder: "/icons", // favicon.ico, the PNG sizes, site.webmanifest
     town: "Frankfurt am Main",
     shortName: "STERN", // browser tab: "Kontakt | STERN"
     nameInText: "STERN", // page text: "Updates von STERN" (content/*.js, {company})
@@ -89,6 +91,7 @@ export const brands = {
 
   offenbach: {
     id: "offenbach",
+    iconFolder: "/icons/offenbach", // favicon.ico, the PNG sizes, site.webmanifest
     town: "Offenbach am Main",
     shortName: "Offenbach", // browser tab; the town until the company has a short name
     nameInText: "Ambulante Kranken- und Altenpflege am Main GmbH", // page text ({company}); TODO a shorter name
@@ -119,6 +122,7 @@ export const brands = {
 
   rodgau: {
     id: "rodgau",
+    iconFolder: "/icons/rodgau", // favicon.ico, the PNG sizes, site.webmanifest
     town: "Rodgau",
     shortName: "Rodgau", // browser tab; the town until the company has a short name
     nameInText: "Ambulanter Pflegedienst Rodgau", // page text ({company}); TODO the real name

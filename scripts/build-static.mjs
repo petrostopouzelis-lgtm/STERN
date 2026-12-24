@@ -11,6 +11,7 @@
  * new build leaves the host's own files alone.
  */
 import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -52,6 +53,10 @@ async function build(brand) {
 
   // files every page uses
   for (const name of ["_next", "brand", "icons", "images", "favicon.ico", "robots.txt"]) await cp(path.join(out, name), path.join(dest, name), { recursive: true });
+  // browsers and phones also ask for these two at the root (the admin too): the company's own
+  const own = path.join(dest, "icons", brand); // Frankfurt's are in icons/ itself
+  const icons = existsSync(own) ? own : path.join(dest, "icons");
+  for (const name of ["favicon.ico", "apple-touch-icon.png"]) await cp(path.join(icons, name), path.join(dest, name));
   await writeFile(path.join(dest, "_next/static/.htaccess"), `<IfModule mod_headers.c>\n  Header set Cache-Control "public, max-age=31536000, immutable"\n</IfModule>\n`);
 
   // pages under their public addresses

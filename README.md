@@ -62,7 +62,7 @@ proxy.node.js          German URL rewriting (Next 16 "Proxy" = former Middleware
 styles/tokens.css      design tokens (colours, type, spacing, radius, shadows, motion)
 styles/base.css        reset, base typography, .container, utilities
 public/brand/          logos (Frankfurt, Offenbach, Rodgau)
-public/icons/          SVG icons exported from Figma
+public/icons/          SVG icons exported from Figma; Frankfurt's favicons, and offenbach/ and rodgau/ with theirs
 public/images/         photos, one folder per page
 data/                  created at run time, not in git: news.json, jobs.json, internships.json, care.json, uploads/
 ```
@@ -142,11 +142,12 @@ a darker primary for high contrast mode, and the logo files.
 - **Domain:** set `NEXT_PUBLIC_SITE_URL` (see `.env.example`) to the live address before launch, e.g. in the hosting settings. Canonical links, hreflang, the sitemap, `robots.txt`, link previews and the structured data use it. Until it is set they point to `http://localhost:3000`.
 - **Per page** (`pageMetadata()` in `lib/seo.js`): title (`<page> | STERN`; `| Offenbach` and `| Rodgau` on the other two sites, `shortName` in `config/brands.js`), meta description, canonical URL, German / English versions (`hreflang`, German as `x-default`), Open Graph and Twitter preview with the page's own photo. Descriptions are taken from each page's intro text in Figma (whole sentences up to about 160 characters). Better, hand-written descriptions can replace them: pass `description` in the page's `generateMetadata`.
 - **`/sitemap.xml`** (`app/sitemap.xml/`, `lib/sitemap.js`): all built pages, news posts and jobs in both languages, each with its other language version. The team page (no design yet) is left out, and the legal pages until they are marked as reviewed in `config/legal.js`.
+- **Favicons and app icons:** each company has its own set (`iconFolder` in `config/brands.js`), made from its monogram: `favicon.ico`, PNGs for browser tabs, iPhone and Android, and `site.webmanifest`. `/favicon.ico` is the company's own: `proxy.node.js` picks it in the Node build, `scripts/build-static.mjs` copies it to the root for PHP hosting.
 - **`/robots.txt`** (`app/robots.txt/`, `lib/sitemap.js`): everything may be crawled except `/design-system` and `/admin`, which are also marked `noindex`.
 - **Structured data** (JSON-LD, `lib/structured-data.js`): the care service as a `MedicalBusiness` (name, address, phone, fax, email, logo) on the home and contact pages; `NewsArticle` and breadcrumbs on news posts; `Article` on the two care rights posts; `JobPosting` and breadcrumbs on job posts. Only facts shown on the site are used. Before launch: the email (see open issues) and the "John Doe" author placeholder are in this data too; job posts have no closing date (`validThrough`) or employment type, add them to `content/careers.js` and `jobPostingLd` when known. Check with Google's Rich Results Test once the site is live.
 - **One address per page:** a German URL typed with the English slug (`/about-us`) is redirected (308) to the German one (`/ueber-uns`); `/de/...` already redirects to the URL without `/de`.
 - Already in place from the build: `lang` on `<html>` per language, one `<h1>` per page, `alt` on every image (empty for decorative photos), fonts served from this site, images through `next/image` (sizes, lazy loading).
-- Not done (needs input): a Google Search Console / Bing account, opening hours for the business data, a dedicated 1200 × 630 preview image (the page photos are used now), a web app manifest and app icons (only the favicon exists).
+- Not done (needs input): a Google Search Console / Bing account, opening hours for the business data, a dedicated 1200 × 630 preview image (the page photos are used now).
 
 ## Design tokens
 
