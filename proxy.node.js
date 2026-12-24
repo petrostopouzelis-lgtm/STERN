@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { englishSlugToGermanPath, germanPathToInternal, switchLanguagePath } from "./lib/routes";
-import { brandIdForHost } from "./config/brands";
+import { brandIdForHost, brands } from "./config/brands";
 
 /**
  * Company and language routing
@@ -9,6 +9,7 @@ import { brandIdForHost } from "./config/brands";
  * rewritten internally to /<company>/<lang>/..., i.e. app/[site]/[lang]/...
  * The visitor never sees the company in the address.
  *
+ *  - /favicon.ico  the company's own (Frankfurt's is app/favicon.ico)
  *  - /admin/...   the admin area, served as is (shared by all three sites)
  *  - /en/...      English: /<company>/en/...
  *  - /de/...      redirected to the German URL without "/de"
@@ -23,6 +24,12 @@ export function proxy(request) {
   }
 
   const site = brandIdForHost(request.headers.get("host"));
+
+  if (pathname === "/favicon.ico") {
+    const url = request.nextUrl.clone();
+    url.pathname = `${brands[site].iconFolder}/favicon.ico`;
+    return NextResponse.rewrite(url);
+  }
 
   if (pathname === "/en" || pathname.startsWith("/en/")) {
     const url = request.nextUrl.clone();
@@ -51,6 +58,7 @@ export function proxy(request) {
 }
 
 export const config = {
-  // Skip Next.js internals, API routes and any file with an extension (images, icons, fonts).
-  matcher: ["/((?!_next/|api/|.*\\..*).*)"],
+  // Skip Next.js internals, API routes and any file with an extension (images, icons, fonts),
+  // except the favicon, which every company has its own of.
+  matcher: ["/favicon.ico", "/((?!_next/|api/|.*\\..*).*)"],
 };
